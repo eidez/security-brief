@@ -1,0 +1,607 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T13:36:15+08:00",
+  "papers": [
+    {
+      "id": "2611.34340v1",
+      "title": "Poisoning Attacks to Local Differential Privacy Protocols for Dynamic Graphs",
+      "abstract": "With the increasing adoption of privacy-preserving techniques in dynamic graph analysis, local differential privacy (LDP) has become a fundamental paradigm for protecting user data in decentralized environments. However, despite its strong privacy guarantees, LDP-based dynamic graph protocols remain vulnerable to data poisoning attacks through malicious data injection. In this paper, we present the first systematic study of data poisoning attacks against privacy-preserving dynamic graphs under the LDP framework. Considering the temporal evolution of dynamic graphs, we identify key challenges in attack design and evaluation, including how to schedule attack resources across time and how to measure cumulative attack impact. To address these challenges, we introduce an absolute gain metric to quantify the overall deviation of graph statistical metrics before and after attacks across time. Based on this metric, we further propose a unified poisoning attack framework for dynamic graphs, which consists of target node selection, dynamic fake node scale scheduling, and fake edge injection. Within this framework, we design a temporal enhanced attack (TEA) strategy that dynamically schedules attack resources to maximize attack effectiveness, along with two baseline strategies, equal-scale attack (ESA) and random-scale attack (RSA), for comparison. Extensive experiments on real-world and synthetic datasets demonstrate that the proposed attacks can significantly degrade the accuracy of graph metric estimation for target nodes.",
+      "published": "2026-11-25",
+      "authors": [
+        "Shang Liu",
+        "Yuhan Bao",
+        "Hongbin Zhao",
+        "Yanmei Zhang",
+        "Guan Yuan",
+        "Yang Cao"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.34340v1",
+      "source": "arXiv",
+      "score": 16
+    },
+    {
+      "id": "2611.33810v1",
+      "title": "FlipVLA: Backdoor Attacks on Vision-Language-Action(VLA) Models Only Through Bit Flips",
+      "abstract": "Vision-language-action (VLA) models generate robot actions from visual observations and language instructions in real-world environments, making malicious model tampering a potential threat to physical safety. We study whether object-triggered backdoors can be implanted through a small, fixed set of parameter bit flips without retraining. The central challenge is to make persistent weight modifications disrupt trigger-present behavior while preserving performance on non-trigger inputs. We propose FlipVLA, a two-stage selector-amplifier method that exploits existing visual features within an FC-GELU-FC structure. The selector constructs a trigger-dependent response in a selected channel, using GELU to attenuate background activity. The amplifier modifies a connected downstream weight to convert this response into an action-relevant perturbation. Channel screening and discrete bit search construct both components under a limited modification budget. Experiments on OpenVLA-OFT and GR00T N1.7 across four LIBERO suites achieve attack success rates of 90.22% to 100%, with task success decreasing by at most 1.5 percentage points on clean scenes.",
+      "published": "2026-11-25",
+      "authors": [
+        "Zexi Zhao",
+        "Zizhen Liu",
+        "Jing Justin Ye",
+        "Huawei Li"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.33810v1",
+      "source": "arXiv",
+      "score": 15
+    },
+    {
+      "id": "2611.35515v1",
+      "title": "Concept-Based Adversarial Audio: Query-Free Attacks via CLAP Dependencies",
+      "abstract": "In this paper, we introduce query-free attacks that manipulate models across the diverse universe of audio AI by exploiting their common CLAP dependency, without accessing or querying them. Public Contrastive Language-Audio Pretraining (CLAP) models are widely reused as input audio encoders across otherwise independent systems for audio classification, generation, retrieval, captioning, and question answering. We study a query-free threat model where an adversary has white-box access only to the public CLAP checkpoints, but no access or queries to the target model and no knowledge of its task, architecture, parameters, or training data. We study two classes of attacks, both optimized entirely offline against the public checkpoints. First, we study conventional attacks that apply a small norm-bounded perturbation to the waveform to change CLAP's output using ensemble PGD, then test transfer to the unseen downstream system. Second, we introduce the first concept-based adversarial audio attack. These attacks generate replacement audio that stays within the same semantic concept as the original (e.g., sound of a slightly different gunshot; meow of a slightly different kitten) while being incorrectly encoded by CLAP. We show that both attacks transfer downstream, and concept attacks in particular transfer even to peripheral CLAP-family-dependent systems that share no public CLAP checkpoint parameters. These attacks can continue to survive under downsampling, low-pass filtering, MP3 compression, and over-the-air playback and re-recording on cheap consumer speakers/microphones outdoors amid heavy ambient noise in Hollywood's recording district.",
+      "published": "2026-11-26",
+      "authors": [
+        "Rasmus Torp",
+        "Manzi Fabrice Niyigaba",
+        "Adam Breuer"
+      ],
+      "categories": [
+        "cs.SD",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2611.35515v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2611.34684v1",
+      "title": "BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer",
+      "abstract": "Heterogeneous systems-on-chips (SoCs) share physical memory between CPUs and integrated GPUs (iGPUs), creating a path for CPU-side memory corruption to compromise the integrity of deep learning models used for iGPU inference. Implanting a backdoor that causes targeted misclassifications on trigger-bearing inputs while retaining accuracy on normal inputs requires carefully selected weight changes. However, realizing these changes presents two challenges: where to induce faults, since vulnerable DRAM locations may not contain the targeted weights, and when to intervene, since memory placement and fault injection must align with different stages of the model deployment lifecycle that involve two distinct computation domains. We present BridgeHammer, a Rowhammer-based backdoor attack that addresses these challenges by coordinating targeted weight placement before zero-copy binding for the iGPU and fault injection before inference. The iGPU then uses the corrupted model for subsequent inferences. We evaluate BridgeHammer on a heterogeneous Intel CPU-iGPU platform using OpenVINO, targeting ResNet-20, VGG-16, and ResNet-50 at both INT8 and FP32 precision. Across all six configurations, BridgeHammer achieves an 88.9% attack success rate (ASR) and 86.3% clean accuracy on average, with reliable target-page placement and bit-flip reproduction. These results demonstrate a new integrity vulnerability on heterogeneous CPU-iGPU SoCs, motivating cross-domain memory integrity protections.",
+      "published": "2026-11-25",
+      "authors": [
+        "Yufei Wang",
+        "Saion K. Roy",
+        "Yunsi Fei"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.34684v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2611.36380v1",
+      "title": "Stress Testing Social Media Authentication Ceremonies of End-to-End Encrypted Messaging with Ephemeral Fake Accounts",
+      "abstract": "The authentication ceremony in end-to-end encrypted messaging verifies the binding between a user's identity and their public key, preserving security even against an adversarial, compromised, or coerced key server. To improve usability, recent proposals replace opaque fingerprint comparison with social media-based verification, as in Vaziripour et al. (CHI'19) and Linker and Basin (USENIX Sec'24). We show that this design decision introduces a structural vulnerability: by placing identity selection under service control, social authentication transfers the trust anchor from a cryptographic primitive to the very service it is meant to constrain. We formalize the single condition a ceremony must satisfy to resist an adversarial service, and introduce SocFakeID, an attack that violates it by construction. A compromised or coerced key server binds attacker-controlled social media accounts to forged public keys and delivers them as the identity evidence shown during the ceremony, requiring no credential compromise, no off-platform lure, and operating entirely within the trusted application interface. We evaluate SocFakeID in a controlled study of 30 participants drawn from a technically skilled, security-aware cohort, the group least likely to fail, and observe a 93.33% attack success rate against 2% for clearly mismatched profiles. Even participants who inspected the linked accounts failed at high rates, indicating that the failure stems from the ceremony's interface constraints rather than from user inattention. Our findings show that social authentication ceremonies cannot provide meaningful security guarantees when the service controls identity presentation and the interface surfaces only forgeable cues.",
+      "published": "2026-11-26",
+      "authors": [
+        "Mashari Alatawi",
+        "Md Shahidur Rahaman",
+        "Nitesh Saxena"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.36380v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2611.34505v1",
+      "title": "Know the Design, Pick the Attack: Sentence-Keyed Watermarks for LLMs",
+      "abstract": "A watermark lets the provider of a language model recognise the text its model wrote, which matters more as generated text becomes hard to tell from human writing: provenance underpins academic integrity, the fight against misinformation and new regulation. Providers have started to watermark the text of their models, and to explain how their watermarks work. Explaining a watermark, however, also tells an attacker how to break it, and there are two ways to do so: reword the text to erase the mark, or learn the mark and copy it onto text the model never wrote. Each attack has been studied on its own. We study an attacker that reads the published design to choose between them: it erases the watermarks that are hard to learn and forges the ones that survive rewording. Against it, every existing watermark we compare fails. We propose KeyedLex, which reads its secret key from the grammar of the previous sentence, which rewording changes little, and whose detector does not need to recover the key exactly. It outperforms every watermark we compare on both models we test, losing about half of its signal where the best alternative loses two thirds, at no extra cost in text quality over the best-known watermarks.",
+      "published": "2026-11-25",
+      "authors": [
+        "Jon Carmona",
+        "Jon Irureta",
+        "Jon Imaz",
+        "Aizea Lojo",
+        "Juan Martínez-Romo",
+        "Lourdes Araujo"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.34505v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2611.35033v1",
+      "title": "From Entry Point to Impact: A Survey of In-Vehicle Cybersecurity Threats, Mitigations, and Open Research Directions",
+      "abstract": "The increasing complexity and connectivity of modern vehicles have significantly expanded the attack surface of in-vehicle systems. While in-vehicle networks and sensors enable advanced functionality and automation, their underlying designs were developed with limited cybersecurity considerations. As a result, once access to the vehicle is obtained, attackers can exploit internal communication channels and sensor interfaces to manipulate control behavior, disrupt operation, and compromise safety and privacy. Addressing these risks requires a systematic understanding of how in-vehicle attacks are initiated, executed, and mitigated. We use four representative attack chains: the Jeep Cherokee remote compromise, the Tesla Free-Fall exploit, GPS spoofing against connected-vehicle safety applications, and the 2024 Kia connected-vehicle backend/API compromise as driving examples to ground the analysis across all four stages of the lifecycle: entry points, attack methodologies, operational impacts, and mitigations. In this paper, we analyze in-vehicle attacks along two dimensions: the attack lifecycle, comprising the four stages above, and technology scope spanning diverse in-vehicle communication and sensor technologies. We analyze existing defense mechanisms and evaluate their effectiveness and limitations across attack classes. Finally, we synthesize prior work to identify research gaps and underexplored threats where we discuss emerging trends, open issues, and future directions for resilient and safety-aware in-vehicle security solutions. The primary contribution is this structured end-to-end taxonomy covering attack entry points, methodologies, operational impacts, and mitigations within a single framework spanning heterogeneous in-vehicle technologies.",
+      "published": "2026-11-25",
+      "authors": [
+        "Micah Jones",
+        "Fadi Mohsen",
+        "Christos Papadopoulos",
+        "Usman Rauf",
+        "Susmit Shannigrahi"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2611.35033v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2611.36602v1",
+      "title": "Observability, Not Placement: A PyCPS-IDS Simulation Study of Edge, Fog, Cloud, and Hybrid Intrusion Detection in Smart-City IoT",
+      "abstract": "Where should intrusion detection run in a smart-city IoT network: on the device, at the district gateway (fog), in the cloud, or across tiers? Recorded datasets cannot answer this, because they fix what each tier observes. PyCPS-IDS is an open-source Python discrete-event simulator that couples traffic, lighting and energy processes with lossy links, finite gateway queues and a lossy backhaul, injects flooding, spoofing, replay and false data injection (FDI) under an explicit threat model, and records what each tier sees. On ten fresh seeds per scenario, evaluated after the pipeline was frozen, fog, cloud and hybrid detectors using the same model reached F1 0.54-0.57, and hybrid and fog were statistically equivalent within +/-0.02 in all three city scenarios. Placement changed cost, not detection: the cloud used 827 times the backhaul traffic of fog alerts, its latency followed its batch interval (33 s median at 30 s batches, 12 s streaming, 11 s at the fog) and it degraded under backhaul loss, while the hybrid cut false alarms on attack-free runs from 54 to 6 per hour. Detection was limited by observability. Flooding was detected in at least 96% of malicious windows at every tier. Spoofing by an attacker who jams the victim and continues its sequence numbers left no network evidence and was detected in 18-22% of windows; FDI in 43-84% on light and energy sensors and almost never on noisy traffic counters; replay of a device's own past readings in 15%. These attacks call for authentication, redundant sensing and physical watermarking, not a different detector placement.",
+      "published": "2026-11-26",
+      "authors": [
+        "Mustafa S. Aljumaily",
+        "Hayder Kareem Abd",
+        "Nawar S. Alseelawi"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2611.36602v1",
+      "source": "arXiv",
+      "score": 12
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2611.37166v1",
+      "title": "Pacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration",
+      "abstract": "Long-horizon agentic reinforcement learning (agentic RL) trains LLMs over multi-turn inference and tool execution. Under group-relative algorithms such as GRPO, wide variance in interaction depth and tool latency creates a two-level long tail: a single straggler stalls its entire sampling group, while staggered group completions intermittently starve training. Existing RL systems backfilling cross-step trajectories or shifting GPUs from inference load states alone fail to conserve effective multi-step progress---leaking GPU time into low-batch tail decoding, state recomputation, and barrier stalls because they overlook the temporal alignment between complete-group supply and training consumption. We present Pacemaker, a progress-driven training-rollout co-orchestration framework that closes the loop across admission, scheduling, and resource allocation around complete-group delivery (Groups/s). Pacemaker integrates: (1) water-level-gated dynamic admission (L1) to backfill freed slots without KV-cache thrashing and selectively migrate nearly complete groups when rollout GPUs are reclaimed; (2) group-priority spatio-temporal scheduling (L2) combining group-barrier-aware prioritization, coordinated KV/Mamba state protection, and adaptive prefill batching; and (3) coverage-driven training-rollout resource allocation (L3) that triggers an initial segmented training phase whenever its execution hides the remaining tail rollout. Evaluated on a 124B-parameter hybrid linear-attention (KDA/Mamba)-MoE LLM across 64 H200 GPUs, Pacemaker delivers $1.30\\times$-$1.84\\times$ end-to-end throughput speedups over QwenGyre, AReaL, and veRL, with no convergence degradation.",
+      "published": "2026-11-27",
+      "authors": [
+        "Songyun Qu",
+        "Yongzhi Xu",
+        "Tao Wu",
+        "Yijie Chen",
+        "Xiaowei Zhu",
+        "Zhenxuan Pan"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2611.37166v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.37238v1",
+      "title": "Replay-Based Merge for Delta-Based Consistency Management in Multi-Model Development",
+      "abstract": "When multiple models are kept consistent by automated Change Propagation Rules (CPRs), merging independently evolved branches remains challenging. Existing operation-based versioning approaches record edit histories but do not account for CPRs that generate consequential changes across model boundaries. As a result, they report conflicts on model elements that would be regenerated during a consistency aware merge. We present a replay-based three-way merge approach for multi-model consistency management systems that distinguish original from consequential changes. The approach records original changes per commit and replays them through the consistency preservation engine according to a dependency graph that preserves both branches' original intent while regenerating consequential changes. Conflicts are classified by provenance: direct conflicts between original changes require user resolution, whereas consequential overlaps become ordering constraints resolved automatically; cycles in the dependency graph indicate consequential conflicts. We instantiate the approach in the Vitruvius framework for view-based software development. We formalize the merge operator over change histories and show that every successful merge preserves global consistency. We evaluate the approach on three case studies comprising 14 merge scenarios and compare it with EMF Compare. Our approach reports 10 blocking conflicts, whereas EMF Compare reports 37, because it cannot distinguish original from consequential changes and therefore flags conflicts that our approach resolves automatically.",
+      "published": "2026-11-27",
+      "authors": [
+        "Razieh Dehghani",
+        "Arne Lange",
+        "Martin Armbruster",
+        "Linh Nguyen Phuong",
+        "Thomas Alexander Voelk",
+        "Benedikt Jutz"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2611.37238v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.37262v1",
+      "title": "CAD-from-Code: A Programmatic Data Engine for CAD Synthesis and Deterministic Evaluation",
+      "abstract": "High-quality data for 3D computer-aided design (CAD) are difficult to scale because geometry, engineering drawings, annotations, and assembly semantics are often created separately. We introduce CAD-from-Code, a programmatic data engine that compiles shared executable recipes and random seeds into validated boundary-representation (B-Rep) parts, dimensioned drawings, structured annotations, and multi-part assemblies. This shared generative specification defines ground truth, controls geometric complexity and diversity, and enables deterministic replay and provenance tracing. Stage-wise validation checks verify geometric validity, task consistency, and assembly constraints. The framework rapidly generates feature-rich cases with higher average geometric complexity than the expert reference sample, without per-case expert design or LLM-generated reference answers. We construct benchmark covering 3D CAD reconstruction, annotation recovery, and assembly, with a deterministic offline evaluator requiring no LLM judges. Six LLM-based agents achieve overall scores of 0.293-0.727, revealing differences in model capabilities. On reconstruction tasks, synthetic and expert-designed cases yield similar overall mean scores and model performance trends. These results support low-cost, reproducible generation of CAD evaluation tasks with verifiable ground truth.",
+      "published": "2026-11-27",
+      "authors": [
+        "Junchao Li",
+        "Jinghang Wang",
+        "Yuchen Zhang",
+        "Yun Wu",
+        "Wai Yuet Chiu",
+        "Jinxin Wang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2611.37262v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.36975v1",
+      "title": "AeroGLIDER: Hierarchical Graph Reinforcement Learning for Joint Task Offloading and Resource Allocation in HAPS-UAV-IoT Networks",
+      "abstract": "High-altitude platform station (HAPS)-assisted edge computing enables Internet of Things (IoT) tasks to be processed across three tiers: local IoT devices, low-altitude uncrewed aerial vehicles (UAVs), and the HAPS. This paper studies joint task offloading and resource allocation in such HAPS-UAV-IoT systems, aiming to maximize the fraction of tasks completed within their deadlines under an explicit energy budget. Many existing deep reinforcement learning (DRL) approaches rely on fixed-length state and action representations, which makes them difficult to apply when the number of active tasks or devices changes over time. We propose AeroGLIDER, a hierarchical graph reinforcement learning framework that represents the system as a heterogeneous task-resource graph and makes decisions at two timescales: a slow manager makes offloading decisions, while a fast worker allocates communication and computation resources to each task. The worker generates actions on task-resource graph edges rather than as a fixed-size vector, so the action space grows or shrinks with the workload, and a single trained policy operates under varying task arrivals and network sizes without retraining. Congestion-aware features (e.g., queue depth, backlog) and a relational critic improve decisions under heavy traffic. Simulations across multiple task arrival rates and deployment configurations show that AeroGLIDER achieves the highest task success rate at every arrival rate, with a margin over the strongest baseline that widens from 1.2 to 13.9 percentage points as congestion increases. AeroGLIDER also generalizes zero-shot to arrival rates up to 50% beyond training and to network sizes from half to twice the training scale.",
+      "published": "2026-11-27",
+      "authors": [
+        "Xuli Cai",
+        "Poonam Lohan",
+        "Burak Kantarci"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2611.36975v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.37245v1",
+      "title": "Approximate Counting for Symbolic Automata",
+      "abstract": "Given a nondeterministic finite automaton $\\mathcal{A}$ and a length $n$ in unary, the problem #NFA seeks to compute the number of words of length $n$ accepted by $\\mathcal{A}$. A celebrated result of Arenas, Croquevielle, Jayaram, and Riveros established that #NFA admits a fully polynomial-time randomized approximation scheme (FPRAS). Subsequent works have brought the running time down to $O(n^2m^3\\log(nm)ε^{-2}\\log(1/δ))$ for an NFA with $m$ states over a binary alphabet, with relative error at most $ε$ and failure probability at most $δ$. These running-time bounds concern explicitly represented alphabets, whereas automata arising from programs, strings, and structured data are naturally symbolic, i.e., their transitions carry predicates, or guards, over a large concrete alphabet $\\mathbb{D}$. In this work, we study #Symbolic-NFA, which asks to count the number of words of a given length accepted by a symbolic NFA. We present a randomized approximation algorithm for this #P-hard problem. We formulate the algorithm using an oracle interface that supports membership testing, approximate counting, and almost-uniform sampling for transition guards. With polynomial-time implementations of these guard operations, the algorithm yields an FPRAS. Our algorithm extends the recent dependent sampling approach of Meel and de Colnet to symbolic automata. Our FPRAS queries only the input guards, avoiding the potentially exponential blowup from constructing Boolean combinations. For an automaton with transition set $Δ$, the algorithm makes $O(n^2|Δ|\\log(n|Δ|)ε^{-2}\\log(1/δ))$ counting and sampling queries. For constant-size explicit alphabets, our algorithm recovers the above running-time bound for #NFA. We also formalize the core probabilistic analysis, including concentration and confidence amplification, in Lean 4.",
+      "published": "2026-11-27",
+      "authors": [
+        "Kuldeep S. Meel",
+        "Umang Mathur",
+        "Alexis de Colnet"
+      ],
+      "categories": [
+        "cs.FL",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2611.37245v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.37021v1",
+      "title": "AI Disclosure Penalizes Source Authenticity More Than Intended Use",
+      "abstract": "AI disclosure policies aim to make the use of AI transparent to users. Research on AI aversion suggests that people often judge AI-labeled content, and especially its author, more negatively on dimensions such as authenticity, but whether this makes them less willing to use the content is unclear. We tested this in two randomized online experiments on advice (N = 1,732). Labeling an answer as AI-generated rather than human-written substantially reduced perceived author authenticity, as in previous work, while perceived information quality and willingness to use the advice changed much less. Intended use was most closely associated with perceived information quality and least with perceived authenticity, so the evaluation most affected by disclosure was the one least associated with use. This pattern held across questions independently rated as more suitable for human or AI advice. These results suggest that negative reactions to AI disclosure do not necessarily lead people to reject AI-generated advice: disclosure mainly changed how people viewed who produced the advice, while intended use was more closely related to the advice's perceived quality.",
+      "published": "2026-11-27",
+      "authors": [
+        "Minsu Park",
+        "Hyunwoo Kim",
+        "Yoonseo Choi",
+        "Yoyo Tsung-Yu Hou",
+        "Juho Kim"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2611.37021v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.35986v1",
+      "title": "(Near-)Pareto-Optimal Synthesized OS-Level Scheduling for Serverless Systems",
+      "abstract": "Serverless cloud platforms typically rely on operating-system schedulers such as the Completely Fair Scheduler (CFS) and Earliest Eligible Virtual Deadline First (EEVDF) to schedule function executions across CPU cores. Prior work has shown that existing schedulers either minimize task latency at the expense of runtime efficiency or improve runtime efficiency while increasing latency. Although hybrid approaches partially mitigate this trade-off, each scheduler remains confined to a narrow region of the latency-runtime trade-off space, leaving much of the design space unexplored. We present a class of synthesized schedulers that expose configurable latency-runtime trade-offs. Rather than hand-designing heuristics, we use reinforcement learning to synthesize policies for core assignment, preemption, and load balancing under different reward objectives. We implement the synthesized schedulers using Linux sched_ext, train them on representative serverless workloads, and evaluate them on a multi-core server. Synthesized schedulers are competitive with both general-purpose Linux schedulers (CFS, EEVDF, and FIFO) and state-of-the-art serverless-aware schedulers. More importantly, they can be tuned at deployment time to span a near-continuous set of latency-runtime operating points. Several of these operating points reduce both latency and runtime cost, improving profitability for both cloud users and providers.",
+      "published": "2026-11-26",
+      "authors": [
+        "Yuxuan Zhao",
+        "Zhao Yang",
+        "Weikang Weng",
+        "Vincent François-Lavet",
+        "Rob van Nieuwpoort",
+        "Alexandru Uta"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.LG",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2611.35986v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-120705",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer XML Injection Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-129243",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136716",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-103406",
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133469",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-41450",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25914",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25915",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133324",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Not Failing Securely Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133275",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133275",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-138199",
+      "score": 9.9,
+      "published": "2026-11-29",
+      "desc": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argument domain results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138199",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138201",
+      "score": 9.9,
+      "published": "2026-11-29",
+      "desc": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argument server leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138201",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138223",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A security vulnerability has been detected in David-Crty Databasement up to 1.7.12. This impacts the function toast of the file app/Traits/Toast.php of the component Toast Notification Helper. The manipulation of the argument icon leads to improper neutralization of special elements used in a template engine. The attack can be initiated remotely. Upgrading to version 1.7.13 will fix this issue. Th",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138223",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138225",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A flaw has been found in D-Link R95 1.04B04Beta. Affected by this vulnerability is the function SetQoSHostInfo of the file /bin/ssi of the component DHMAPI SOAP Interface. This manipulation of the argument Hostname causes os command injection. The attack may be initiated remotely. The exploit has been published and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138225",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138226",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A vulnerability has been found in D-Link R95 1.04B04Beta. Affected by this issue is the function SetSecureDNSSettings of the file /bin/ssi of the component DHMAPI SOAP interface. Such manipulation of the argument URI leads to os command injection. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138226",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138227",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A vulnerability was found in D-Link R95 1.04B04Beta. This affects the function SetTimeSettings of the file /bin/ssi of the component DHMAPI. Performing a manipulation of the argument TZLocation results in os command injection. Remote exploitation of the attack is possible. The exploit has been made public and could be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138227",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138274",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A weakness has been identified in Tenda W12 3.0.0.7. The affected element is the function loginCheck of the file /bin/httpd of the component Web Management Interface. This manipulation causes improper authentication. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138274",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138278",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A flaw has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. This impacts the function hexString2bin of the file liblubus.so of the component routerd. Executing a manipulation of the argument key_index can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been published and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138278",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138279",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A vulnerability has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. Affected is an unknown function of the file /www/cgi-bin/telnet. The manipulation of the argument x leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138279",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138280",
+      "score": 10.0,
+      "published": "2026-11-29",
+      "desc": "A vulnerability was found in Tenda FH1201 1.2.0.19(946). Affected by this vulnerability is the function authSecurityHandler of the file /login.asp. The manipulation results in improper authentication. The attack may be launched remotely. The exploit has been made public and could be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138280",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+      "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+      "date": "Sat, 28 Nov 2026 13:38:11",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
+      "url": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
+      "date": "Fri, 27 Nov 2026 22:06:11",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Store App Found Delivering Vinci RAT Capable of Remote System Control",
+      "url": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html",
+      "date": "Fri, 27 Nov 2026 17:19:34",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "How to Keep Your Security Picture Current When Attackers Move at AI Speed",
+      "url": "https://thehackernews.com/2026/11/how-to-keep-your-security-picture.html",
+      "date": "Fri, 27 Nov 2026 16:02:18",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
+      "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
+      "date": "Fri, 27 Nov 2026 14:59:30",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "3小时、200美元，AI挖出Java致命0day",
+      "url": "https://www.anquanke.com/post/id/316568",
+      "date": "2026-11-27 18:25:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "搜个DeepSeek微信没了，高仿官网正在批量投毒",
+      "url": "https://www.anquanke.com/post/id/316565",
+      "date": "2026-11-27 18:22:01",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI攻破安全厂商，锅在一把没回收的密钥",
+      "url": "https://www.anquanke.com/post/id/316541",
+      "date": "2026-11-25 11:03:57",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：Agent 上生产，七成的账不在模型上",
+      "url": "https://www.anquanke.com/post/id/316523",
+      "date": "2026-11-23 10:01:35",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "德国把网络威胁拉到最高档，理由就四个字：智能体 AI",
+      "url": "https://www.anquanke.com/post/id/316536",
+      "date": "2026-11-23 09:51:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "date": "Wed, 18 Nov 2026 02:52:04",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Who Runs the Ransomware Group Qilin?",
+      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+      "date": "Wed, 11 Nov 2026 18:06:01",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ]
+}
