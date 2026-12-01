@@ -1,0 +1,525 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T21:40:32+08:00",
+  "papers": [
+    {
+      "id": "2611.40062v1",
+      "title": "How to Backdoor LLMs via Hardware Model Co-Attack?",
+      "abstract": "Hardware supply-chain attacks are an established threat, and untrusted suppliers co-designing large language models (LLMs) with edge accelerators may access both model weights and hardware designs. A malicious supplier can split a backdoor across them, so a trigger induces an attacker-chosen response only when the modified model and accelerator run together. HAMLOCK demonstrated this threat for image classification, but extending it to generation requires redesigning trigger detection and payload realization. When adapting HAMLOCK to LLMs, larger activations improve trigger detection across diverse trigger positions and context, but are also easier for model-level defenses to detect. We generalize trigger detection to regions of joint activation space that clean inputs rarely reach. Relative orderings among a few activations define such regions without requiring outlier activations or complex hardware. The hardware also distinguishes prompt processing from decoding, allowing the attack to activate on self-generated triggers that the model produces itself even when the input prompt contains no trigger. For payload realization, HAMLOCK's fixed output bias cannot generate coherent, input-dependent responses. We instead encode response behavior in the edited model weights and activate it with a rare activation key supplied only by the compromised hardware. Across three models and three tasks, our attack achieves up to 99.5% success with triggers in input prompts and 99.9% with self-generated triggers on targeted refusal tasks. It preserves the benign utility, evades representative model-level defenses and RTL-level hardware inspections without defense-specific optimization, and adds negligible hardware overhead.",
+      "published": "2026-11-29",
+      "authors": [
+        "Sanskar Amgain",
+        "Sudipta Paria",
+        "Daniel Lobo",
+        "Swarup Bhunia",
+        "Fnu Suya"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.40062v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2611.41116v1",
+      "title": "Reranker Helps, but Not Enough: Towards Strong Poisoning Attacks Against Retrieval-Augmented Generation",
+      "abstract": "Retrieval-Augmented Generation (RAG) augments large language models with external knowledge, which in turn exposes their retrieval corpora to data poisoning risks. However, existing poisoning attacks exhibit limited effectiveness against RAG equipped with a reranker to enhance retrieval quality. Remarkably, this defensive capability requires no adversarial training: a reranker fine-tuned solely on benign, in-domain corpora can effectively filter malicious content. Towards realistic RAG red-teaming, we conclude practical prompt design principles that reveal reranker blind spots. Building on these insights, we introduce the Prompt-Perturbation Poisoning Attack ($\\mathbf{P}^3 \\mathbf{A}$). $\\mathbf{P}^3 \\mathbf{A}$ first employs rule-based prompt engineering to craft initial poisoned texts. It then injects subtle character-level perturbations into these texts, which promotes their ranking by the reranker while maintaining their adversarial effectiveness. These perturbations introduce only about 1% textual change, ensuring the poisoned texts remain natural and readable. Extensive experiments show that $\\mathbf{P}^3 \\mathbf{A}$ achieves strong attack effectiveness and transferability, even when constrained to poisoning a single document. Code is available at https://github.com/YyyxKun/P3A.",
+      "published": "2026-11-30",
+      "authors": [
+        "Xiaokun Yang",
+        "Jian Liang",
+        "Yesheng Liu",
+        "Xin Xiong",
+        "Ran He",
+        "Tieniu Tan"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.41116v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2611.39045v1",
+      "title": "GapAttack: Beyond Target Alignment in Multi-Modal Adversarial Attacks",
+      "abstract": "Multi-modal encoders expose diverse downstream tasks to a shared adversarial attack surface. Existing embedding attacks emphasize target alignment, yet we show that stronger alignment does not necessarily improve downstream attack success. We investigate the role of modality geometry and propose GapAttack, which jointly optimizes target alignment and adversarial embedding placement along a modality axis defined by image and text embedding centroids. Across multiple datasets, encoders, and downstream tasks, GapAttack outperforms baselines by up to 9.2 percentage points in caption generation while maintaining near-perfect targeted classification success. These findings highlight the importance of accounting for modality geometry when attacking shared multi-modal representations.",
+      "published": "2026-11-28",
+      "authors": [
+        "Maitreya Sawai",
+        "Xugui Zhou"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2611.39045v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2611.40001v1",
+      "title": "Poisoning the Evidence: Document and Data Attacks on LLM-driven Retrieval-Assisted Analytical Process-Property Model Generation",
+      "abstract": "Large Language Model (LLM)-driven, retrieval-assisted workflows generate closed-form process-property analytical models by integrating technical literature with small experimental datasets. However, internal agreement between the two sources, literature and dataset, can create a false sense of model validity if both inputs are compromised. We propose a new coordinated dual-channel poisoning approach that constructs a poisoned document and bounded alterations to a numerical dataset from the same model coefficient alteration, such that the altered analytical model achieves the same level of statistical agreement with the poisoned dataset as the baseline model performed with the unpoisoned dataset. We evaluate attack propagation through retrieval, generation, fitting, and selection, accessing prediction accuracy against original clean benchmark data kept outside the attacker's access. Evaluated on a flow assisted laser-induced plasma micro-machining process benchmark, the attack successfully forces poisoned literature claims into retrieved summaries and shifts final process predictions at chosen operating conditions, significantly degrading clean-test accuracy. Furthermore, because coefficient refitting preserves baseline residuals, standard internal diagnostic checks fail to alert users to the compromise. These findings demonstrate that internal consistency between documentation and empirical data cannot substitute for independent model verification against protected ground truth.",
+      "published": "2026-11-29",
+      "authors": [
+        "Hoang Anh Nguyen",
+        "Ziqin Liu",
+        "Yuan Hong",
+        "Hongyi Xu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2611.40001v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2611.41714v1",
+      "title": "Controlled Autonomy for Agentic AI: A Layer-by-Layer Evaluation of Policy Enforcement, Cryptographic Identity and Isolation",
+      "abstract": "Agentic AI systems couple language-model reasoning with tools, credentials and data, so a security failure can become an executed action rather than a wrong answer. We present a layered architecture in which the agent only proposes actions and an external control plane decides, verifying identity, evaluating policy and contextual risk, and checking attestation before any tool executes. We evaluate a prototype by layer-by-layer ablation on 2,000 synthetic requests spanning eight attack families, and on the AgentDojo benchmark. Over ten synthetic corpora, external policy enforcement raises prevention by 6.2 percentage points over role-based access control, but tenant binding alone accounts for most of this gain; against a tenant-aware baseline, policy adds 2.3 points at a false-denial rate of about 4%. Cryptographic credential and attestation checks stop compromised-credential attacks that pass every attribute-level rule, and when the two failures are decoupled, each check catches cases the other misses. On AgentDojo, a gateway built on the same principles blocks 88.9% of side-effecting injection goals while leaving 91 of 97 user tasks unaffected. Memory poisoning, policy conflict and prompt injection remain partly successful in every configuration. Because tool calls are synthetic or replayed rather than generated by a live model, the results characterise the enforcement decision path rather than end-to-end agent robustness.",
+      "published": "2026-11-30",
+      "authors": [
+        "Hisham Ali",
+        "Vasileios Mavroeidis",
+        "Nikolaos Pitropakis",
+        "Sana Ullah Jan",
+        "Jawad Ahmad",
+        "Madjid G. Tehrani"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.41714v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2611.40506v1",
+      "title": "VeilLens: Explainable and Granular Analysis and Protection Against Visual Privacy Risks Beyond Visible Appearance",
+      "abstract": "Recent vision-language models (VLMs) have substantially elevated the threat level of visual privacy. A single shared image can reveal sensitive information not only through explicit identifiers, but also through weak and compositional cues that enable semantic reasoning about identity, precise locations, and social relationships. Existing visual privacy tools primarily target predefined visible identifiers or apply generic image transformations, making them ill-suited for reasoning-capable VLM attackers and offering limited explainability, granularity, and user control. We present VeilLens, an explainable framework that identifies and grounds privacy-relevant cues, protects them through controllable generative editing, and verifies residual leakage in an iterative reasoning--grounding--editing--verification loop. We evaluate VeilLens on 1,454 images with more than 20,000 VLM API calls across compositional privacy, geolocation, and social-relationship inference. VeilLens reduces mean inferred privacy risk by 48.7% on 500 compositional-privacy images and block-level ($\\leq 0.5$ km) geolocation success from 40.2% to 14.6% under Gemini-3.1-Pro-Preview. A 25-participant user study shows improved privacy awareness while preserving image utility, with 70.7% of responses preferring the protected images.",
+      "published": "2026-11-30",
+      "authors": [
+        "Weihao Jin",
+        "Zuchen Li",
+        "Ke Sun"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2611.40506v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2611.39112v1",
+      "title": "Aligning Tool Descriptions and Implementations to Detect Prompt Injections in LLM Agents",
+      "abstract": "Tool-integrated large language model (LLM) agents enable functionalities such as accessing information, managing databases, and sending emails. Because many third-party tools come from untrusted online sources, attackers can exploit tool interactions to launch prompt injection attacks via tools, potentially causing harm through harmful code execution. In this work, we propose a defense that detects prompt injection attacks by comparing tool descriptions with summaries of their corresponding code. To evaluate our approach, we constructed a dataset of 503 tool examples, consisting of 377 prompt injected and 126 benign tools collected and adapted from open-source repositories and existing benchmarks. We evaluate our method across five LLMs and compared its performance against existing prompt injection defenses such as PromptArmor, DataSentinel, LLM-Based Detection, and Perplexity Filter. The experimental results show that our method achieves an overall detection accuracy of 93.8\\%. This work highlights the potential benefits of implementing a description and implementation consistency verification as an additional security mechanism for LLM agents in a tool-integrated environment.",
+      "published": "2026-11-28",
+      "authors": [
+        "Johnny Song",
+        "Shih-Chieh Dai",
+        "Guanhong Tao"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.39112v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2611.38924v1",
+      "title": "Where or Who? Photographer Leakage Flips Visual Geolocation Rankings",
+      "abstract": "Visual geolocation benchmarks measure whether a model can infer where a photo was taken, a capability that powers applications and threatens location privacy. However, we find that most of them also reward recognizing who took the photo. Specifically, in these benchmarks, 55.95% to 98.24% of test images come from photographers who also appear in the reference data (training and retrieval images). To measure this photographer leakage, we build photographer-disjoint reference data for OpenStreetView-5M (OSV-5M) and YFCC4k, each with a size-matched random control. On OSV-5M, separating photographers lowers the country accuracy of three methods spanning generation, retrieval, and classification by 26.62% to 39.01% relative to the control, whereas the control itself changes it by at most 1.24%. As a result, rankings flip on both benchmarks, as the previously top-ranked methods (PLONK and GeoRanker) fall to fourth and third, respectively, while two zero-shot vision-language models rise to first and second. Moreover, attribution shows that the analyzed retrieval methods prefer images of the query's own photographer over other photographers' images with the same DINOv2 similarity and distance. Hence, standard benchmark rankings partly reflect who took a photo rather than where it was taken, which misleads model selection and understates the location privacy risk of zero-shot vision-language models relative to specialized methods. To support geolocation evaluation without photographer leakage, we release photographer-disjoint benchmark (WoW-PD) splits (https://huggingface.co/datasets/TrustAIRLab/WoW-PD ).",
+      "published": "2026-11-28",
+      "authors": [
+        "Yukun Jiang",
+        "Yage Zhang",
+        "Mingjie Li",
+        "Yang Zhang"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.38924v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2611.41404v1",
+      "title": "TimeVault: A B+ Tree with RCU-based Multi-Versioning",
+      "abstract": "As CPU core counts grow, concurrent indexes require synchronization that scales efficiently. In pursuit of scalability, some indexes have adopted Read-Copy-Update (RCU). And while RCU is indeed highly scalable, especially in read-heavy scenarios, RCU's potential extends beyond efficient synchronization. RCU implementations internally create and manage multiple versions of the protected data for synchronization purposes, but do not expose access to older versions to the user. At the same time, MVCC requires multi-version capabilities, such as access to older versions, which DBMSs typically implement separately on top of the used indexes. We present TimeVault, an RCU-based B+ tree that fuses both multi-versioning systems into one dual-purpose system. To this end, we extend traditional QSBR-RCU to Multi-Version RCU, which enables support for atomic range queries and time-travel queries. We further devise Speculative Traversal Locking, a novel, highly efficient locking scheme based on the existence guarantees provided by RCU. In workloads including writes or range queries, TimeVault achieves on average 2-4x and up to 160x higher throughput and up to three orders of magnitude lower tail latency than state-of-the-art indexes.",
+      "published": "2026-11-30",
+      "authors": [
+        "Constantin Pestka",
+        "Marcus Paradies"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2611.41404v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.41880v1",
+      "title": "Remote MCP Endpoints After the Stateless Revision: Compatibility and Protocol-Era Transitions",
+      "abstract": "We measure protocol-era behavior among registry-listed remote Model Context Protocol (MCP) endpoints after the 2026-07-28 stateless revision removed the initialization handshake. We probe a fixed random panel of 1,000 eligible Official MCP Registry entries on 2026-10-24 and 2026-11-24 with one modern server/discover request and one legacy initialize request, without credentials or tool invocation. We classify the evidence exposed by each selected endpoint as legacy-observed-only, dual-era, modern-observed-only, or era-unobservable. Among era-observable entries, the legacy-observed-only share is 0.797 in October and 0.729 in November; a domain-cluster sensitivity interval for the November entry-weighted share is [0.592, 0.824]. Of 422 entries that are legacy-observed-only in October and era-observable at both dates, 27 show an observed transition to dual-era evidence. This entry-level transition is concentrated: 16 occur under one domain, and 17 begin with an HTTP 401 response to modern discovery. A conservative sensitivity analysis restricted to the 386 eligible pairs with baseline-observable modern discovery yields 10 newly observed modern-interface transitions. The study estimates endpoint-response compatibility behavior, separating protocol-era visibility from release provenance. For clients seeking broad reach across the sampled population, the observed prevalence supports retaining legacy initialization fallback. An earlier preprint probed the same registry four weeks after the revision (Sunkavalli, 2026); both studies find legacy-observed-only behavior dominant. Data and code are public.",
+      "published": "2026-11-30",
+      "authors": [
+        "Ziyuan Wang",
+        "Genliang Zhu",
+        "Xiaobo Chen",
+        "Chu Wang"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.NI",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2611.41880v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2611.41806v1",
+      "title": "Towards Decoding Design Intent: Exploring Design Intent from Creative Practitioners' Perspective",
+      "abstract": "Creative processes encompass decision-driven factors and activities when making products or experiences. Throughout this process, \"Design Intent\" comes up as a common, yet nebulous, term to describe and assess this process. However, given the multifaceted nature of design intent, prior definitions are disjointed -- even implicit -- across many disciplines. Moreover, none portray direct accounts from creative practitioners. To address this challenge, we conducted an exploratory study with 10 participants in creative domains. From the study, we derived five themes that characterize design intent from the practitioners' perspective. These themes reflect the factors that define and influence the design intent, objects that contain it, and ways to manifest and realize it. Additionally, we propose a multifaceted definition of design intent by integrating literature across disciplines. Understanding design intent's nuances can help researchers better leverage design intent and empower future creative practice.",
+      "published": "2026-11-30",
+      "authors": [
+        "Alessandra Luz",
+        "David Ledo",
+        "Qian Zhou",
+        "Frederik Brudy",
+        "Daniele Grandi",
+        "George Fitzmaurice"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2611.41806v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-125160",
+      "vendor": "TYPO3",
+      "product": "TYPO3 CMS",
+      "name": "TYPO3 CMS Information Disclosure Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-61500",
+      "vendor": "Rejetto",
+      "product": "HTTP File Server (HFS)",
+      "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-120705",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer XML Injection Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-129243",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136716",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-103406",
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133469",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-41450",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25914",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25915",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-137903",
+      "score": 9.8,
+      "published": "2026-11-30",
+      "desc": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Yirmibeş Yazılım ve Danışmanlık MY ERP allows SQL Injection. This issue affects MY ERP: before 1.204.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137903",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-138670",
+      "score": 9.8,
+      "published": "2026-11-30",
+      "desc": "A weakness has been identified in TOTOLINK X6000R up to 9.4.0cu.1458_B20250708. The impacted element is the function setStaticDhcpRules/arp_bind of the file /usr/sbin/shttpd. Executing a manipulation of the argument ip can lead to authentication bypass using alternate channel. The attack can be launched remotely.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138670",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2023-54425",
+      "score": 9.8,
+      "published": "2026-11-30",
+      "desc": "Kedacom Phoenix surveillance platform streaming media server through 1R2SP8Fix5L contains an unrestricted file upload vulnerability in the /pmc-bin/upload_fcgi endpoint that allows unauthenticated attackers to write arbitrary files outside the intended upload directory. Attackers can send a multipart POST request with path traversal sequences in the uploadDir parameter and an arbitrary uploadName,",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54425",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-107934",
+      "score": 9.1,
+      "published": "2026-11-30",
+      "desc": "A privilege escalation from host to domain admin vulnerability was found in the FreeIPA project. The krbPrincipalMatch matching rule used to enforce Kerberos principal name uniqueness does not perform RFC 4517 insignificant-space normalization, allowing a user who controls a service principal (such as an enrolled host) to create a principal whose krbCanonicalName, krbPrincipalName, or ipaKrbPrinci",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107934",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-108122",
+      "score": 9.8,
+      "published": "2026-11-30",
+      "desc": "A flaw was found in FreeIPA. When NT hash generation is disabled, the `ipaNTHash` attribute written on the next password change is a predictable all-zero value instead of being left unset. FreeIPA's Samba passdb backend accepts this value without validating its contents, allowing a remote attacker who knows a valid username to authenticate as that user via Samba NTLM pass-the-hash, without a passw",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108122",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-90958",
+      "score": 9.1,
+      "published": "2026-11-30",
+      "desc": "A flaw was found in FreeIPA. When AD-trust/SMB support is enabled, SMB/NTLM authentication does not increment the account-lockout failure counter used by Kerberos authentication, allowing an attacker to make unlimited password-guessing attempts against an account over SMB without triggering the configured lockout policy.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90958",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-140094",
+      "score": 9.9,
+      "published": "2026-12-01",
+      "desc": "A flaw was found in openshift-apiserver. Incomplete authorization checks in the TemplateInstance instantiation mechanism allow requests to specify arbitrary group memberships without proper validation. An authenticated attacker with standard template creation permissions (such as the default self-provisioner role) can exploit this flaw by submitting a TemplateInstance request containing forged adm",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-140040",
+      "score": 9.9,
+      "published": "2026-12-01",
+      "desc": "A vulnerability was detected in WAVLINK WL-WN530BE1-A M30BE1_V251117. The affected element is the function port_forward of the file /protocol.csp of the component ioos. Performing a manipulation of the argument Name results in os command injection. Remote exploitation of the attack is possible. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140040",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-140042",
+      "score": 9.9,
+      "published": "2026-12-01",
+      "desc": "A vulnerability has been found in WAVLINK WL-WN530BE1-A M30BE1_V251117. This affects the function FUN_0001f94c of the file /protocol.csp of the component ioos. The manipulation of the argument device_name leads to stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this di",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140042",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-124997",
+      "score": 9.8,
+      "published": "2026-12-01",
+      "desc": "The WP Remote Users Sync plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in versions up to, and including, 2.3.0. The `handle_notification()` function in the Password sync action resolves the target user exclusively by login string via `get_user_by('login', $data['username'])` and performs no cross-site identity attestation — such as email, numeric ID, or UUID mappi",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124997",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+      "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+      "date": "Tue, 01 Dec 2026 18:06:27",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control",
+      "url": "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html",
+      "date": "Tue, 01 Dec 2026 17:03:30",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
+      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+      "date": "Tue, 01 Dec 2026 15:53:27",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Political Prisoners",
+      "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
+      "date": "Tue, 01 Dec 2026 15:07:01",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
+      "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
+      "date": "Tue, 01 Dec 2026 13:08:25",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Agent安全危机，瑞数信息击破“致命三要素”",
+      "url": "https://www.anquanke.com/post/id/316601",
+      "date": "2026-12-01 16:26:20",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：AI竞争的最大误区：高估了模型，低估了数据",
+      "url": "https://www.anquanke.com/post/id/316563",
+      "date": "2026-12-01 15:57:16",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "号称100防渗透的美军云平台破了",
+      "url": "https://www.anquanke.com/post/id/316597",
+      "date": "2026-12-01 15:56:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡",
+      "url": "https://www.anquanke.com/post/id/316589",
+      "date": "2026-11-30 17:46:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI智能体打进电网水厂，欧洲两国同时拉响警报",
+      "url": "https://www.anquanke.com/post/id/316586",
+      "date": "2026-11-30 17:16:50",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "date": "Wed, 18 Nov 2026 02:52:04",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Who Runs the Ransomware Group Qilin?",
+      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+      "date": "Wed, 11 Nov 2026 18:06:01",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ]
+}
