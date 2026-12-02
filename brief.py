@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 SITE = ROOT / "site"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; sec-ai-brief/1.0; +academic project)"}
+UA = {"User-Agent": "sec-ai-brief/1.0 (academic digest; contact: 2025212412@example.edu)"}
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -318,23 +318,35 @@ def fetch_rss(cfg: dict) -> list[dict]:
 # fetch 主流程
 # --------------------------------------------------------------------------
 def cmd_fetch(date: str) -> None:
+    """逐源隔离抓取：任何一个源失败都只记一条告警，不中断整次运行。
+
+    早期版本让单源异常直接冒泡，导致 arXiv 返回 403 时整份简报完全无法生成。
+    对日报类任务而言，缺一个源仍应产出其余内容。
+    """
     cfg = load_config()
     DATA.mkdir(exist_ok=True)
+    warnings: list[str] = []
+
+    def attempt(label: str, fn, *args, unit: str = "条"):
+        try:
+            got = fn(*args)
+            print(f"      {len(got)} {unit}")
+            return got
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"{label}失败：{type(e).__name__}: {e}")
+            print(f"      ! {label}失败，已跳过：{e}", file=sys.stderr)
+            return []
+
     print(f"[1/5] arXiv（{'/'.join(cfg['arxiv']['categories'])}）…")
-    papers = fetch_arxiv(cfg)
-    print(f"      {len(papers)} 篇入选")
+    papers = attempt("arXiv 安全方向抓取", fetch_arxiv, cfg, unit="篇")
     print(f"[2/5] 计算机科学方向（{'/'.join(cfg['cs']['categories'])}）…")
-    papers_cs = fetch_arxiv_cs(cfg)
-    print(f"      {len(papers_cs)} 篇入选")
+    papers_cs = attempt("arXiv 计算机科学方向抓取", fetch_arxiv_cs, cfg, unit="篇")
     print("[3/5] CISA KEV 在野利用清单…")
-    kev = fetch_kev(cfg)
-    print(f"      {len(kev)} 条")
+    kev = attempt("CISA KEV 抓取", fetch_kev, cfg)
     print("[4/5] NVD 新增高危 CVE…")
-    nvd = fetch_nvd(cfg)
-    print(f"      {len(nvd)} 条")
+    nvd = attempt("NVD 抓取", fetch_nvd, cfg)
     print("[5/5] RSS 安全资讯…")
-    news = fetch_rss(cfg)
-    print(f"      {len(news)} 条")
+    news = attempt("RSS 资讯抓取", fetch_rss, cfg)
 
     payload = {
         "date": date,
@@ -344,6 +356,7 @@ def cmd_fetch(date: str) -> None:
         "kev": kev,
         "nvd": nvd,
         "news": news,
+        "warnings": warnings,
     }
     out = DATA / f"{date}.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -411,6 +424,17 @@ def render_html(payload: dict, summ: dict, archive: list[str]) -> str:
   <h1>网安与 AI 前沿简报</h1>
   <div class="meta">{d} ｜ 网络空间安全 · AI 安全交叉 ｜ 生成于 {esc(payload['generated_at'][:16].replace('T',' '))}</div>
 </div>"""]
+
+    # 数据源告警
+    warns = payload.get("warnings") or []
+    if warns:
+        items = "".join(f"<li>{esc(x)}</li>" for x in warns)
+        parts.append(
+            '<div style="border:1px solid #d9b3b3;background:#fdf3f2;color:#7a2020;'
+            'padding:10px 14px;margin:0 0 22px;font-size:13.5px;line-height:1.6">'
+            "<b>数据源告警</b>：本期部分来源未能获取，对应板块可能为空或偏少。"
+            f'<ul style="margin:6px 0 0 18px;padding:0">{items}</ul></div>'
+        )
 
     # 概览
     overview = summ.get("overview") or []
@@ -528,6 +552,11 @@ def render_md(payload: dict, summ: dict) -> str:
     L = [f"# 网安与 AI 前沿简报 · {d}", ""]
     L.append(f"> 生成时间：{payload['generated_at']}　｜　学科方向：网络空间安全 · AI 安全交叉")
     L.append("")
+    if payload.get("warnings"):
+        L.append("> ⚠️ 数据源告警：")
+        for x in payload["warnings"]:
+            L.append(f"> - {x}")
+        L.append("")
     if summ.get("overview"):
         L.append("## 一、今日速览")
         L += [f"- {x}" for x in summ["overview"]]

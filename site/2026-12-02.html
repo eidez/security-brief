@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网安与 AI 前沿简报 · 2026-12-02</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--line:#e2ded5;--accent:#8a1c1c;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font-family:"Georgia","Songti SC","SimSun",serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:56px 28px 96px}
+.masthead{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:28px}
+.kicker{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;
+        letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:34px;margin:10px 0 8px;line-height:1.25}
+.meta{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+h2{font-size:19px;margin:44px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{color:var(--accent);margin-right:8px;font-family:system-ui,sans-serif}
+.lead{font-size:15px;color:#333;margin:6px 0 18px}
+.item{margin:0 0 22px;padding:0 0 18px;border-bottom:1px dotted var(--line)}
+.item:last-child{border-bottom:none}
+.item h3{font-size:16.5px;margin:0 0 4px;line-height:1.5;font-weight:700}
+.item h3 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--accent)}
+.byline{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);margin:0 0 8px}
+.tldr{font-size:14.5px;margin:6px 0}
+.why{font-size:14px;color:#3a3a3c;background:var(--card);border-left:3px solid var(--accent);
+     padding:9px 13px;margin:8px 0}
+.why b{font-weight:700}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.04em;
+     background:#f0ece3;color:#5a5348;border-radius:3px;padding:1px 7px;margin-right:6px}
+.cve{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:nowrap}
+td.date{white-space:nowrap;font-family:system-ui,sans-serif;font-size:12.5px;color:#555}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:13px;margin:10px 0 18px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.05em}
+.score{font-family:system-ui,sans-serif;font-size:13px;background:var(--card);
+       border:1px solid var(--line);padding:12px 16px;margin:18px 0;color:#444}
+ul.trends{margin:8px 0 0 0;padding-left:20px}
+ul.trends li{margin-bottom:8px;font-size:14.5px}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+       font-family:system-ui,sans-serif;font-size:12px;color:var(--muted)}
+a{color:var(--accent)}
+</style></head><body><div class="wrap">
+<div class="masthead">
+  <div class="kicker">Security &amp; AI Frontier Daily</div>
+  <h1>网安与 AI 前沿简报</h1>
+  <div class="meta">2026-12-02 ｜ 网络空间安全 · AI 安全交叉 ｜ 生成于 2026-12-02 17:08</div>
+</div>
+<h2><span class="num">01</span>今日速览</h2>
+<ul class="trends"><li>今天最该先读的是两条同时在说「攻击已进入分钟级」的信号：The Hacker News 报道 Microsoft 披露的一次 AI 辅助攻击在 13 分钟内拿下三台对等服务器，安全客同日的中文报道标题也是「11 分钟打穿服务器」——两者可能是同一事件的不同转述，具体细节以原始披露为准。</li><li>在野利用清单里今天最值得自查的是 GeoServer（CVE-2026-120705 与 CVE-2026-129243 等 4 个编号可串联成未授权远程代码执行）和 Drupal Core（CVE-2026-136716，安装未完成状态下可被未授权接管）；两者都常暴露在公网边界。</li><li>学术侧 RAG 安全今天出现两条相反的绕过路径：SPAR 把投毒文档藏进嵌入空间的稀疏区以躲开「干净文档稀释」，ADMIT 只用少量段落就翻转事实核查结论。两篇合起来否定了「多召回几篇干净文档就能压住投毒」这一常见假设。</li><li>还有两篇在拆评测的水分：NIDS 的稀有一类攻击检测里，数据增强的收益大部分来自训练/测试重复样本与判决阈值平移；音频语言模型的越狱则利用「人耳听到的是正常话、模型却理解成有害指令」的错位。看到「提升 X%」先问评测协议。</li></ul>
+<h2><span class="num">02</span>网络安全前沿</h2>
+<p class="lead">arXiv <code>cs.CR</code> 与 AI 安全交叉方向，按关键词相关度排序后人工/智能体复筛。</p>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2510.25687">Model Inversion meets Cryptographic Fuzzy Extractors</a></h3>
+  <p class="byline"><span class="tag">cs.CR</span><span class="tag">cs.LG</span>Mallika Prabhakar, Louise Xu, Prateek Saxena ｜ 2026-12-01 ｜ arXiv:2510.25687</p>
+  <p class="tldr">首次系统性地密码分析面向 ℓ2 噪声的模糊提取器（FE）：现有方案在真实人脸嵌入上的安全性远低于设计预期，端到端逆推能够高成功率还原本应被 FE 保护的人脸；作者随后给出一个新构造并做了形式化安全证明。</p>
+  <div class="why"><b>为什么值得看：</b>生物特征模板保护这条线长期缺少像样的攻击面分析，这篇补上了缺口。如果你在做 face embedding 的存储或比对，重点看它如何把「FE 参数选得不够」换算成可量化的攻击成本，以及新构造在精度与运行时间上的取舍。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2508.03365">When Good Sounds Go Adversarial: Jailbreaking Audio-Language Models with Benign Inputs</a></h3>
+  <p class="byline"><span class="tag">cs.SD</span><span class="tag">cs.AI</span><span class="tag">cs.CR</span>Dasol Choi, Hiskias Dingeto, Taeyoun Kwon 等 ｜ 2026-12-01 ｜ arXiv:2508.03365</p>
+  <p class="tldr">提出 WhisperInject：把有害载荷嵌进一段人类听起来完全正常的语音里，在 5 个音频语言模型上取得 46–75%（JailbreakBench）与 71–81%（AdvBench）的平均越狱成功率，而盲听实验里人仍能正确听出原本那句无害的话。</p>
+  <div class="why"><b>为什么值得看：</b>它说明文本层面的安全对齐在语音入口上是漏的——先转写再审核的流水线会漏掉声学通道。做语音助手或客服机器人合规的，应把「人耳可懂」与「模型理解」之间的错位当作独立威胁来建模，而不是假设 ASR 转写等于真实输入。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2612.00859">SPAR: Sparse-space Poisoning Attack on Retrieval-Augmented Generation Systems</a></h3>
+  <p class="byline"><span class="tag">cs.CR</span>Qingyuan Zheng, Min Ren, Saihui Hou 等 ｜ 2026-12-01 ｜ arXiv:2612.00859</p>
+  <p class="tldr">SPAR 把投毒文档放进高维嵌入空间的稀疏区，既避开「同批检索到的干净文档把毒性稀释掉」，也降低被无关查询误召回的概率；单文档注入场景下攻击成功率平均比基线高 22%，多文档场景仍领先 8%，并能迁移到未见过的黑盒检索器。</p>
+  <div class="why"><b>为什么值得看：</b>RAG 安全里最常见的安慰是「检索会带回足够多干净证据」。这篇直接把这个安慰变成攻击面：只要在稀疏区放一篇，稀释效应就失效，且论文实测的若干现有防御基本无效。做知识库准入或检索源白名单的，应据此把防线前移到来源可信度，而不是指望多召回。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2509.16870">DecipherGuard: Safeguarding Enterprise Agentic Chatbots from Obfuscation-based Jailbreak Attacks</a></h3>
+  <p class="byline"><span class="tag">cs.SE</span><span class="tag">cs.CR</span>Rui Yang, Michael Fu, Chakkrit Tantithamthavorn 等 ｜ 2026-12-01 ｜ arXiv:2509.16870</p>
+  <p class="tldr">DecipherGuard 在安全分类之前加一层轻量「意图还原」，把混淆过的越狱请求先翻译回本意；在 2.2 万余条查询、10 种越狱手法上达到 94% 防御成功率与 96% 综合护栏得分，且可在本地部署。</p>
+  <div class="why"><b>为什么值得看：</b>企业场景的真实约束往往不是「有没有护栏」，而是数据不能出域、不能调云端 API。这篇给的是可落地的形态（开放权重模型加前置解码层），并给出了与四个现有护栏的对比口径，适合直接当作选型基线。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2510.13842">ADMIT: Few-Shot Knowledge Poisoning Attacks on RAG-Based Fact-Checking</a></h3>
+  <p class="byline"><span class="tag">cs.CL</span><span class="tag">cs.AI</span><span class="tag">cs.CR</span>Yutao Wu, Xiao Liu, Yinghui Li 等 ｜ 2026-12-01 ｜ arXiv:2510.13842</p>
+  <p class="tldr">ADMIT 是黑盒的「少样本」知识投毒：只往知识库注入少量与干净证据文本相似的段落，就能让 RAG 事实核查系统给出错误判决，连理由部分也被带偏，且能跨 LLM 迁移、对现有防御保持有效。</p>
+  <div class="why"><b>为什么值得看：</b>它把投毒成本压到「几段文本」，而这正是多数团队认为「量太小、不值得防」的量级。做事实核查或企业问答的，应关注它对检索召回的依赖，把防御放在入库准入与证据溯源上，而不是只做输出侧二次核查。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2612.00810">Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection</a></h3>
+  <p class="byline"><span class="tag">cs.CR</span><span class="tag">cs.LG</span><span class="tag">cs.NI</span>Huiheng Li, Zikang Liu ｜ 2026-12-01 ｜ arXiv:2612.00810</p>
+  <p class="tldr">在三个公开 NIDS 数据集上重做评测后发现：不去重时 13–44% 的测试流是训练流副本，划分方式造成的波动是随机种子的 3–13 倍；在其中一个数据集上，过采样的全部收益可以被「只平移判决阈值」复现，且没有任何生成器稳定优于类别加权。</p>
+  <div class="why"><b>为什么值得看：</b>这是一篇方法论纠偏：稀有一类攻击检测里「合成数据提升多少」的多数结论可能来自评测泄漏与阈值效应。若要引用某个增强方法的数字，先用它给的检查清单（去重、重复划分、重加权基线、仅阈值基线）复核，否则容易把评测假象当成方法收益。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2612.01196">VishingArena: Evaluating Role-Dependent Safety of AI Agents under Social-Engineering Attacks</a></h3>
+  <p class="byline"><span class="tag">cs.AI</span><span class="tag">cs.CR</span>Jeongmin Lee, Seung Yun, Jinxia Huang ｜ 2026-12-01 ｜ arXiv:2612.01196</p>
+  <p class="tldr">VishingArena 把「AI 在对话里扮演什么角色」当作自变量：同一模型、同一受害人、同一攻击目标，只改变它是直接面对攻击者、按委托人转述行事、还是介入他人对话，安全表现就明显不同，核心冲突是「服从委托人指令」与「保护委托人利益」。</p>
+  <div class="why"><b>为什么值得看：</b>现有 agent 安全评测几乎都是单轮、单角色，这篇指出了一个被忽略的维度：越权往往发生在「代他人行事」的位置上。做电话或客服类 agent 的，可以借用它的角色设定做红队剧本，而不只测「会不会被直接骗」。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2612.02259">Copied and Perturbed: A String-Based Likelihood-Ratio Membership Inference Attack on LLM In-Context Table Synthesis</a></h3>
+  <p class="byline"><span class="tag">cs.CR</span><span class="tag">cs.LG</span><span class="tag">stat.ML</span>Joshua Ward, Haoyuan Cheng, Yue Zhang 等 ｜ 2026-12-01 ｜ arXiv:2612.02259</p>
+  <p class="tldr">String-LRA 用字符级 Witten-Bell trie 估计似然比，专门抓 LLM 生成表格时「照抄原值、只做小幅数字扰动」的痕迹；在 9 个生成器、34 个数据集上 AUC 全面超过字符串空间与特征空间的基线攻击，且约 1 秒 CPU 时间即可完成。</p>
+  <div class="why"><b>为什么值得看：</b>表格合成数据的隐私审计一直用特征空间 MIA，恰好漏掉 LLM 的复制—扰动行为。做合成数据发布或隐私评估的，这是一个便宜且强的审计工具；论文同时说明常见防御对它基本无效，意味着发布前最好自己先跑一遍。</div>
+</div>
+<h2><span class="num">03</span>计算机科学前沿</h2>
+<p class="lead">cs.DC / SE / DB / NI / OS / PL / HC 七个方向各取最新一篇，避免单一子领域刷屏。</p>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2505.02184">LASSI-EE: LLM-Based Automated Refactoring of Parallel Scientific Codes for Energy Efficiency</a></h3>
+  <p class="byline"><span class="tag">cs.AI</span><span class="tag">cs.DC</span><span class="tag">cs.PL</span>Matthew T. Dearing, Yiheng Tao, Xingfu Wu 等 ｜ 2026-12-01 ｜ arXiv:2505.02184</p>
+  <p class="tldr">LASSI-EE 用运行时功耗剖析、能耗感知提示与自纠错回路让 LLM 重构并行科学代码，在 22 个基准、A100 与 MI100 上取得 29%（单次尝试）与 48%（三次取优）的期望节能，且基本不牺牲运行时间与精度。</p>
+  <div class="why"><b>为什么值得看：</b>它把「LLM 写代码」的收益从正确性挪到了能耗这个可度量维度，并提出 energy-reduction@k 这一能容纳失败尝试的指标——这个指标设计本身值得借用，因为多数 LLM 代码实验只报成功样本。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2012.06802">Deep Analysis on Subgraph Isomorphism</a></h3>
+  <p class="byline"><span class="tag">cs.DB</span>Li Zeng, Yan Jiang, Weixin Lu 等 ｜ 2026-12-01 ｜ arXiv:2012.06802</p>
+  <p class="tldr">把七种代表性子图同构算法及其改进版在同一平台、同一数据集上重新实现并统一评测，指出已有工作中存在的实现差异与错误，给出各方案优劣与新的优化方向。</p>
+  <div class="why"><b>为什么值得看：</b>子图同构是图查询与知识图谱的底层算子，这类「统一重实现加复现」的工作比新算法更稀缺。要选型或自己实现剪枝与匹配顺序的，可以直接拿它的对照结果，避免踩已知的实现坑。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2505.14358">Passively Measuring Application Response Latency</a></h3>
+  <p class="byline"><span class="tag">cs.NI</span>Bhavana Vannarth Shobhana, Yen-lin Chien, Mark Doughten 等 ｜ 2026-12-01 ｜ arXiv:2505.14358</p>
+  <p class="tldr">PIRATE 在只能看到客户端到服务器单向流量、且传输头已加密的条件下，用「因果请求对」的时间差估计响应时延，与客户端应用层实测误差在 1% 以内；配套的四层负载均衡把尾延迟降低了 37%。</p>
+  <div class="why"><b>为什么值得看：</b>被动测延迟的难点是看不到响应包，这篇的突破口是把「请求之间的因果关系」当成可用信号。做可观测性或负载调度的，可以把它当作无需埋点的旁路测量方案。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2506.17877">KeepON: Supporting Deterministic Traffic on Standard NICs</a></h3>
+  <p class="byline"><span class="tag">cs.NI</span><span class="tag">cs.OS</span>Chuanyu Xue, Tianyu Zhang, Andrew Loveless 等 ｜ 2026-12-01 ｜ arXiv:2506.17877</p>
+  <p class="tldr">KeepON 用软件驱动在普通网卡上做确定性发送：持续发送定长占位包形成可预测节拍，关键包在预留时隙替换占位包，占位包由首跳交换机丢弃；调度精度比默认驱动高 130 倍，比某硬件方案高 2.1 倍。</p>
+  <div class="why"><b>为什么值得看：</b>它回避了「每个端点都要换专用 TSN 网卡」的成本问题，对工业控制、机载这类端点数量大的场景有意义。值得注意的是它把不确定性转移到了「首跳交换机丢包」这一可控点，这个设计取舍值得借鉴。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2607.08154">Directed Proof-Relevant Logical Relations in Simplicial HoTT</a></h3>
+  <p class="byline"><span class="tag">cs.LO</span><span class="tag">cs.PL</span>Runming Li, Harrison Grodin, Robert Harper ｜ 2026-12-01 ｜ arXiv:2607.08154</p>
+  <p class="tldr">在单纯形同伦类型论里用不等式类型内化对象语言的归约，构造出 directed 且 proof-relevant 的逻辑关系，证明布尔可规范性，并推广到依赖类型、宇宙与二元逻辑关系（得到表示独立性）。</p>
+  <div class="why"><b>为什么值得看：</b>对做类型论或程序语言元理论的人，这是把「归约」而不只是「判断相等」纳入证明相关逻辑关系的一条路径。阅读门槛高，但其中 contravariant family 恰好给出「沿归约反向搬运可计算性证据」的结构，属于方法论层面的贡献。</div>
+</div>
+<div class="item">
+  <h3><a href="https://arxiv.org/abs/2509.12752">Participatory AI: A Democratic Approach to Human-Centered AI</a></h3>
+  <p class="byline"><span class="tag">cs.HC</span>Niklas Elmqvist, Eve Hoggan, Hans-Jörg Schulz 等 ｜ 2026-12-01 ｜ arXiv:2509.12752</p>
+  <p class="tldr">把参与式设计（PD）的五条原则映射到算法自动化面临的四类设计挑战上，提出 Participatory AI，并用具体案例说明如何把模型当作共享的社会技术系统而非专有产品。</p>
+  <div class="why"><b>为什么值得看：</b>这是一篇立场与方法论文，适合用来补「AI 治理」讨论里常被跳过的一环：谁参与设计。做 HCI 或推进内部 AI 工具落地的，可以借它的原则清单检查自己的需求收集环节。</div>
+</div>
+<h2><span class="num">04</span>在野利用（CISA KEV）</h2>
+<p class="lead">已被确认在真实攻击中使用过的漏洞。这是"今晚就动手"优先级最高的信号。</p>
+<table><tr><th>CVE</th><th>厂商 / 产品</th><th>名称</th><th>入库</th><th>勒索利用</th></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160">CVE-2026-125160</a></td><td>TYPO3 / TYPO3 CMS</td><td>TYPO3 CMS Information Disclosure Vulnerability</td><td class="date">2026-11-30</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">CVE-2026-61500</a></td><td>Rejetto / HTTP File Server (HFS)</td><td>Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</td><td class="date">2026-11-30</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705">CVE-2026-120705</a></td><td>OSGeo / GeoServer</td><td>OSGeo GeoServer XML Injection Vulnerability</td><td class="date">2026-11-27</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243">CVE-2026-129243</a></td><td>OSGeo / GeoServer</td><td>OSGeo GeoServer Incorrect Authorization Vulnerability</td><td class="date">2026-11-27</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716">CVE-2026-136716</a></td><td>Drupal / Core</td><td>Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability</td><td class="date">2026-11-27</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103406">CVE-2026-103406</a></td><td>Hewlett Packard Enterprise (HPE) / Juniper Session Smart Conductor and Session Smart Router</td><td>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability</td><td class="date">2026-11-25</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133469">CVE-2026-133469</a></td><td>Vates / Xen Orchestra</td><td>Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability</td><td class="date">2026-11-25</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-41450">CVE-2025-41450</a></td><td>Danfoss / AK-SM 800A Series</td><td>Danfoss AK-SM 800A Series Improper Authentication Vulnerability</td><td class="date">2026-11-25</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-25914">CVE-2023-25914</a></td><td>Danfoss / AK-SM 800A Series</td><td>Danfoss AK-SM 800A Series Path Traversal Vulnerability</td><td class="date">2026-11-25</td><td>Unknown</td></tr>
+<tr><td class="cve"><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-25915">CVE-2023-25915</a></td><td>Danfoss / AK-SM 800A Series</td><td>Danfoss AK-SM 800A Series Improper Input Validation Vulnerability</td><td class="date">2026-11-25</td><td>Unknown</td></tr>
+</table>
+<h2><span class="num">06</span>行业动态</h2>
+<table><tr><th>标题</th><th>来源</th></tr>
+<tr><td><a href="https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html">Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes</a></td><td>The Hacker News</td></tr>
+<tr><td><a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html">WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread</a></td><td>The Hacker News</td></tr>
+<tr><td><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html">Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</a></td><td>The Hacker News</td></tr>
+<tr><td><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers&#x27; API Keys</a></td><td>The Hacker News</td></tr>
+<tr><td><a href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html">Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures</a></td><td>The Hacker News</td></tr>
+<tr><td><a href="https://www.anquanke.com/post/id/316609">AI黑客11分钟打穿服务器，全程没人按过一次回车</a></td><td>安全客</td></tr>
+<tr><td><a href="https://www.anquanke.com/post/id/316601">Agent安全危机，瑞数信息击破“致命三要素”</a></td><td>安全客</td></tr>
+<tr><td><a href="https://www.anquanke.com/post/id/316563">科技云报到：AI竞争的最大误区：高估了模型，低估了数据</a></td><td>安全客</td></tr>
+<tr><td><a href="https://www.anquanke.com/post/id/316597">号称100防渗透的美军云平台破了</a></td><td>安全客</td></tr>
+<tr><td><a href="https://www.anquanke.com/post/id/316589">Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡</a></td><td>安全客</td></tr>
+<tr><td><a href="https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/">CTO of ‘RansomwareHelp’ Indicted for Wire Fraud</a></td><td>Krebs on Security</td></tr>
+<tr><td><a href="https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/">Attackers Used Optimizely to A/B Test Malware on Top Websites</a></td><td>Krebs on Security</td></tr>
+<tr><td><a href="https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/">Who Runs the Ransomware Group Qilin?</a></td><td>Krebs on Security</td></tr>
+</table>
+<h2><span class="num">07</span>趋势观察</h2>
+<p class="lead">跨条目的二次提炼：今天这一批放在一起说明了什么。</p>
+<ul class="trends"><li>RAG 正在变成独立的安全战场，而且攻防两侧都挤在「检索」这一个环节上。今天 SPAR 用稀疏区绕开稀释效应、ADMIT 用少样本注入翻转事实核查结论，从两个方向说明「多召回干净文档」不能自证安全；防守要前移到知识库准入与来源可信度，而不是在输出侧再核一遍。</li><li>「AI 自主攻击」正从论文叙事变成新闻叙事，但可信度分层很明显：一边是厂商披露里可核对的时间线（13 分钟、三台服务器），一边是二手转述。它们共同指向的变化是——攻击的瓶颈从人力与技巧转向算力与编排，而防守侧仍以公告和人工评估为节拍。</li><li>今天多篇论文的共同手法是「拆评测」而不是「提指标」：NIDS 的数据增强收益被指出来自重复样本与阈值平移，音频越狱指出人耳与模型理解之间存在错位。当一个方向的进展看起来太快时，先怀疑评测协议，通常比追新方法回报更高。</li></ul>
+<div class="score"><b>信息密度自评：8/10</b> —— 标题、作者、arXiv 编号、CVE、CVSS 全部来自 arXiv / CISA / NVD 官方接口，事实字段未改写，可逐条回溯；学术侧覆盖 cs.CR 与 AI 安全交叉，另加六个 CS 子方向各一篇保证广度。扣分在于：arXiv 官方 API 对本机出口 IP 持续返回 403，抓取层回退到 arXiv 的 OAI-PMH 接口，因此「最新」按记录创建日期判定而非 API 的提交排序，且回退窗口只有 3 天，候选池比常规日更小；NVD 过去 24 小时恰好没有 Critical 记录，高危漏洞一节为空，今天的漏洞信息实际只由 KEV 承担；另外仍只有预印本，未覆盖顶会正式论文，KEV/NVD 也未与本机资产比对。</div>
+<footer>
+<p>本简报由「抓取脚本 + 智能体」生成：标题、作者、CVE 编号、CVSS 评分全部来自 arXiv / NIST / CISA 官方接口，
+LLM 仅负责撰写摘要与判断，不生成事实字段。</p>
+<p>历史归档：<a href="2026-11-27">2026-11-27</a> · <a href="2026-11-28">2026-11-28</a> · <a href="2026-11-29">2026-11-29</a> · <a href="2026-11-30">2026-11-30</a> · <a href="2026-12-01">2026-12-01</a> · <a href="2026-12-02">2026-12-02</a> ·  ｜ <a href="index.html">返回首页</a></p>
+</footer></div></body></html>
