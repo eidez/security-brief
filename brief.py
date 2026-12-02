@@ -616,8 +616,19 @@ def cmd_summarize(date: str) -> None:
     key = os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("OPENAI_API_KEY")
     base = os.environ.get("BRIEF_API_BASE", "https://api.deepseek.com")
     model = os.environ.get("BRIEF_MODEL", "deepseek-chat")
+
+    # 没有外部密钥时，退到 GitHub Models：用仓库自带的 GITHUB_TOKEN 调用，
+    # 不需要额外付费、不需要用户提供任何 key。
     if not key:
-        print("  · 未配置 DEEPSEEK_API_KEY / OPENAI_API_KEY，跳过判断层（将用摘要原文兜底）")
+        gh_token = os.environ.get("GITHUB_TOKEN")
+        if gh_token:
+            key = gh_token
+            base = os.environ.get("BRIEF_GH_BASE", "https://models.github.ai/inference")
+            model = os.environ.get("BRIEF_GH_MODEL", "openai/gpt-4o-mini")
+            print(f"  · 未配置外部密钥，改用 GitHub Models（{model}）")
+
+    if not key:
+        print("  · 没有任何可用凭据，跳过判断层（将用摘要原文兜底）")
         return
 
     src = DATA / f"{date}.json"

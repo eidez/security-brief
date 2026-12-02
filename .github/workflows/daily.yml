@@ -16,6 +16,7 @@ permissions:
   contents: write   # 回写当日数据
   pages: write      # 发布 Pages
   id-token: write
+  models: read      # 使用 GitHub Models 的免费额度写判断层
 
 concurrency:
   group: pages
@@ -33,8 +34,9 @@ jobs:
 
       - name: 抓取 + 判断 + 渲染
         env:
-          # 在仓库 Settings → Secrets → Actions 里配置；不配也能跑（摘要兜底）
+          # 配了就优先用，没配则回退到 GitHub Models（免费额度，无需额外付费）
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           export TZ=Asia/Shanghai
           DATE=$(date +%F)
