@@ -104,6 +104,7 @@ python brief.py notify --date 2026-11-25
 
 | 渠道 | 需要的 Secret | 说明 |
 |---|---|---|
+| **RSS 订阅** | 无 | 用任意阅读器订阅 `<pages_base>/feed.xml`，零配置、不花钱、不需要任何密钥 |
 | Server酱 | `SERVERCHAN_KEY` | 微信推送，扫码取 key，免费额度足够每日一条 |
 | 飞书群机器人 | `FEISHU_WEBHOOK` | 群里发文本消息，取 webhook 地址即可 |
 | Bark（iOS） | `BARK_URL` | 推到 iPhone 通知中心，`https://api.day.app/<你的key>` |
