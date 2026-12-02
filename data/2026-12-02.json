@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T17:51:17+08:00",
+  "generated_at": "2026-12-02T18:01:17+08:00",
   "papers": [
     {
       "id": "2510.25687",
@@ -396,6 +396,14 @@
   "nvd": [],
   "news": [
     {
+      "title": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+      "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+      "date": "Wed, 02 Dec 2026 14:56:17",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
       "title": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
       "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
       "date": "Wed, 02 Dec 2026 11:52:12",
@@ -423,14 +431,6 @@
       "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
       "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
       "date": "Tue, 01 Dec 2026 21:10:23",
-      "feed": "The Hacker News",
-      "lang": "en",
-      "source": "RSS"
-    },
-    {
-      "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
-      "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
-      "date": "Tue, 01 Dec 2026 18:06:27",
       "feed": "The Hacker News",
       "lang": "en",
       "source": "RSS"

@@ -41,7 +41,7 @@ a{color:var(--accent)}
 <div class="masthead">
   <div class="kicker">Security &amp; AI Frontier Daily</div>
   <h1>网安与 AI 前沿简报</h1>
-  <div class="meta">2026-12-02 ｜ 网络空间安全 · AI 安全交叉 ｜ 生成于 2026-12-02 17:51</div>
+  <div class="meta">2026-12-02 ｜ 网络空间安全 · AI 安全交叉 ｜ 生成于 2026-12-02 18:01</div>
 </div>
 <h2><span class="num">01</span>今日速览</h2>
 <ul class="trends"><li>今天最该先读的是两条同时在说「攻击已进入分钟级」的信号：The Hacker News 报道 Microsoft 披露的一次 AI 辅助攻击在 13 分钟内拿下三台对等服务器，安全客同日的中文报道标题也是「11 分钟打穿服务器」——两者可能是同一事件的不同转述，具体细节以原始披露为准。</li><li>在野利用清单里今天最值得自查的是 GeoServer（CVE-2026-120705 与 CVE-2026-129243 等 4 个编号可串联成未授权远程代码执行）和 Drupal Core（CVE-2026-136716，安装未完成状态下可被未授权接管）；两者都常暴露在公网边界。</li><li>学术侧 RAG 安全今天出现两条相反的绕过路径：SPAR 把投毒文档藏进嵌入空间的稀疏区以躲开「干净文档稀释」，ADMIT 只用少量段落就翻转事实核查结论。两篇合起来否定了「多召回几篇干净文档就能压住投毒」这一常见假设。</li><li>还有两篇在拆评测的水分：NIDS 的稀有一类攻击检测里，数据增强的收益大部分来自训练/测试重复样本与判决阈值平移；音频语言模型的越狱则利用「人耳听到的是正常话、模型却理解成有害指令」的错位。看到「提升 X%」先问评测协议。</li></ul>
@@ -149,11 +149,11 @@ a{color:var(--accent)}
 </table>
 <h2><span class="num">06</span>行业动态</h2>
 <table><tr><th>标题</th><th>来源</th></tr>
+<tr><td><a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html">New TZRat Android Malware Silently Hijacks Phones and Streams Victims&#x27; Screens</a></td><td>The Hacker News</td></tr>
 <tr><td><a href="https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html">Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes</a></td><td>The Hacker News</td></tr>
 <tr><td><a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html">WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread</a></td><td>The Hacker News</td></tr>
 <tr><td><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html">Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</a></td><td>The Hacker News</td></tr>
 <tr><td><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers&#x27; API Keys</a></td><td>The Hacker News</td></tr>
-<tr><td><a href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html">Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures</a></td><td>The Hacker News</td></tr>
 <tr><td><a href="https://www.anquanke.com/post/id/316609">AI黑客11分钟打穿服务器，全程没人按过一次回车</a></td><td>安全客</td></tr>
 <tr><td><a href="https://www.anquanke.com/post/id/316601">Agent安全危机，瑞数信息击破“致命三要素”</a></td><td>安全客</td></tr>
 <tr><td><a href="https://www.anquanke.com/post/id/316563">科技云报到：AI竞争的最大误区：高估了模型，低估了数据</a></td><td>安全客</td></tr>
