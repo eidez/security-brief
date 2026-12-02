@@ -1,8 +1,286 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T17:14:58+08:00",
-  "papers": [],
-  "papers_cs": [],
+  "generated_at": "2026-12-02T17:18:27+08:00",
+  "papers": [
+    {
+      "id": "2510.25687",
+      "title": "Model Inversion meets Cryptographic Fuzzy Extractors",
+      "abstract": "Model inversion attacks pose an open challenge to privacy-sensitive applications that use machine learning (ML) models. For example, face authentication systems use modern ML models to compute embedding vectors from face images of the enrolled users and store them. If leaked, inversion attacks can accurately reconstruct user faces from the leaked vectors. A fuzzy extractor (FE) is a cryptographic primitive with properties that can help defend against model inversion, offering attack-agnostic security without requiring any re-training of the ML model it protects. To date, no systematic cryptanalysis of existing FE schemes that tolerate $\\ell_2$ noise, as needed in modern ML-based face recognition systems, has been conducted. We perform the first in-depth security analysis of existing $\\ell_2$-FE schemes showing that they offer weak security. We also show end-to-end inversion attacks that achieve high success rates in recovering original faces that are meant to be protected by FE schemes. We then offer a simple but new candidate scheme and prove its security formally. Our construction offers the first design point that offers practical runtime, stronger security, and usable accuracy for use in commodity ML-based face authentication.",
+      "published": "2026-12-01",
+      "authors": [
+        "Mallika Prabhakar",
+        "Louise Xu",
+        "Prateek Saxena"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2510.25687",
+      "source": "arXiv(OAI)",
+      "score": 16
+    },
+    {
+      "id": "2508.03365",
+      "title": "When Good Sounds Go Adversarial: Jailbreaking Audio-Language Models with Benign Inputs",
+      "abstract": "Audio language models (ALMs) increasingly mediate human-AI interaction, yet safety mechanisms that rely on text or transcribed speech may overlook vulnerabilities specific to acoustic inputs. We identify an audio-native safety vulnerability: a benign spoken message can be adversarially perturbed so that human listeners still recognize the original message while the model generates harmful content. We introduce WhisperInject, a two-stage white-box attack that constructs such benign-carrier adversarial audio. In Stage 1, RL-PGD uses reward-guided optimization to discover a harmful native payload directly from the target model, removing the need to manually specify a target response. In Stage 2, masked waveform optimization embeds this payload into a benign carrier. Across five ALMs and two safety benchmarks, WhisperInject achieves average attack success rates of 46-75% on JailbreakBench and 71-81% on AdvBench under three evaluation methods. A blind listening study confirms that human listeners can correctly identify the intended benign carrier phrases. These findings reveal a mismatch between human-recognizable linguistic content and ALM behavior, motivating safety mechanisms that account for both acoustic and linguistic information.",
+      "published": "2026-12-01",
+      "authors": [
+        "Dasol Choi",
+        "Hiskias Dingeto",
+        "Taeyoun Kwon",
+        "Bodam Kim",
+        "DongGeon Lee",
+        "Haon Park"
+      ],
+      "categories": [
+        "cs.SD",
+        "cs.AI",
+        "cs.CR",
+        "eess.AS"
+      ],
+      "url": "https://arxiv.org/abs/2508.03365",
+      "source": "arXiv(OAI)",
+      "score": 15
+    },
+    {
+      "id": "2612.00859",
+      "title": "SPAR: Sparse-space Poisoning Attack on Retrieval-Augmented Generation Systems",
+      "abstract": "Retrieval-Augmented Generation (RAG) mitigates large language model hallucinations and provides up-to-date and domain-specific knowledge by retrieving facts from external databases, but this architecture introduces a severe attack surface for knowledge poisoning. To ensure a more secure deployment of RAG systems, it is crucial to explore the boundaries of the vulnerability. However, existing poisoning attacks suffer from a dilution effect, where co-retrieved clean relevant documents provide factual information that overrides poisoned content during the generation, neutralizing the attack. This forces existing attacks to inject more poisoned documents to remain effective. Beyond the dilution effect, placing poisoned payloads within crowded semantic clusters exposes existing attacks to higher rates of unintended recall, as semantically related but distinct non-target queries frequently fetch these poisoned documents, significantly compromising their stealthiness. We introduce a Sparse-space Poisoning Attack on RAG Systems, an approach that exploits the inherent sparsity of high-dimensional embedding spaces for adversarial RAG poisoning. By isolating these poisoned documents into sparse regions in the embedding space with minimal relevant clean documents, SPAR effectively mitigates the dilution effect while reducing unintended recall. SPAR outperforms baselines by an average of 22% in attack success rate under the highly challenging single-document injection setting and maintains an 8% lead in multi-document settings. Notably, the adversarial payloads demonstrate strong transferability to unseen black-box retrievers. We also evaluate several existing defenses, revealing that SPAR remains highly effective and exposing the need for new defense methods.",
+      "published": "2026-12-01",
+      "authors": [
+        "Qingyuan Zheng",
+        "Min Ren",
+        "Saihui Hou",
+        "Huijia Wu",
+        "Weidong Liu",
+        "Zhaofeng He"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.00859",
+      "source": "arXiv(OAI)",
+      "score": 15
+    },
+    {
+      "id": "2509.16870",
+      "title": "DecipherGuard: Safeguarding Enterprise Agentic Chatbots from Obfuscation-based Jailbreak Attacks",
+      "abstract": "Agentic chatbots are increasingly adopted in large-scale enterprises. At our industry partner Transurban, they support customer service tasks, including toll road payments and customer self-service account management. As part of responsible AI practices, it is essential that these systems operate safely and reliably. However, agentic chatbots are particularly vulnerable to jailbreak attacks that can bypass safety controls and trigger unsafe responses or unintended actions on connected enterprise services. Moreover, enterprise deployment imposes strict data residency and regulatory requirements, limiting the use of external, cloud-based guardrail APIs. To address these challenges, we propose DecipherGuard, a locally deployable guardrail framework built on open-weight models, featuring a lightweight deciphering layer that recovers the underlying intent of jailbreak queries prior to safety classification. We evaluate DecipherGuard against four state-of-the-art guardrails on over 22,000 queries, including ten jailbreak attack methods. Our results show that DecipherGuard achieves a defence success rate (DSR) of 94% and the highest Overall Guardrail Performance (OGP) of 96%, effectively balancing strong defence with low false alarms. These findings indicate that our approach provides a viable direction for developing locally deployable guardrails that meet enterprise security and compliance requirements.",
+      "published": "2026-12-01",
+      "authors": [
+        "Rui Yang",
+        "Michael Fu",
+        "Chakkrit Tantithamthavorn",
+        "Chetan Arora",
+        "Joey Chua"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2509.16870",
+      "source": "arXiv(OAI)",
+      "score": 14
+    },
+    {
+      "id": "2510.13842",
+      "title": "ADMIT: Few-Shot Knowledge Poisoning Attacks on RAG-Based Fact-Checking",
+      "abstract": "Knowledge poisoning injects malicious content into the knowledge base of a Retrieval-Augmented Generation (RAG) system to manipulate its outputs. Prior work often assumes that poisoned passages dominate the retrieved context. In real-world fact-checking, however, systems draw on reliable knowledge sources and are expected to justify their verdicts. To examine whether such systems remain vulnerable under these conditions, we propose ADMIT (ADversarial Multi-Injection Technique), a black-box attack that injects only a few passages into the knowledge base, a setting we call few-shot knowledge poisoning. ADMIT-generated misinformation can mislead fact-checkers even in the presence of credible evidence, with incorrect verdicts also appearing in their justifications. Such misinformation is also textually similar to clean evidence. Extensive experiments on four fact-checking benchmarks show that ADMIT is effective across domains, transfers across LLMs, achieves high recall across retrievers, and remains effective against existing defenses. Our code is available at https://github.com/wuyoscar/ADMIT.",
+      "published": "2026-12-01",
+      "authors": [
+        "Yutao Wu",
+        "Xiao Liu",
+        "Yinghui Li",
+        "Yifeng Gao",
+        "Yifan Ding",
+        "Jiale Ding"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2510.13842",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2612.00810",
+      "title": "Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection",
+      "abstract": "Rare attack classes such as web injections, backdoors and worms are the hardest for flow-based network intrusion detectors and have the fewest labelled flows, which has made synthetic training data, most recently from large language models (LLMs), a popular remedy. We show that much of its reported benefit can be produced by the evaluation itself. On CSE-CIC-IDS2018, NF-UNSW-NB15-v3 and CIC-IDS2017, 13-44% of test flows are copies of training flows unless duplicates are removed, results vary 3 to 13 times more across train/test splits than across training seeds, and on one dataset the entire gain of oversampling is reproduced by shifting the decision threshold of an unaugmented detector. We therefore evaluate augmentation under a protocol with de-duplication, repeated splits, reweighting baselines and a threshold-only baseline, covering 13 rare classes, four tree-ensemble detectors and sources from SMOTE and generic tabular generators to fine-tuned LLMs from two model families. The fine-tuned LLMs generate flows that a classifier can barely distinguish from real ones, yet no generator is consistently better than class weighting or random oversampling; augmentation does not improve PR-AUC and increases benign false positives. A controlled experiment shows that the gains come from a shift of the decision boundary whose benefit depends on the attack prior of the test data. Detection is limited by class overlap, which persists with the full flow features and on an industrial network, and richer features help more than any augmentation. We derive an evaluation checklist for researchers and a decision procedure for operators.",
+      "published": "2026-12-01",
+      "authors": [
+        "Huiheng Li",
+        "Zikang Liu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.00810",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2612.01196",
+      "title": "VishingArena: Evaluating Role-Dependent Safety of AI Agents under Social-Engineering Attacks",
+      "abstract": "As AI systems are increasingly delegated authority to act on a user's behalf (holding credentials, executing transactions, and mediating communications), their safety is typically treated as a fixed property of the model and assessed in a single interaction setup. We argue instead that AI safety must also be evaluated with respect to the role an AI occupies within an interaction. To study this, we introduce VishingArena, an adversarial multi-turn social-engineering environment in which an attacker attempts to manipulate a principal simulator into disclosing sensitive information or authorizing consequential actions. Within this environment, we vary the AI's position in the interaction---whether it directly faces the attacker, acts on instructions relayed by the principal, or intervenes in an ongoing attacker-principal exchange---while holding the underlying model, principal, and attack objective fixed. This design enables us to evaluate whether safety behavior remains consistent across interaction configurations and to characterize role-dependent safety failures. In particular, VishingArena instantiates the obedience-protection dilemma---obeying a principal's immediate instructions versus protecting their underlying interests when those instructions may have been shaped by adversarial manipulation---and lets us locate where the resulting risk actually concentrates. Evaluating AI systems across interaction roles is therefore necessary for assessing the safety of agentic systems that act within consequential human interactions.",
+      "published": "2026-12-01",
+      "authors": [
+        "Jeongmin Lee",
+        "Seung Yun",
+        "Jinxia Huang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.01196",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2612.02259",
+      "title": "Copied and Perturbed: A String-Based Likelihood-Ratio Membership Inference Attack on LLM In-Context Table Synthesis",
+      "abstract": "Large Language Models (LLMs) have recently been shown to be excellent generators of tabular synthetic data for small training datasets through in-context learning. Privacy audits of tabular synthetic data, however, largely rely on Membership Inference Attacks (MIAs) that search for overly dense regions of the feature space. LLMs instead generate a table as text: they memorize the categorical values and digit patterns of their context and often reproduce them with small numeric perturbations, a signal that feature-space attacks can miss. We propose the String Likelihood Ratio Attack (String-LRA), a no-box MIA that targets string memorization and perturbation in LLM-generated tabular data. String-LRA uses character and digit Witten-Bell Character Tries fit on a reference sample to estimate a likelihood ratio that weighs whether the values of a synthetic row were reproduced from a target record, exactly or within a neighborhood of its numeric strings, or drawn from the population by chance. In a benchmark of nine generators and 34 datasets, String-LRA outperforms existing string-space attacks and the strongest corresponding baseline among ten feature-space attacks for AUC on every generator. In ablations, we find that String-LRA is insensitive to hyperparameters, needs only a small reference sample to achieve most of its advantage and runs in about a second of CPU time, is model agnostic, and, at the shadow budget we test, matches shadow-model attacks that assume generator access and a much greater computational budget. We further use String-LRA to show that LLMs behaviorally differ in whether they copy values exactly or perturb them, and that many common defenses offer little protection against the attack.",
+      "published": "2026-12-01",
+      "authors": [
+        "Joshua Ward",
+        "Haoyuan Cheng",
+        "Yue Zhang",
+        "Guang Cheng"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "url": "https://arxiv.org/abs/2612.02259",
+      "source": "arXiv(OAI)",
+      "score": 13
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2505.02184",
+      "title": "LASSI-EE: LLM-Based Automated Refactoring of Parallel Scientific Codes for Energy Efficiency",
+      "abstract": "Energy efficiency is a critical objective for high-performance computing, yet optimizing scientific applications for energy has traditionally required deep expertise and substantial manual effort. This paper investigates whether large language models (LLMs) can generate energy-efficient parallel codes when guided by empirical execution feedback, and whether their optimizations adapt to the target application and architecture. We propose LASSI-EE, an automated refactoring framework integrating runtime power profiling, energy-aware prompting, self-correcting feedback loops, and an LLM-as-a-Judge for screening generated code. To quantify expected savings under LLM non-determinism, we introduce energy-reduction@k, a metric that accounts for all generation attempts, including failures. Across twenty-two scientific benchmarks and applications on NVIDIA A100 and AMD MI100 GPUs, compiled at full optimization, LASSI-EE achieves expected energy savings of 29% for a single attempt and 48% when selecting the best of three. Average reductions reach 34%-36% among passing energy-reducing refactorings, largely preserving or improving runtime without precision-reducing transformations.",
+      "published": "2026-12-01",
+      "authors": [
+        "Matthew T. Dearing",
+        "Yiheng Tao",
+        "Xingfu Wu",
+        "Zhiling Lan",
+        "Valerie Taylor"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.DC",
+        "cs.PL",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2505.02184",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2012.06802",
+      "title": "Deep Analysis on Subgraph Isomorphism",
+      "abstract": "Subgraph isomorphism is a well-known NP-hard problem which is widely used in many applications, such as social network analysis and knowledge graph query. Its performance is often limited by the inherent hardness. Several insightful works have been done since 2012, mainly optimizing pruning rules and matching orders to accelerate enumerating all isomorphic subgraphs. Nevertheless, their correctness and performance are not well studied. First, different languages are used in implementation with different compilation flags. Second, experiments are not done on the same platform and the same datasets. Third, some ideas of different works are even complementary. Last but not least, there exist errors when applying some algorithms. In this paper, we address these problems by re-implementing seven representative subgraph isomorphism algorithms as well as their improved versions, and conducting comprehensive experiments on various graphs. The results show pros and cons of state-of-the-art solutions and explore new approaches to optimization.",
+      "published": "2026-12-01",
+      "authors": [
+        "Li Zeng",
+        "Yan Jiang",
+        "Weixin Lu",
+        "Lei Zou"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2012.06802",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2505.14358",
+      "title": "Passively Measuring Application Response Latency",
+      "abstract": "Latency is a key indicator of Internet service performance. Continuously tracking the latency of client requests enables service operators to quickly identify bottlenecks, perform adaptive resource allocation or routing, and mitigate attacks. Passively measuring the response latency at intermediate vantage points is attractive since it provides insight into the experience of real clients without requiring client instrumentation or incurring probing overheads. This paper presents PIRATE, a passive approach to measure response latencies when only the client-to-server traffic is visible, even when transport headers are encrypted. PIRATE estimates the time gap between causal pairs - two requests such that the response to the first triggered the second - as a proxy for the client-side response latency. Our experiments with a realistic web application show that PIRATE can estimate the response latencies measured at the client application layer to within 1 percent. A PIRATE-enhanced layer-4 load balancer (with DSR) cuts tail latencies by 37 percent.",
+      "published": "2026-12-01",
+      "authors": [
+        "Bhavana Vannarth Shobhana",
+        "Yen-lin Chien",
+        "Mark Doughten",
+        "Jonathan Diamant",
+        "Badri Nath",
+        "Shir Landau Feibish"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2505.14358",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2506.17877",
+      "title": "KeepON: Supporting Deterministic Traffic on Standard NICs",
+      "abstract": "Networked mission-critical applications (e.g., avionics control and industrial automation) demand deterministic packet transmissions to meet stringent sensing and control timing requirements. While specialized infrastructures such as Time-Triggered Ethernet and Time-Sensitive Networking (TSN) ensure deterministic data delivery across switches, end devices still require specialized NICs (e.g., TSN NICs or NVIDIA Mellanox) to eliminate endpoint indeterminism. However, deploying such NICs at every endpoint is costly and hinders compatibility with legacy systems. To address this challenge, we propose KeepON, a novel software-based driver model that enables deterministic packet transmission on commodity NICs. The core idea is to continuously transmit fixed-size placeholder packets, establishing a predictable transmission pattern. Mission-critical packets are then precisely inserted into this stream by replacing placeholders at their scheduled transmission slots, ensuring timing accuracy. The placeholder packets are efficiently dropped at the first-hop switch, avoiding negative impacts on network performance. We prototype KeepON by modifying the standard NIC driver of a Raspberry Pi, and integrate it into a real-world TSN testbed. Experimental results show that KeepON achieves up to 130$\\times$ improvement in scheduling accuracy compared to the default driver, and 2.1$\\times$ improvement over a hardware-based solution.",
+      "published": "2026-12-01",
+      "authors": [
+        "Chuanyu Xue",
+        "Tianyu Zhang",
+        "Andrew Loveless",
+        "Song Han"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2506.17877",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2607.08154",
+      "title": "Directed Proof-Relevant Logical Relations in Simplicial HoTT",
+      "abstract": "Some intrinsically typed presentations of type theory use equality types in the meta-language to represent object-language judgmental equality. In such equational syntax, one can define logical relations by assigning proof-relevant computability predicates to judgmental equivalence classes of types and terms. This approach, however, accounts for judgmental equality but not for reduction, which plays a central role in many logical-relations arguments. This paper develops a directed version of proof-relevant logical relations in simplicial homotopy type theory, a directed type theory with an \\emph{inequality} type. In simplicial type theory, we use inequality types to internalize object-language reductions and construct object syntax as a directed quotient inductive type. The central observation is that contravariant families in simplicial type theory provide exactly the proof-relevant form of closure under expansion for logical relations: computability evidence can be transported backward along reductions, with the required functoriality and universal property built in. Using this observation, we construct a unary logical relations model with contravariant computability predicates and prove directed Boolean canonicity: every closed Boolean term reduces to either true or false. We then generalize the construction to dependent type formers and universes, where a comonadic flat modality provides the discreteness needed for type conversion and universe predicates. Finally, we extend the method to binary logical relations, separating vertical reduction from horizontal parametricity and obtaining a proof-relevant account of representation independence.",
+      "published": "2026-12-01",
+      "authors": [
+        "Runming Li",
+        "Harrison Grodin",
+        "Robert Harper"
+      ],
+      "categories": [
+        "cs.LO",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2607.08154",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2509.12752",
+      "title": "Participatory AI: A Democratic Approach to Human-Centered AI",
+      "abstract": "AI's transformative impact on work, education, and everyday life makes it as much a political artifact as a technological one. Current AI models are opaque, centralized, and overly generic. The algorithmic automation they provide threatens human agency and democratic values in both workplaces and daily life. To confront such challenges, we turn to Participatory Design (PD), which was devised in the 1970s to face a similar threat from mechanical automation. In the PD tradition, technology is seen not just as an artifact, but as a locus of democracy. Drawing from this tradition, we propose Participatory AI as a PD approach to human-centered AI that applies five PD principles to four design challenges for algorithmic automation. We use concrete case studies to illustrate how to treat AI models less as proprietary products and more as shared socio-technical systems that enhance rather than diminish human agency, human dignity, and human values.",
+      "published": "2026-12-01",
+      "authors": [
+        "Niklas Elmqvist",
+        "Eve Hoggan",
+        "Hans-Jörg Schulz",
+        "Marianne Graves Petersen",
+        "Peter Dalsgaard",
+        "Ira Assent"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2509.12752",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
   "kev": [
     {
       "cve": "CVE-2026-125160",
@@ -222,7 +500,5 @@
       "source": "RSS"
     }
   ],
-  "warnings": [
-    "arXiv 安全方向抓取失败：RuntimeError: GET failed: http://export.arxiv.org/api/query?search_query=cat%3Acs.CR&start=0&max_results=80&sortBy=submittedDate&sortOrder=descending -> HTTP Error 403: Forbidden"
-  ]
+  "warnings": []
 }
