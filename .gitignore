@@ -3,3 +3,8 @@
 screenshots/_full.png
 .DS_Store
 Thumbs.db
+
+# 调试临时文件
+_probe_*.py
+_list_*.html
+_oai_*.xml

@@ -69,7 +69,93 @@ def load_config() -> dict:
 # --------------------------------------------------------------------------
 # 1. 学术前沿：arXiv
 # --------------------------------------------------------------------------
+OAI = "https://oaipmh.arxiv.org/oai"
+OAI_NS = "{http://www.openarchives.org/OAI/2.0/}"
+ARX_NS = "{http://arxiv.org/OAI/arXiv/}"
+_API_BROKEN = False  # export.arxiv.org 一旦 403，本次运行不再重试
+
+
+def arxiv_oai(cat: str, max_results: int, window_days: int = 3) -> list[dict]:
+    """OAI-PMH 回退：export.arxiv.org 的 API 对云主机/机房出口 IP 常直接返回 403。
+
+    字段语义与 API 一致（标题、作者、摘要、分类都由 arXiv 提供），
+    区别是只能按「分类集合 + datestamp 区间」查询，因此这里按创建日期过滤。
+    """
+    set_spec = "cs:" + cat.replace(".", ":")  # cs.CR -> cs:cs:CR
+    until = dt.date.today()
+    frm = until - dt.timedelta(days=window_days)
+    out, token, pages = [], "", 0
+    while pages < 10:
+        if token:
+            url = f"{OAI}?verb=ListRecords&resumptionToken={urllib.parse.quote(token)}"
+        else:
+            url = (
+                f"{OAI}?verb=ListRecords&metadataPrefix=arXiv&set={set_spec}"
+                f"&from={frm.isoformat()}&until={until.isoformat()}"
+            )
+        root = ET.fromstring(get(url, timeout=90))
+        pages += 1
+        for rec in root.iter(OAI_NS + "record"):
+            md = rec.find(".//" + ARX_NS + "arXiv")
+            if md is None:
+                continue
+            aid = text_of(md, ARX_NS + "id")
+            created = text_of(md, ARX_NS + "created")
+            if not aid or created < frm.isoformat():
+                continue
+            authors = []
+            for a in md.findall(f"{ARX_NS}authors/{ARX_NS}author"):
+                fore = text_of(a, ARX_NS + "forenames")
+                key = text_of(a, ARX_NS + "keyname")
+                authors.append(f"{fore} {key}".strip())
+            out.append(
+                {
+                    "id": aid,
+                    "title": text_of(md, ARX_NS + "title"),
+                    "abstract": text_of(md, ARX_NS + "abstract"),
+                    "published": created,
+                    "authors": authors[:6],
+                    "categories": text_of(md, ARX_NS + "categories").split(),
+                    "url": f"https://arxiv.org/abs/{aid}",
+                    "source": "arXiv(OAI)",
+                }
+            )
+        tok = root.find(".//" + OAI_NS + "resumptionToken")
+        token = (tok.text or "").strip() if tok is not None else ""
+        if not token:
+            break
+    seen, uniq = set(), []
+    for p in sorted(out, key=lambda x: x["published"], reverse=True):
+        if p["id"] in seen:
+            continue
+        seen.add(p["id"])
+        uniq.append(p)
+    return uniq[:max_results]
+
+
 def arxiv_query(search_query: str, max_results: int) -> list[dict]:
+    """按查询取最新论文；API 被拒（403）时自动回退到 OAI-PMH 官方接口。"""
+    global _API_BROKEN
+    cats = re.findall(r"cat:([A-Za-z0-9.\-]+)", search_query)
+    if not _API_BROKEN:
+        try:
+            return arxiv_query_api(search_query, max_results)
+        except Exception as e:  # noqa: BLE001
+            if not cats:
+                raise
+            _API_BROKEN = True
+            print(f"  ! arXiv API 不可用（{e}），回退 OAI-PMH：{', '.join(cats)}", file=sys.stderr)
+    merged: dict[str, dict] = {}
+    for c in cats:
+        try:
+            for p in arxiv_oai(c, max_results):
+                merged.setdefault(p["id"], p)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! OAI 抓取 {c} 失败：{e}", file=sys.stderr)
+    return sorted(merged.values(), key=lambda x: x["published"], reverse=True)[:max_results]
+
+
+def arxiv_query_api(search_query: str, max_results: int) -> list[dict]:
     q = urllib.parse.quote(search_query)
     url = (
         "http://export.arxiv.org/api/query?"
@@ -341,6 +427,8 @@ def cmd_fetch(date: str) -> None:
     papers = attempt("arXiv 安全方向抓取", fetch_arxiv, cfg, unit="篇")
     print(f"[2/5] 计算机科学方向（{'/'.join(cfg['cs']['categories'])}）…")
     papers_cs = attempt("arXiv 计算机科学方向抓取", fetch_arxiv_cs, cfg, unit="篇")
+    seen_ids = {p["id"] for p in papers}
+    papers_cs = [p for p in papers_cs if p["id"] not in seen_ids]  # 同一篇不重复出现两次
     print("[3/5] CISA KEV 在野利用清单…")
     kev = attempt("CISA KEV 抓取", fetch_kev, cfg)
     print("[4/5] NVD 新增高危 CVE…")
