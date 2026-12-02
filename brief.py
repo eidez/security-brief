@@ -513,6 +513,15 @@ def render_html(payload: dict, summ: dict, archive: list[str]) -> str:
   <div class="meta">{d} ｜ 网络空间安全 · AI 安全交叉 ｜ 生成于 {esc(payload['generated_at'][:16].replace('T',' '))}</div>
 </div>"""]
 
+    # 判断层缺失提示（未配置模型时，页面只剩摘要摘录）
+    if not summ.get("papers"):
+        parts.append(
+            '<div style="border:1px solid #d9c9a3;background:#fdf8ec;color:#6b5320;'
+            'padding:10px 14px;margin:0 0 22px;font-size:13.5px;line-height:1.6">'
+            "<b>未生成判断层</b>：本期未配置模型密钥，以下为论文摘要摘录，"
+            "没有「一句话结论」与「为什么值得看」。</div>"
+        )
+
     # 数据源告警
     warns = payload.get("warnings") or []
     if warns:
@@ -802,6 +811,79 @@ def cmd_summarize(date: str) -> None:
     print(f"      判断层已写入 {out}")
 
 
+def cmd_notify(date: str) -> None:
+    """把当日简报推送到手机。按环境变量启用，未配置则跳过。
+
+    支持三种免费渠道，配哪个用哪个：
+      SERVERCHAN_KEY   Server酱（微信推送，扫码取 key）
+      FEISHU_WEBHOOK   飞书群机器人 webhook
+      BARK_URL         Bark（iOS 推送到通知中心）
+    """
+    src = DATA / f"{date}.json"
+    if not src.exists():
+        print("  · 无当日数据，跳过推送")
+        return
+    payload = json.loads(src.read_text(encoding="utf-8"))
+    spath = DATA / f"{date}.summaries.json"
+    summ = json.loads(spath.read_text(encoding="utf-8")) if spath.exists() else {}
+
+    cfg = load_config()
+    base = os.environ.get("PAGES_BASE") or cfg.get("pages_base") or ""
+    page = f"{base}{date}.html" if base else ""
+
+    title = f"网安与 AI 前沿简报 · {date}"
+    lines = []
+    for x in (summ.get("overview") or [])[:3]:
+        lines.append(f"- {x}")
+    if not lines:
+        lines.append(f"- 今日论文 {len(payload.get('papers', []))} 篇、"
+                     f"在野利用 {len(payload.get('kev', []))} 条、"
+                     f"资讯 {len(payload.get('news', []))} 条")
+    if page:
+        lines.append(f"\n[查看完整简报]({page})")
+    body = "\n".join(lines)
+
+    sent = []
+
+    skey = os.environ.get("SERVERCHAN_KEY")
+    if skey:
+        try:
+            data = urllib.parse.urlencode({"title": title, "desp": body}).encode()
+            req = urllib.request.Request(f"https://sctapi.ftqq.com/{skey}.send", data=data)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                ok = json.loads(r.read()).get("code") == 0
+            sent.append(f"Server酱({'成功' if ok else '失败'})")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! Server酱推送失败：{e}", file=sys.stderr)
+
+    hook = os.environ.get("FEISHU_WEBHOOK")
+    if hook:
+        try:
+            body_json = json.dumps({"msg_type": "text",
+                                    "content": {"text": f"{title}\n{body}"}}).encode()
+            req = urllib.request.Request(hook, data=body_json,
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                r.read()
+            sent.append("飞书(已发送)")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! 飞书推送失败：{e}", file=sys.stderr)
+
+    bark = os.environ.get("BARK_URL")
+    if bark:
+        try:
+            url = f"{bark.rstrip('/')}/{urllib.parse.quote(title)}/{urllib.parse.quote(body[:300])}"
+            if page:
+                url += f"?url={urllib.parse.quote(page)}"
+            with urllib.request.urlopen(url, timeout=30) as r:
+                r.read()
+            sent.append("Bark(已发送)")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! Bark 推送失败：{e}", file=sys.stderr)
+
+    print("      推送：" + ("、".join(sent) if sent else "未配置任何渠道，跳过"))
+
+
 def cmd_render(date: str) -> None:
     src = DATA / f"{date}.json"
     if not src.exists():
@@ -840,7 +922,7 @@ def cmd_render(date: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="网安 + AI 前沿信息每日简报")
-    ap.add_argument("cmd", choices=["fetch", "summarize", "render", "all"])
+    ap.add_argument("cmd", choices=["fetch", "summarize", "render", "notify", "all"])
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
     if a.cmd in ("fetch", "all"):
@@ -849,6 +931,8 @@ def main() -> None:
         cmd_summarize(a.date)
     if a.cmd in ("render", "all"):
         cmd_render(a.date)
+    if a.cmd in ("notify", "all"):
+        cmd_notify(a.date)
 
 
 if __name__ == "__main__":

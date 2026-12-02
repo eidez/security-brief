@@ -45,6 +45,9 @@ python brief.py render --date 2026-11-25
 
 # 依次执行以上三步
 python brief.py all --date 2026-11-25
+
+# 推送到手机（需先配置渠道，见下文）
+python brief.py notify --date 2026-11-25
 ```
 
 环境变量均为可选：
@@ -82,12 +85,39 @@ python brief.py all --date 2026-11-25
 0 8 * * * cd /path/to/security-brief && python3 brief.py all
 ```
 
+### 开关（暂停与恢复）
+
+总开关在 `config.json`：
+
+```json
+"enabled": true
+```
+
+- 改为 `false` → 下一次定时运行直接跳过，不抓取、不渲染、不发布；工作流日志里会给出一条「已暂停」提示。
+- 改回 `true` → 次日自动恢复，也可以到 Actions 页面点 `Run workflow` 立即补一期。
+
+改这个字段不需要动代码，手机上用 GitHub 网页或 App 编辑 `config.json` 即可。
+
+### 推送（可选）
+
+`notify` 支持三种免费渠道，配哪一个就用哪一个，可以同时配：
+
+| 渠道 | 需要的 Secret | 说明 |
+|---|---|---|
+| Server酱 | `SERVERCHAN_KEY` | 微信推送，扫码取 key，免费额度足够每日一条 |
+| 飞书群机器人 | `FEISHU_WEBHOOK` | 群里发文本消息，取 webhook 地址即可 |
+| Bark（iOS） | `BARK_URL` | 推到 iPhone 通知中心，`https://api.day.app/<你的key>` |
+
+三个都放在 `Settings → Secrets and variables → Actions`。都不配时，`notify` 只打印一行「未配置任何渠道，跳过」，不影响网页发布。
+
 ---
 
 ## 四、配置（`config.json`）
 
 | 字段 | 说明 |
 |---|---|
+| `enabled` | 总开关。`false` 时定时任务直接跳过，不抓取、不发布 |
+| `pages_base` | 简报对外地址前缀，推送消息里的链接由它拼出 |
 | `arxiv.cr_max_results` | cs.CR 抓取上限（默认 80） |
 | `arxiv.ai_max_results` | cs.AI/CL/LG 抓取上限，仅保留命中安全关键词的（默认 80） |
 | `arxiv.top_n` | 网络安全方向最终入选篇数（默认 8） |

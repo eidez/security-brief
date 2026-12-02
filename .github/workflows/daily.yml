@@ -2,7 +2,7 @@ name: 每日网安与 AI 前沿简报
 
 on:
   schedule:
-    # UTC 00:00 = 北京时间 08:00
+    # UTC 00:00 = 北京时间 08:00（GitHub 高峰期可能延迟数小时）
     - cron: "0 0 * * *"
   workflow_dispatch: {}
   push:
@@ -25,18 +25,38 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.gate.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
 
+      # 总开关：改 config.json 里的 "enabled" 即可暂停/恢复，无需改动本文件
+      - name: 读取开关
+        id: gate
+        run: |
+          E=$(python3 -c "import json;print('true' if json.load(open('config.json')).get('enabled', True) else 'false')")
+          echo "enabled=$E" >> "$GITHUB_OUTPUT"
+          echo "config.json → enabled = $E"
+
+      - name: 已暂停，跳过本次
+        if: steps.gate.outputs.enabled != 'true'
+        run: echo "::notice title=简报已暂停::config.json 中 enabled 为 false，本次未执行。改回 true 即可恢复。"
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.enabled == 'true'
         with:
           python-version: "3.11"
 
-      - name: 抓取 + 判断 + 渲染
+      - name: 抓取 + 判断 + 渲染 + 推送
+        if: steps.gate.outputs.enabled == 'true'
         env:
-          # 配了就优先用，没配则回退到 GitHub Models（免费额度，无需额外付费）
+          # 模型：配了 DeepSeek 优先用，否则回退 GitHub Models（免费额度）
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          # 推送：配哪个用哪个，都不配则只更新网页
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          BARK_URL: ${{ secrets.BARK_URL }}
         run: |
           export TZ=Asia/Shanghai
           DATE=$(date +%F)
@@ -45,6 +65,7 @@ jobs:
           echo "DATE=$DATE" >> "$GITHUB_ENV"
 
       - name: 回写当日数据与页面
+        if: steps.gate.outputs.enabled == 'true'
         run: |
           git config user.name  "brief-bot"
           git config user.email "brief-bot@users.noreply.github.com"
@@ -52,17 +73,19 @@ jobs:
           git diff --staged --quiet || git commit -m "chore(brief): ${{ env.DATE }}"
           git push || echo "无可推送内容"
 
-      # 首次运行时自动启用 Pages（仓库 Settings → Pages 不用手点）
       - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.enabled == 'true'
         with:
           enablement: true
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.enabled == 'true'
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -79,5 +79,7 @@
     "per_category": 12,
     "per_category_take": 1,
     "top_n": 7
-  }
+  },
+  "enabled": true,
+  "pages_base": "https://eidez.github.io/security-brief/"
 }
