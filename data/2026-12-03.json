@@ -1,0 +1,572 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T03:35:45+08:00",
+  "papers": [
+    {
+      "id": "2612.00859v1",
+      "title": "SPAR: Sparse-space Poisoning Attack on Retrieval-Augmented Generation Systems",
+      "abstract": "Retrieval-Augmented Generation (RAG) mitigates large language model hallucinations and provides up-to-date and domain-specific knowledge by retrieving facts from external databases, but this architecture introduces a severe attack surface for knowledge poisoning. To ensure a more secure deployment of RAG systems, it is crucial to explore the boundaries of the vulnerability. However, existing poisoning attacks suffer from a dilution effect, where co-retrieved clean relevant documents provide factual information that overrides poisoned content during the generation, neutralizing the attack. This forces existing attacks to inject more poisoned documents to remain effective. Beyond the dilution effect, placing poisoned payloads within crowded semantic clusters exposes existing attacks to higher rates of unintended recall, as semantically related but distinct non-target queries frequently fetch these poisoned documents, significantly compromising their stealthiness. We introduce a Sparse-space Poisoning Attack on RAG Systems, an approach that exploits the inherent sparsity of high-dimensional embedding spaces for adversarial RAG poisoning. By isolating these poisoned documents into sparse regions in the embedding space with minimal relevant clean documents, SPAR effectively mitigates the dilution effect while reducing unintended recall. SPAR outperforms baselines by an average of 22% in attack success rate under the highly challenging single-document injection setting and maintains an 8% lead in multi-document settings. Notably, the adversarial payloads demonstrate strong transferability to unseen black-box retrievers. We also evaluate several existing defenses, revealing that SPAR remains highly effective and exposing the need for new defense methods.",
+      "published": "2026-12-01",
+      "authors": [
+        "Qingyuan Zheng",
+        "Min Ren",
+        "Saihui Hou",
+        "Huijia Wu",
+        "Weidong Liu",
+        "Zhaofeng He"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.00859v1",
+      "source": "arXiv",
+      "score": 15
+    },
+    {
+      "id": "2612.02259v1",
+      "title": "Copied and Perturbed: A String-Based Likelihood-Ratio Membership Inference Attack on LLM In-Context Table Synthesis",
+      "abstract": "Large Language Models (LLMs) have recently been shown to be excellent generators of tabular synthetic data for small training datasets through in-context learning. Privacy audits of tabular synthetic data, however, largely rely on Membership Inference Attacks (MIAs) that search for overly dense regions of the feature space. LLMs instead generate a table as text: they memorize the categorical values and digit patterns of their context and often reproduce them with small numeric perturbations, a signal that feature-space attacks can miss. We propose the String Likelihood Ratio Attack (String-LRA), a no-box MIA that targets string memorization and perturbation in LLM-generated tabular data. String-LRA uses character and digit Witten-Bell Character Tries fit on a reference sample to estimate a likelihood ratio that weighs whether the values of a synthetic row were reproduced from a target record, exactly or within a neighborhood of its numeric strings, or drawn from the population by chance. In a benchmark of nine generators and 34 datasets, String-LRA outperforms existing string-space attacks and the strongest corresponding baseline among ten feature-space attacks for AUC on every generator. In ablations, we find that String-LRA is insensitive to hyperparameters, needs only a small reference sample to achieve most of its advantage and runs in about a second of CPU time, is model agnostic, and, at the shadow budget we test, matches shadow-model attacks that assume generator access and a much greater computational budget. We further use String-LRA to show that LLMs behaviorally differ in whether they copy values exactly or perturb them, and that many common defenses offer little protection against the attack.",
+      "published": "2026-12-01",
+      "authors": [
+        "Joshua Ward",
+        "Haoyuan Cheng",
+        "Yue Zhang",
+        "Guang Cheng"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "url": "https://arxiv.org/abs/2612.02259v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.01196v1",
+      "title": "VishingArena: Evaluating Role-Dependent Safety of AI Agents under Social-Engineering Attacks",
+      "abstract": "As AI systems are increasingly delegated authority to act on a user's behalf (holding credentials, executing transactions, and mediating communications), their safety is typically treated as a fixed property of the model and assessed in a single interaction setup. We argue instead that AI safety must also be evaluated with respect to the role an AI occupies within an interaction. To study this, we introduce VishingArena, an adversarial multi-turn social-engineering environment in which an attacker attempts to manipulate a principal simulator into disclosing sensitive information or authorizing consequential actions. Within this environment, we vary the AI's position in the interaction---whether it directly faces the attacker, acts on instructions relayed by the principal, or intervenes in an ongoing attacker-principal exchange---while holding the underlying model, principal, and attack objective fixed. This design enables us to evaluate whether safety behavior remains consistent across interaction configurations and to characterize role-dependent safety failures. In particular, VishingArena instantiates the obedience-protection dilemma---obeying a principal's immediate instructions versus protecting their underlying interests when those instructions may have been shaped by adversarial manipulation---and lets us locate where the resulting risk actually concentrates. Evaluating AI systems across interaction roles is therefore necessary for assessing the safety of agentic systems that act within consequential human interactions.",
+      "published": "2026-12-01",
+      "authors": [
+        "Jeongmin Lee",
+        "Seung Yun",
+        "Jinxia Huang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.01196v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.00810v1",
+      "title": "Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection",
+      "abstract": "Rare attack classes such as web injections, backdoors and worms are the hardest for flow-based network intrusion detectors and have the fewest labelled flows, which has made synthetic training data, most recently from large language models (LLMs), a popular remedy. We show that much of its reported benefit can be produced by the evaluation itself. On CSE-CIC-IDS2018, NF-UNSW-NB15-v3 and CIC-IDS2017, 13-44% of test flows are copies of training flows unless duplicates are removed, results vary 3 to 13 times more across train/test splits than across training seeds, and on one dataset the entire gain of oversampling is reproduced by shifting the decision threshold of an unaugmented detector. We therefore evaluate augmentation under a protocol with de-duplication, repeated splits, reweighting baselines and a threshold-only baseline, covering 13 rare classes, four tree-ensemble detectors and sources from SMOTE and generic tabular generators to fine-tuned LLMs from two model families. The fine-tuned LLMs generate flows that a classifier can barely distinguish from real ones, yet no generator is consistently better than class weighting or random oversampling; augmentation does not improve PR-AUC and increases benign false positives. A controlled experiment shows that the gains come from a shift of the decision boundary whose benefit depends on the attack prior of the test data. Detection is limited by class overlap, which persists with the full flow features and on an industrial network, and richer features help more than any augmentation. We derive an evaluation checklist for researchers and a decision procedure for operators.",
+      "published": "2026-12-01",
+      "authors": [
+        "Huiheng Li",
+        "Zikang Liu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.00810v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.01318v1",
+      "title": "Towards Computational Robustness of Latent Diffusion Watermarking Against Removal Attacks with Adaptive Detector Access",
+      "abstract": "A central security concern in watermarking AI-generated content is resistance to removal attacks. While progress has been made in protecting watermarks, defending against attackers who can adaptively query a detector remains challenging. We study latent-space watermarking for diffusion models, in which an attacker perturbs the watermarked latent representation. We formalize computational robustness against probabilistic polynomial-time (PPT) attackers with adaptive access to a detector oracle and a sampling oracle: no PPT attacker can remove the watermark using a perturbation within a prescribed bound, except with negligible probability, so that within this bound no attacker does better than white noise. Our main result identifies three conditions on a scheme that together suffice for computational robustness: a pseudorandom sampler, selective feedback suppression in the detector, and robustness against attackers with sampler access only. We then enhance an existing scheme that already satisfies the third condition to satisfy all three: the enhanced detector reconstructs the issued latent and bases its decision on the distance to it, thereby limiting the information revealed through detector queries. We prove that the enhanced scheme is computationally robust. Although the guarantee is asymptotic, the security parameter is tied to the latent-space dimension, which is large in practical diffusion models, e.g., 16,384 in Stable Diffusion (SD) 2.1. Empirical analysis on SD 2.1 shows that practical parameter choices are attainable, and black-box attacks that remove the baseline watermark at half the white-noise distortion gain no advantage against ours.",
+      "published": "2026-12-01",
+      "authors": [
+        "De Zhang Lee",
+        "Ee-Chien Chang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.01318v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.00836v1",
+      "title": "Now You See It, Now You Don't: Manipulating Perception and Attention in Code Vulnerability Detection LLM Agents",
+      "abstract": "Emerging code vulnerability detection agents (VDAs) enhance conventional LLM-based vulnerability detectors (LLM-VDs) by using tools to acquire program structure, non-local context, or vulnerability knowledge, enabling reasoning beyond initial prompts. However, whether this perception augmentation provides adversarial robustness remains unknown. Our pilot evaluation reveals that tool augmentation reduces the average evasion rate of existing attacks from 61.19% against LLM-VDs to 25.43% against LLM-VDAs. This poses a new challenge: effective attacks must manipulate both the underlying LLM and the agent's code-dependent acquisition and integration of supplementary information. We uncover a coupled attack surface spanning VDA perception and LLM attention. Attacker-controlled semantic anchors influence what supplementary information a VDA acquires and associates with vulnerable code, while dispersed vulnerability cues and plausible safety semantics redirect the LLM toward an incorrect hypothesis. Based on this insight, we present PAMA (Perception and Attention Manipulation Attack), a black-box attack framework that jointly targets both layers. PAMA composes four strategies that manipulate lexical anchors, vulnerability-related logic, non-executable context, and defensive semantics. It systematically explores their combinations, infers the victim's perception mode, and selects a mode-matched combination while validating syntax, perturbation magnitude, and vulnerability preservation. PAMA achieves a 60.98% average evasion rate across diverse LLM-VDAs, outperforming the strongest baseline by 25.23%. It generalizes across four underlying LLMs and generates adversarial samples that are hardest for human evaluators to detect. Furthermore, PAMA is highly cost-efficient, requiring only 17,706.36 tokens per attack (2.7 to 5.8 less than baselines).",
+      "published": "2026-12-01",
+      "authors": [
+        "Shanquan Yang",
+        "Boyu Kuang",
+        "Chunyi Zhou",
+        "Yifeng Zheng",
+        "Yansong Gao",
+        "Anmin Fu"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.00836v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2611.41714v1",
+      "title": "Controlled Autonomy for Agentic AI: A Layer-by-Layer Evaluation of Policy Enforcement, Cryptographic Identity and Isolation",
+      "abstract": "Agentic AI systems couple language-model reasoning with tools, credentials and data, so a security failure can become an executed action rather than a wrong answer. We present a layered architecture in which the agent only proposes actions and an external control plane decides, verifying identity, evaluating policy and contextual risk, and checking attestation before any tool executes. We evaluate a prototype by layer-by-layer ablation on 2,000 synthetic requests spanning eight attack families, and on the AgentDojo benchmark. Over ten synthetic corpora, external policy enforcement raises prevention by 6.2 percentage points over role-based access control, but tenant binding alone accounts for most of this gain; against a tenant-aware baseline, policy adds 2.3 points at a false-denial rate of about 4%. Cryptographic credential and attestation checks stop compromised-credential attacks that pass every attribute-level rule, and when the two failures are decoupled, each check catches cases the other misses. On AgentDojo, a gateway built on the same principles blocks 88.9% of side-effecting injection goals while leaving 91 of 97 user tasks unaffected. Memory poisoning, policy conflict and prompt injection remain partly successful in every configuration. Because tool calls are synthetic or replayed rather than generated by a live model, the results characterise the enforcement decision path rather than end-to-end agent robustness.",
+      "published": "2026-11-30",
+      "authors": [
+        "Hisham Ali",
+        "Vasileios Mavroeidis",
+        "Nikolaos Pitropakis",
+        "Sana Ullah Jan",
+        "Jawad Ahmad",
+        "Madjid G. Tehrani"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2611.41714v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.02318v1",
+      "title": "AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection",
+      "abstract": "Pre-inference defenses provide a lightweight and model-agnostic approach to mitigating prompt injection attacks in Large Language Model (LLM) applications. However, their practical reliability depends not only on detecting adversarial inputs, but also on preserving legitimate requests across heterogeneous data distributions. This paper investigates this challenge through AETHON, a deterministic pre-inference middleware combining rule-based detection with a calibrated TF-IDF/logistic-regression classifier. We extend the analysis of a previously reported experimental evaluation comprising 546 training prompts, 116 calibration prompts, and 7,064 external observations across four benchmarks, without introducing new model inference or experimental runs. Despite achieving an AUROC of 0.9515 on validation data, the detector exhibited substantial degradation under distribution shift, reaching an external macro AUROC of 0.5500. At the selected operating threshold, AETHON achieved a dataset-macro true-positive rate of 0.8098, accompanied by a false-positive rate of 0.6924. Moreover, 69.9% of benign NotInject prompts were incorrectly rejected, while the heuristic layer provided no additional detections beyond the supervised classifier. By distinguishing dataset-macro from pooled evaluation, examining the contribution of individual detection layers, and characterizing threshold-transfer failures, this study exposes critical limitations of conventional guardrail evaluation. The findings establish practical requirements for calibration governance, false-positive control, and reproducible security assessment, positioning AETHON as an efficient and auditable experimental framework while demonstrating why deployment readiness cannot be inferred from computational efficiency or in-domain detection performance alone.",
+      "published": "2026-12-01",
+      "authors": [
+        "Leonardo Bruscagini de Lima",
+        "Jorge Valverde-Rebaza",
+        "Alexandre de Barros Barreto",
+        "Yuzo Iano"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.02318v1",
+      "source": "arXiv",
+      "score": 11
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.02355v1",
+      "title": "Deterministic Gossiping and Sparse Reporting in Directed Radio Networks",
+      "abstract": "We study deterministic gossiping with unrestricted packets in strongly connected directed radio networks with unknown topology and no collision detection. For polynomially bounded identifiers, our protocol bounds the round count by the smaller of the four-thirds power of the station count and the three-fifths power of the product of the station and arc counts, up to polylogarithmic factors. It achieves this bound without knowing the arc count. Replaying transmission decisions lets receivers publish acknowledgments in parallel and eliminates a scan of the identifier range. In linearly sparse networks the resulting exponent is six-fifths. We also give a deterministic protocol that publishes one genuine witness per distinct key even when several stations propose the same key. When the key count lies between one and the station count, the round bound is the station count times the square root of the key count, up to polylogarithmic factors. The key count may be unknown. Routes recovered from marked stations' reports certify a gathering tree. Gossiping can then adapt between learning incoming layers and delivering the records of stations still outside the tree.",
+      "published": "2026-12-01",
+      "authors": [
+        "Qin Xin"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.02355v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.02442v1",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "abstract": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+      "published": "2026-12-01",
+      "authors": [
+        "Zezi Zeng",
+        "Yuke Zhao",
+        "Muzhao Tian",
+        "Yifan Yang",
+        "Qi Dai",
+        "Bei Liu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.02442v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.02237v1",
+      "title": "The Selfish Models Property: Bounding the Complexity of Query Containment and Entailment Problems",
+      "abstract": "Query containment is the fundamental problem of deciding, given two database queries, if the result of the first query is always contained in the result of the second query. For a number of established query classes, an instance of this problem can be decided by computing a set of models of the first query, and then evaluating the second query on each of the models. We formalize this phenomenon by introducing the selfish models property; this property gives an avenue for establishing both the decidability of and complexity upper bounds for containment problems. Using this property, we show how existing results can be uniformly derived, and we present two significant novel positive results for first-order query containment problems, exhibiting complexity upper bounds for containment problems that were not previously known to be decidable.",
+      "published": "2026-12-01",
+      "authors": [
+        "Hubie Chen"
+      ],
+      "categories": [
+        "cs.DB",
+        "cs.LO"
+      ],
+      "url": "https://arxiv.org/abs/2612.02237v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.02371v1",
+      "title": "Vsock-net: Safe and Fast Paravirtualized Network I/O for Confidential VMs",
+      "abstract": "Confidential Virtual Machines (CVMs) are increasingly deployed to secure proprietary workloads and data in multi-tenant cloud environments. However, the Trusted Computing Base (TCB) of CVMs includes a complex and potentially buggy kernel network stack, in which any vulnerability can compromise their security guarantees. We present Vsock-net, a novel paravirtualized network delegation architecture for Linux-based CVMs that leverages the virtio-vsock device to transparently proxy guest network traffic to the host, completely eliminating the TCP/IP stack from the guest TCB. Vsock-net optimizes the network data path to reduce the performance overhead typically associated with network delegation, while enhancing virtio-vsock to meet the demands of cloud workloads. The evaluation of our Linux Vsock-net prototype on KVM demonstrates that it significantly outperforms the state-of-the-art approach. Furthermore, we show that reducing TCB for security does not compromise efficiency: Vsock-net can outperform de facto virtio-net configurations that rely on a full in-guest Linux TCP/IP stack. In addition, our virtio-vsock optimizations substantially improve performance over mainline virtio-vsock, enabling a highly efficient communication channel within the virtualization infrastructure.",
+      "published": "2026-12-01",
+      "authors": [
+        "Yun-Tang Chang",
+        "Hao-Jung Wei",
+        "Shih-Wei Li"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.NI",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.02371v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.02176v1",
+      "title": "Hotness Fragmentation Limits Linux Proactive Reclaim: An Experimental Study of Object Placement, zswap, and cgroup v2 memory.reclaim",
+      "abstract": "Data centers reclaim memory from running jobs to fit more work on each server, but Linux decides what to reclaim one 4 KiB page at a time while applications use memory one small object at a time. Banakar et al. (2026) call the resulting waste hotness fragmentation: a single frequently used object keeps an entire page resident, together with the cold bytes around it. This paper measures how much memory that costs a stock Linux kernel. A purpose-built C workload places the same number of hot 64-byte objects in a 4 GiB arena either scattered at random or packed contiguously, and a driver reclaims memory in steps through cgroup v2 memory.reclaim into zswap with disk writeback disabled. Across 36 runs (two layouts, hot sets of 1%, 5% and 20%, lz4 and zstd compressors, three repetitions), packing saved 40.0-69.7% of memory, while scattering saved 0-37.0%. At a 5% hot set the gap was 48.0% against 1.9% with lz4. With the compression ratio measured from zswap's counters, savings matched a simple model, the fraction of pages holding no hot object times one minus the inverse compression ratio, to within one percentage point in every configuration, and to within 0.02 points when measured against the arena alone. Reclaiming cold pages caused no lasting slowdown; reclaiming beyond them evicted hot pages that faulted straight back in, costing a median 1.3-2.7 times the baseline loop time while saving nothing. Two validity problems found during pilot runs, swap readahead and shared-cache timing noise, are reported with their fixes.",
+      "published": "2026-12-01",
+      "authors": [
+        "Lin Ju"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.PF"
+      ],
+      "url": "https://arxiv.org/abs/2612.02176v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.02336v1",
+      "title": "When do stateful traversals fuse?",
+      "abstract": "Gibbons and Oliveira proved that two monadic traversals fuse, \\(\\mapM f\\kc\\mapM g=\\mapM(f\\kc g)\\), when the monad is commutative. The state monad is not commutative, so for stages that share a state the equation has to be checked pipeline by pipeline. We ask how hard this check is. Each stage is a total function given by a table over a finite state set and finite element types, and the two programs must return the same list and the same final state. An unsafe pipeline of \\(r\\) stages over \\(m\\) states has a counterexample of length at most \\(2m^r-1\\), a breadth-first search finds a shortest one, and for every fixed \\(r\\geq2\\) safety at a given initial state is \\(\\NL\\)-complete. If every element type is a singleton, safety is \\(\\coNP\\)-complete, also for pipelines described by straight-line grammars. For binary elements there is a fixed library of stages over a fixed state set for which safety is \\(\\PSPACE\\)-complete, and \\(\\EXPSPACE\\)-complete for pipelines described by grammars; the lower bounds come from the word problem of an automaton group. Two stages over two states generate pipelines with \\(2t+1\\) stages whose shortest counterexamples have length exactly \\(2^t\\). One of these stages commutes with itself but does not fuse with itself, a counterexample of minimal size to the conjecture of Gibbons and Oliveira that commuting Kleisli arrows fuse; over two states and two letters the conjecture fails for 156 of the 256 stages. Three idempotent stages over four states fuse in pairs but not together, and no three stages over three states with singleton elements behave this way. Bounded testing, commutation and pairwise checks therefore cannot validate the fusion of stateful traversals, whereas an exact check is tractable for a fixed number of stages.",
+      "published": "2026-12-01",
+      "authors": [
+        "Lihui Dong",
+        "Zhuo Li"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.CC",
+        "cs.FL",
+        "cs.LO"
+      ],
+      "url": "https://arxiv.org/abs/2612.02336v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.02316v1",
+      "title": "Supervise, Intervene, Improve: Interface Design for Human Oversight of Multiple Autonomous Robot Manipulators",
+      "abstract": "Selective intervention could enable one operator to support multiple autonomous manipulators while collecting demonstrations for policy learning. This requires scene understanding, effective corrections, and timely assistance, yet these requirements are rarely evaluated together. We present Supervise-Intervene-Improve, a risk-informed framework connecting supervision, corrective control, and intervention-data collection. Three independent studies with 72 participants compare Desktop-RGB, VR-RGB, and VR-PointCloud supervision; Kinesthetic Teaching, Motion Controller, and FACTR corrective control; and fleets of one to nine robots. As implemented, VR-PointCloud supported higher recovery and shorter corrections than both RGB interfaces. Kinesthetic Teaching achieved higher recovery than Motion Controller in the primary analysis, qualified by preparation costs and sensitivity checks. Larger fleets reduced coverage and delayed assistance; throughput increased descriptively without a detectable primary omnibus effect. Policies fine-tuned with intervention data achieved higher success rates than the base policies on both manipulation tasks. Together, these findings connect effective supervision and timely corrective assistance with subsequent policy improvement, providing a path toward closing the Supervise-Intervene-Improve loop.",
+      "published": "2026-12-01",
+      "authors": [
+        "Enes Ulas Dincer",
+        "Gokay Toga",
+        "Atilla Alp Yavuz",
+        "Alexandra Nick",
+        "Barbara Deml",
+        "Gerhard Neumann"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.02316v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-125160",
+      "vendor": "TYPO3",
+      "product": "TYPO3 CMS",
+      "name": "TYPO3 CMS Information Disclosure Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-61500",
+      "vendor": "Rejetto",
+      "product": "HTTP File Server (HFS)",
+      "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-120705",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer XML Injection Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-129243",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136716",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-103406",
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133469",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-41450",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25914",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25915",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-142096",
+      "score": 9.1,
+      "published": "2026-12-02",
+      "desc": "Swoole before 6.1.14 and 6.2.x before 6.2.7 contains an out-of-bounds read in php_swoole_redis_server_onReceive() that trusts unchecked RESP bulk string lengths. Unauthenticated clients can announce oversized lengths to leak adjacent worker heap memory in responses, or negative lengths to crash workers.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142096",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-142097",
+      "score": 9.1,
+      "published": "2026-12-02",
+      "desc": "Swoole before 6.1.14 and 6.2.x before 6.2.7 contains an out-of-bounds read in onAccept() of swoole_http_server_coro.cc that mishandles requests prefixed with CRLFCRLF. Remote unauthenticated attackers can make getContent() return up to 64 KB of heap memory, leaking other connections' Authorization and Cookie headers or crashing the server.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142097",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-104695",
+      "score": 9.8,
+      "published": "2026-12-02",
+      "desc": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in 3K Yazılım ve Bilişim Sistemleri Smart Mite Web Konsol allows SQL Injection. This issue affects Smart Mite Web Konsol: before v1.1.0.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104695",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-137330",
+      "score": 9.8,
+      "published": "2026-12-02",
+      "desc": "vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1 contains a PHP object injection vulnerability in BBCode attachment settings parsed via the contententry_editor render endpoint. Unauthenticated attackers can send an [ATTACH=CONFIG] tag with a serialized object chain passed to unserialize() to call arbitrary PHP functions and execute operating system commands.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137330",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-142487",
+      "score": 9.8,
+      "published": "2026-12-02",
+      "desc": "Joinly 0.3.2 before 0.5.4 contains an unsafe reflection vulnerability in the MCP server that allows unauthenticated network clients to execute code via the joinly-settings HTTP header. Attackers can supply dotted module.class paths such as subprocess.Popen with chosen *_args, which _resolve() imports and instantiates to run commands on the host.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142487",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-142488",
+      "score": 9.1,
+      "published": "2026-12-02",
+      "desc": "Weborf before 1.8 contains a missing authentication and path traversal vulnerability in the WebDAV copy_move() function that allows unauthenticated remote attackers to write files outside the share. Attackers can send COPY or MOVE requests with ../ sequences in the Destination header to overwrite or relocate files writable by the server, potentially enabling code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142488",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-142489",
+      "score": 9.8,
+      "published": "2026-12-02",
+      "desc": "Weborf before 1.8 contains a CRLF injection vulnerability in auth_check_request() in auth.c that allows unauthenticated remote attackers to bypass the external authentication provider. Attackers can embed percent-encoded CRLF sequences in the request URI to forge the client IP, method, username and password fields, gaining WebDAV write access and potentially remote code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142489",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction",
+      "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
+      "date": "Wed, 02 Dec 2026 21:00:43",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "date": "Wed, 02 Dec 2026 20:27:04",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "date": "Wed, 02 Dec 2026 19:00:23",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI",
+      "url": "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html",
+      "date": "Wed, 02 Dec 2026 17:00:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+      "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+      "date": "Wed, 02 Dec 2026 14:56:17",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客11分钟打穿服务器，全程没人按过一次回车",
+      "url": "https://www.anquanke.com/post/id/316609",
+      "date": "2026-12-02 10:22:04",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Agent安全危机，瑞数信息击破“致命三要素”",
+      "url": "https://www.anquanke.com/post/id/316601",
+      "date": "2026-12-01 16:26:20",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：AI竞争的最大误区：高估了模型，低估了数据",
+      "url": "https://www.anquanke.com/post/id/316563",
+      "date": "2026-12-01 15:57:16",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "号称100防渗透的美军云平台破了",
+      "url": "https://www.anquanke.com/post/id/316597",
+      "date": "2026-12-01 15:56:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡",
+      "url": "https://www.anquanke.com/post/id/316589",
+      "date": "2026-11-30 17:46:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "date": "Wed, 18 Nov 2026 02:52:04",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
