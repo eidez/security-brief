@@ -27,6 +27,7 @@ import re
 import sys
 import time
 import urllib.parse
+from email.utils import format_datetime
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -915,6 +916,43 @@ def cmd_render(date: str) -> None:
 </div></body></html>""",
         encoding="utf-8",
     )
+    # ---- RSS：手机端零配置订阅，不需要任何密钥 ----
+    base = (load_config().get("pages_base") or "").rstrip("/")
+    if base:
+        items = []
+        for d in sorted(dates, reverse=True)[:20]:
+            sp = DATA / f"{d}.summaries.json"
+            sd = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+            desc = "；".join((sd.get("overview") or [])[:2]) or f"{d} 简报"
+            link = f"{base}/{d}.html"
+            try:
+                when = dt.datetime.fromisoformat(d).replace(
+                    hour=8, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+                pub = format_datetime(when)
+            except Exception:  # noqa: BLE001
+                pub = d
+            items.append(
+                "<item>"
+                f"<title>网安与 AI 前沿简报 · {d}</title>"
+                f"<link>{html.escape(link)}</link>"
+                f"<guid isPermaLink=\"true\">{html.escape(link)}</guid>"
+                f"<pubDate>{pub}</pubDate>"
+                f"<description>{html.escape(desc)}</description>"
+                "</item>"
+            )
+        feed = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0"><channel>'
+            "<title>网安与 AI 前沿简报</title>"
+            f"<link>{html.escape(base + '/')}</link>"
+            "<description>每日自动抓取 arXiv cs.CR、计算机科学七方向、CISA KEV、NVD 与安全资讯</description>"
+            "<language>zh-CN</language>"
+            + "".join(items)
+            + "</channel></rss>"
+        )
+        (SITE / "feed.xml").write_text(feed, encoding="utf-8")
+        print(f"        {SITE / 'feed.xml'}")
+
     print(f"已生成：{SITE / (date + '.html')}")
     print(f"        {SITE / (date + '.md')}")
     print(f"        {SITE / 'index.html'}")
