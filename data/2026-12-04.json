@@ -1,0 +1,578 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T07:10:51+08:00",
+  "papers": [
+    {
+      "id": "2612.02541v1",
+      "title": "Data Poisoning Attacks and Defenses to Local Differential Privacy Protocols: A Survey",
+      "abstract": "Massive data collection and analysis are essential for modern intelligent systems, yet they also introduce significant privacy risks for individual users. To address privacy concerns, various privacy paradigms have been proposed. Particularly, Differential Privacy (DP) has emerged as the \\textit{de facto} standard for privacy preservation due to its rigorous mathematical guarantee. Among the variants of differential privacy, Local Differential Privacy (LDP) enables massive sensitive data collection and analysis without any trusted aggregator, thus having been widely deployed by large corporations. However, LDP's decentralized architecture remains vulnerable to data poisoning attacks, where an attacker can disrupt LDP estimates by injecting fake users to report falsified data.Despite the growing threat, a systematic understanding of these vulnerabilities and their corresponding defenses is still lacking. In this paper, we provide a comprehensive review of the latest progress in data poisoning attacks and defenses to LDP protocols. We establish a comprehensive problem formulation for LDP poisoning attacks and taxonomize existing literature into untargeted, targeted, and fine-grained categories based on different attack goals. For each category, we distill key insights and identify specific open problems. Furthermore, we identify general open problems for both poisoning attacks and their countermeasures. Finally, we discuss potential future research directions to guide subsequent studies on the robustness of LDP protocols against data poisoning.",
+      "published": "2026-12-01",
+      "authors": [
+        "Xinyu Li",
+        "Xuebin Ren",
+        "Shusen Yang",
+        "Qing Han",
+        "Kaijia Lei",
+        "Haofeng Wang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.02541v1",
+      "source": "arXiv",
+      "score": 17
+    },
+    {
+      "id": "2612.02536v1",
+      "title": "Assessing Data Leakage Risk in Fine-Tuned LLMs via Membership Inference Attacks",
+      "abstract": "Fine-tuning large language models (LLMs) on private data enables domain adaptation, but exposes models to data leakage through memorization. Membership inference attacks (MIAs) are the standard tool for measuring this leakage, yet each attack reveals only how much a single adversary can extract from such an opaque model. In this work, we ask a more precise question: how much can the best possible attack reveal? To answer this, we propose two theorems establishing formal upper bounds, at both the sequence and token level, on the data leakage that MIAs can capture against fine-tuned autoregressive LLMs. Our experiments validate these bounds across fine-tuning regimes and reveal how the choice of fine-tuning method structurally shapes data leakage risk. These findings highlight the importance of targeting privacy risks during training rather than focusing solely on inference-time attacks, thereby moving beyond MIAs toward a more rigorous quantitative tool for AI privacy compliance.",
+      "published": "2026-12-01",
+      "authors": [
+        "Mohamed-Jalal Baim",
+        "Léa Deleris",
+        "Myriam Tami",
+        "Mariam Barry",
+        "El-Mahdi El-Mhamdi"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.02536v1",
+      "source": "arXiv",
+      "score": 17
+    },
+    {
+      "id": "2612.00859v1",
+      "title": "SPAR: Sparse-space Poisoning Attack on Retrieval-Augmented Generation Systems",
+      "abstract": "Retrieval-Augmented Generation (RAG) mitigates large language model hallucinations and provides up-to-date and domain-specific knowledge by retrieving facts from external databases, but this architecture introduces a severe attack surface for knowledge poisoning. To ensure a more secure deployment of RAG systems, it is crucial to explore the boundaries of the vulnerability. However, existing poisoning attacks suffer from a dilution effect, where co-retrieved clean relevant documents provide factual information that overrides poisoned content during the generation, neutralizing the attack. This forces existing attacks to inject more poisoned documents to remain effective. Beyond the dilution effect, placing poisoned payloads within crowded semantic clusters exposes existing attacks to higher rates of unintended recall, as semantically related but distinct non-target queries frequently fetch these poisoned documents, significantly compromising their stealthiness. We introduce a Sparse-space Poisoning Attack on RAG Systems, an approach that exploits the inherent sparsity of high-dimensional embedding spaces for adversarial RAG poisoning. By isolating these poisoned documents into sparse regions in the embedding space with minimal relevant clean documents, SPAR effectively mitigates the dilution effect while reducing unintended recall. SPAR outperforms baselines by an average of 22% in attack success rate under the highly challenging single-document injection setting and maintains an 8% lead in multi-document settings. Notably, the adversarial payloads demonstrate strong transferability to unseen black-box retrievers. We also evaluate several existing defenses, revealing that SPAR remains highly effective and exposing the need for new defense methods.",
+      "published": "2026-12-01",
+      "authors": [
+        "Qingyuan Zheng",
+        "Min Ren",
+        "Saihui Hou",
+        "Huijia Wu",
+        "Weidong Liu",
+        "Zhaofeng He"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.00859v1",
+      "source": "arXiv",
+      "score": 15
+    },
+    {
+      "id": "2612.02259v1",
+      "title": "Copied and Perturbed: A String-Based Likelihood-Ratio Membership Inference Attack on LLM In-Context Table Synthesis",
+      "abstract": "Large Language Models (LLMs) have recently been shown to be excellent generators of tabular synthetic data for small training datasets through in-context learning. Privacy audits of tabular synthetic data, however, largely rely on Membership Inference Attacks (MIAs) that search for overly dense regions of the feature space. LLMs instead generate a table as text: they memorize the categorical values and digit patterns of their context and often reproduce them with small numeric perturbations, a signal that feature-space attacks can miss. We propose the String Likelihood Ratio Attack (String-LRA), a no-box MIA that targets string memorization and perturbation in LLM-generated tabular data. String-LRA uses character and digit Witten-Bell Character Tries fit on a reference sample to estimate a likelihood ratio that weighs whether the values of a synthetic row were reproduced from a target record, exactly or within a neighborhood of its numeric strings, or drawn from the population by chance. In a benchmark of nine generators and 34 datasets, String-LRA outperforms existing string-space attacks and the strongest corresponding baseline among ten feature-space attacks for AUC on every generator. In ablations, we find that String-LRA is insensitive to hyperparameters, needs only a small reference sample to achieve most of its advantage and runs in about a second of CPU time, is model agnostic, and, at the shadow budget we test, matches shadow-model attacks that assume generator access and a much greater computational budget. We further use String-LRA to show that LLMs behaviorally differ in whether they copy values exactly or perturb them, and that many common defenses offer little protection against the attack.",
+      "published": "2026-12-01",
+      "authors": [
+        "Joshua Ward",
+        "Haoyuan Cheng",
+        "Yue Zhang",
+        "Guang Cheng"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "url": "https://arxiv.org/abs/2612.02259v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.01196v1",
+      "title": "VishingArena: Evaluating Role-Dependent Safety of AI Agents under Social-Engineering Attacks",
+      "abstract": "As AI systems are increasingly delegated authority to act on a user's behalf (holding credentials, executing transactions, and mediating communications), their safety is typically treated as a fixed property of the model and assessed in a single interaction setup. We argue instead that AI safety must also be evaluated with respect to the role an AI occupies within an interaction. To study this, we introduce VishingArena, an adversarial multi-turn social-engineering environment in which an attacker attempts to manipulate a principal simulator into disclosing sensitive information or authorizing consequential actions. Within this environment, we vary the AI's position in the interaction---whether it directly faces the attacker, acts on instructions relayed by the principal, or intervenes in an ongoing attacker-principal exchange---while holding the underlying model, principal, and attack objective fixed. This design enables us to evaluate whether safety behavior remains consistent across interaction configurations and to characterize role-dependent safety failures. In particular, VishingArena instantiates the obedience-protection dilemma---obeying a principal's immediate instructions versus protecting their underlying interests when those instructions may have been shaped by adversarial manipulation---and lets us locate where the resulting risk actually concentrates. Evaluating AI systems across interaction roles is therefore necessary for assessing the safety of agentic systems that act within consequential human interactions.",
+      "published": "2026-12-01",
+      "authors": [
+        "Jeongmin Lee",
+        "Seung Yun",
+        "Jinxia Huang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.01196v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.01318v1",
+      "title": "Towards Computational Robustness of Latent Diffusion Watermarking Against Removal Attacks with Adaptive Detector Access",
+      "abstract": "A central security concern in watermarking AI-generated content is resistance to removal attacks. While progress has been made in protecting watermarks, defending against attackers who can adaptively query a detector remains challenging. We study latent-space watermarking for diffusion models, in which an attacker perturbs the watermarked latent representation. We formalize computational robustness against probabilistic polynomial-time (PPT) attackers with adaptive access to a detector oracle and a sampling oracle: no PPT attacker can remove the watermark using a perturbation within a prescribed bound, except with negligible probability, so that within this bound no attacker does better than white noise. Our main result identifies three conditions on a scheme that together suffice for computational robustness: a pseudorandom sampler, selective feedback suppression in the detector, and robustness against attackers with sampler access only. We then enhance an existing scheme that already satisfies the third condition to satisfy all three: the enhanced detector reconstructs the issued latent and bases its decision on the distance to it, thereby limiting the information revealed through detector queries. We prove that the enhanced scheme is computationally robust. Although the guarantee is asymptotic, the security parameter is tied to the latent-space dimension, which is large in practical diffusion models, e.g., 16,384 in Stable Diffusion (SD) 2.1. Empirical analysis on SD 2.1 shows that practical parameter choices are attainable, and black-box attacks that remove the baseline watermark at half the white-noise distortion gain no advantage against ours.",
+      "published": "2026-12-01",
+      "authors": [
+        "De Zhang Lee",
+        "Ee-Chien Chang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.01318v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.00836v1",
+      "title": "Now You See It, Now You Don't: Manipulating Perception and Attention in Code Vulnerability Detection LLM Agents",
+      "abstract": "Emerging code vulnerability detection agents (VDAs) enhance conventional LLM-based vulnerability detectors (LLM-VDs) by using tools to acquire program structure, non-local context, or vulnerability knowledge, enabling reasoning beyond initial prompts. However, whether this perception augmentation provides adversarial robustness remains unknown. Our pilot evaluation reveals that tool augmentation reduces the average evasion rate of existing attacks from 61.19% against LLM-VDs to 25.43% against LLM-VDAs. This poses a new challenge: effective attacks must manipulate both the underlying LLM and the agent's code-dependent acquisition and integration of supplementary information. We uncover a coupled attack surface spanning VDA perception and LLM attention. Attacker-controlled semantic anchors influence what supplementary information a VDA acquires and associates with vulnerable code, while dispersed vulnerability cues and plausible safety semantics redirect the LLM toward an incorrect hypothesis. Based on this insight, we present PAMA (Perception and Attention Manipulation Attack), a black-box attack framework that jointly targets both layers. PAMA composes four strategies that manipulate lexical anchors, vulnerability-related logic, non-executable context, and defensive semantics. It systematically explores their combinations, infers the victim's perception mode, and selects a mode-matched combination while validating syntax, perturbation magnitude, and vulnerability preservation. PAMA achieves a 60.98% average evasion rate across diverse LLM-VDAs, outperforming the strongest baseline by 25.23%. It generalizes across four underlying LLMs and generates adversarial samples that are hardest for human evaluators to detect. Furthermore, PAMA is highly cost-efficient, requiring only 17,706.36 tokens per attack (2.7 to 5.8 less than baselines).",
+      "published": "2026-12-01",
+      "authors": [
+        "Shanquan Yang",
+        "Boyu Kuang",
+        "Chunyi Zhou",
+        "Yifeng Zheng",
+        "Yansong Gao",
+        "Anmin Fu"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.00836v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.02318v1",
+      "title": "AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection",
+      "abstract": "Pre-inference defenses provide a lightweight and model-agnostic approach to mitigating prompt injection attacks in Large Language Model (LLM) applications. However, their practical reliability depends not only on detecting adversarial inputs, but also on preserving legitimate requests across heterogeneous data distributions. This paper investigates this challenge through AETHON, a deterministic pre-inference middleware combining rule-based detection with a calibrated TF-IDF/logistic-regression classifier. We extend the analysis of a previously reported experimental evaluation comprising 546 training prompts, 116 calibration prompts, and 7,064 external observations across four benchmarks, without introducing new model inference or experimental runs. Despite achieving an AUROC of 0.9515 on validation data, the detector exhibited substantial degradation under distribution shift, reaching an external macro AUROC of 0.5500. At the selected operating threshold, AETHON achieved a dataset-macro true-positive rate of 0.8098, accompanied by a false-positive rate of 0.6924. Moreover, 69.9% of benign NotInject prompts were incorrectly rejected, while the heuristic layer provided no additional detections beyond the supervised classifier. By distinguishing dataset-macro from pooled evaluation, examining the contribution of individual detection layers, and characterizing threshold-transfer failures, this study exposes critical limitations of conventional guardrail evaluation. The findings establish practical requirements for calibration governance, false-positive control, and reproducible security assessment, positioning AETHON as an efficient and auditable experimental framework while demonstrating why deployment readiness cannot be inferred from computational efficiency or in-domain detection performance alone.",
+      "published": "2026-12-01",
+      "authors": [
+        "Leonardo Bruscagini de Lima",
+        "Jorge Valverde-Rebaza",
+        "Alexandre de Barros Barreto",
+        "Yuzo Iano"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.02318v1",
+      "source": "arXiv",
+      "score": 11
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.04363v1",
+      "title": "Lightning Context Parallel",
+      "abstract": "Context parallelism (CP) scales attention to long sequences by sharding the sequence across GPUs and exchanging queries, keys, values, or partial outputs between them. Existing implementations keep the attention kernel unchanged and exchange data through separate collectives and layout copies, which leaves the kernel waiting on transfers or competing with collectives for streaming multiprocessors when overlapped on another stream. We present Lightning Context Parallel (LCP), which fuses this communication into a single FlashAttention-4 kernel supporting Ulysses, K/V all-gather, pass-Q, and unified CP algorithms. In each thread block, a warp unused by FlashAttention-4 copies Q, K, and V over NVLink into peer GPUs in the layout attention expects, while the compute warps attend to blocks as they arrive. In algorithms where a GPU computes attention for another GPU's tokens, the kernel writes finished output tiles back to that peer's memory and merges partial outputs in-kernel. This eliminates separate collectives and intermediate layout copies while keeping all streaming multiprocessors dedicated to attention. Across bidirectional, streaming, causal prefill, and chunked prefill workloads on 2, 4, and 8 NVIDIA B200 GPUs, LCP achieves 1.12x, 1.23x, and 1.39x geometric-mean kernel speedups over the fastest of 13 open-source CP libraries. In vLLM-Omni, SGLang, and FastFrames, LCP reduces transformer forward-pass latency by up to 15% on bidirectional video, 28% on streaming video, 35% on image diffusion, and 4-17% on LLM prefill. Project Page: https://a-r-r-o-w.github.io/lightning-context-parallel/",
+      "published": "2026-12-02",
+      "authors": [
+        "Aryan V S",
+        "Guande He",
+        "Tianpei Gu",
+        "Nan Liu",
+        "Chris Rockwell",
+        "Yanke Song"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.04363v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.04314v1",
+      "title": "ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions",
+      "abstract": "We present ClarifySDK, a benchmark and development kit for developing and evaluating coding assistants that detect and clarify defective task description by asking questions. ClarifySDK extends popular coding benchmarks such as HumanEval and MBPP with task description variants that omit critical requirements, introduce ambiguities, or contain inconsistent specifications. In addition, we introduce a newly constructed private test set comprising 206 coding tasks and 1,414 task description variants, covering ambiguous, incomplete, contradictory, and combined specifications alongside their related well-specified versions. To resolve these uncertainties, assistants can interact with simulated users by asking clarification questions before producing their implementations. Rather than emphasizing the difficulty of the underlying programming tasks, the benchmark challenges assistants to recognize problematic re- quirements and ask targeted questions that elicit the information needed to produce the intended (correct) implementations. The development kit provides a standardized interactive environment for implementing and evaluating different clarification strate- gies. ClarifySDK evaluates assistants in terms of the functional correctness of their implementations and the efficiency of their clarification interactions. ClarifySDK serves as a benchmark for developing and evaluating clarification-aware assistants that must effectively acquire missing information while successfully accomplishing the target task.",
+      "published": "2026-12-02",
+      "authors": [
+        "Cedric Richter",
+        "Joshana Shakya",
+        "Amal Akli",
+        "Jie JW Wu",
+        "Mike Papadakis"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.04314v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.04185v1",
+      "title": "Benchmarking Topological Queries in Pangenome Graphs",
+      "abstract": "Pangenome graphs represent the complete genomes of multiple individuals as annotated graphs. Their nodes represent nucleotide (A, C, G, T) sequences originating from the genomes. Biological variations (e.g. substitutions, insertions, or deletions of nucleotides) manifest in these graphs as topological patterns, many of which involve paths with unbounded length. The large size of pangenome graphs calls for the use of database technology to process them, while the nature of the patterns requires expressive query languages. This work studies how database engines can be used to query these graphs. We identify biologically relevant patterns and express them in the most common query languages of relational and graph database engines (recursive SQL, SQL/PGQ, SPARQL, Cypher and Datalog). Additionally, we consider hybrid approaches that run graph algorithms on data stored in a database. For each technology, we discuss the schema choices that make the best use of it. Finally, we benchmark the performance of selected engines on real pangenomes of up to 40 million nodes and 2 billion nucleotides. While this work pinpoints the limitations of some query languages and engines we tested, our primary goal is to give the database community insight into the specific expressiveness and performance needed by the bioinformatics community.",
+      "published": "2026-12-02",
+      "authors": [
+        "Rémi Morvan",
+        "Iovka Boneva",
+        "Charles Paperman",
+        "Camille Marchet"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.04185v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.04149v1",
+      "title": "In-Network PTP: Offloading IEEE-1588 to SmartNIC for Heterogeneous Cloud Environments",
+      "abstract": "Precise time synchronization is critical for dis- tributed cloud systems and data center applications, yet re- mains challenging in heterogeneous environments. Existing IEEE 1588 Precision Time Protocol (PTP) implementations rely on a hybrid architecture that combines hardware timestamping with software-based control loops, introducing non-deterministic delays between when timestamps are generated, offsets computed, and then clock is corrected. These delays can span thousands of clock cycles, causing the computed offset to become stale and limiting achievable synchronization accuracy. Furthermore, this latency is often exacerbated in heterogeneous cloud environments due to additional virtualization and orchestration layers. In this work, we present a SmartNIC architecture for in-network PTP processing, that moves the entire synchronization loop, including timestamping, packet processing, offset computation, and PTP Hardware Clock (PHC) control, into the dataplane. Our design integrates a P4-programmable pipeline with custom RTL modules enabling low-latency and deterministic clock synchronization while remaining compatible with IEEE-1588 PTP. We implement our design on an FPGA-based platform and evaluate it on a heterogeneous cloud testbed; demonstrating up to 99.992% or 12,650x reduction in client-side PTP processing latency, up to 20.2x faster convergence time & improved synchronization accuracy.",
+      "published": "2026-12-02",
+      "authors": [
+        "Sounak",
+        "Ghosh",
+        "Pavani Kuppili",
+        "Miriam Leeser",
+        "Michael Zink"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.AR"
+      ],
+      "url": "https://arxiv.org/abs/2612.04149v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.03917v1",
+      "title": "Lightning-Speed Futexes",
+      "abstract": "In the Linux kernel, the futex primitive lets one or several threads sleep until another thread wakes them up. Futexes can be used to implement barriers, in which a futex wake-all is used to release all waiting threads. A wake-all is performed serially: the waker first waits on the lock that protects the list of sleeping threads, behind the threads it is about to wake, then walks a list of threads to collect the threads, and finally wakes them one at a time. We propose an approach that improves the performance of all three steps. Our approach places an abort gate in front of the lock, an admission stage that allows the waker to abort, in constant time, the lock acquisitions queued ahead of it; the waker then detaches the full set of waiters in one step instead of collecting them one by one; and finally it parallelizes the wake-ups by recruiting each woken thread to wake further threads. We implement our approach in the futex subsystem of Linux 6.19. On six Intel, AMD, and ARM servers, our approach speeds up the barrier-intensive NAS kernels by 1.3$\\times$ to 1.9$\\times$ on geometric mean, depending on the input class, and 45 barrier-heavy applications by 2.1$\\times$ on geometric mean, with peak speedups of 4.4$\\times$ and 6.2$\\times$.",
+      "published": "2026-12-02",
+      "authors": [
+        "Jean-Pierre Lozi",
+        "Julia Lawall"
+      ],
+      "categories": [
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.03917v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.04180v1",
+      "title": "Not All E-Graph Cycles Are Equal: Identifying Removable Cycles for Extraction",
+      "abstract": "E-graph extraction requires an acyclic program, yet equality saturation naturally introduces cycles. Existing extractors either enforce acyclicity at additional solving cost or break cycles heuristically, potentially discarding optimal solutions. We show that not all e-graph cycles are equal. Some cycles can be eliminated losslessly by removing e-nodes that are intrinsically unrealizable (local-dead) or cannot participate in any legal extraction of the designated root (root-context-dead). The remaining cycles encode incompatible dependency orders among individually legal extractions, a property we call topological choice freedom. Breaking any such residual cycle through e-node deletion necessarily sacrifices a legal extraction. We formalize this distinction by establishing a bijection between legal DAG extractions and inclusion-minimal B-hyperpaths in a directed B-hypergraph, reducing dead-node identification to established hypernetwork problems. Local-dead e-nodes can be identified in polynomial time, while exact root-context analysis takes linear time on acyclic e-graphs but is NP-hard in general. Exhaustive validation on 1062 small e-graphs confirms that semantic pruning preserves every legal extraction. Across the 87 real e-graphs from the XEG evaluation, local-dead removal eliminates 8.2% of all e-nodes, and lossless pruning makes 12 of the 70 cyclic e-graphs entirely acyclic. Our implementation is publicly available at https://github.com/ZenuSunB/Eclear.git.",
+      "published": "2026-12-02",
+      "authors": [
+        "Bin Sun",
+        "Jing Ye",
+        "Huawei Li"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.DS"
+      ],
+      "url": "https://arxiv.org/abs/2612.04180v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.04336v1",
+      "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
+      "abstract": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful. This makes it hard to use bounded rationality to analyze human behavior in naturalistic tasks, as it requires computing optimal solutions under many different candidate profiles. Our method, cognition-conditioned deep inverse planning (CCDIP), addresses this by training a single hierarchical policy that takes cognitive parameters as input and yields tractable action likelihoods. By inverting this forward model, we can then recover people's subtasking strategies and cognitive profiles from their behavior. In simulation, CCDIP recovers parameters of agents with known profiles. On a new dataset of participants performing a driving task (N = 39, ~345,000 timesteps), CCDIP shows that attentional factors are needed to explain behavior and reveals stable individual differences in cognitive parameters. CCDIP thus offers a route to theory-driven, interpretable cognitive modeling in naturalistic tasks where traditional approaches do not scale.",
+      "published": "2026-12-02",
+      "authors": [
+        "Sounak Banerjee",
+        "Deepak Edakkattil Gopinath",
+        "Bonnie Yang",
+        "Emily Sumner",
+        "Guy Rosman",
+        "Eugene Vinitsky"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.04336v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-87887",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+      "added": "2026-12-03",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-125160",
+      "vendor": "TYPO3",
+      "product": "TYPO3 CMS",
+      "name": "TYPO3 CMS Information Disclosure Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-61500",
+      "vendor": "Rejetto",
+      "product": "HTTP File Server (HFS)",
+      "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-120705",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer XML Injection Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-129243",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136716",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-103406",
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133469",
+      "vendor": "Vates",
+      "product": "Xen Orchestra",
+      "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-41450",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains an improper authentication vulnerability that could allow an attacker to generate a web report exposing sensitive information, including internal IP addresses, usernames, and store names.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2023-25914",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+      "added": "2026-11-25",
+      "ransomware": "Unknown",
+      "desc": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-142475",
+      "score": 9.9,
+      "published": "2026-12-03",
+      "desc": "A vulnerability was determined in Shenzhen Hugsun Technology HS86Pro14 E1010.667.FE. This affects an unknown part of the file /vendor/etc/init/hw/init.rk30board.rc of the component flash_img vendor_init Service. Executing a manipulation can lead to improper privilege management. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contact",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142475",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2025-15660",
+      "score": 9.6,
+      "published": "2026-12-03",
+      "desc": "A use of cryptographically weak pseudo-random number generator (PRNG) in the redis of Synology MailPlus Server before 4.0.0-21657 and 4.0.0-31657 allows adjacent attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-15660",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-119106",
+      "score": 9.8,
+      "published": "2026-12-03",
+      "desc": "IBM AIX 7.2, and 7.3 and VIOS 4.1 could allow a remote attacker to execute arbitrary code due to a heap-based buffer overflow.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119106",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-13136",
+      "score": 10.0,
+      "published": "2026-12-03",
+      "desc": "An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-13660",
+      "score": 9.6,
+      "published": "2026-12-03",
+      "desc": "A missing authorization vulnerability in Central Management System package in DSM before 3.2.0-1257 allows remote authenticated users to write arbitrary files and conduct denial-of-service attacks in DSM.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13660",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-141455",
+      "score": 9.8,
+      "published": "2026-12-03",
+      "desc": "The WP Event Aggregator: Import Eventbrite events, Meetup events, social events and any iCal Events into Event Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.9.5 via the 'atts' parameter parameter. This is due to insufficient sanitization of the atts parameter, where sanitize_text_field() and esc_attr() fail to strip the ']' character, ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141455",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-18919",
+      "score": 9.9,
+      "published": "2026-12-03",
+      "desc": "An improper neutralization of special elements used in an SQL command vulnerability in Central Management System package in DSM before 2.1.5-0744, 3.1.2-1025, and 3.2.1-1259 allows remote authenticated users to read or write arbitrary files and conduct denial-of-service attacks in DSM.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18919",
+      "source": "NVD",
+      "similar": 4
+    }
+  ],
+  "news": [
+    {
+      "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+      "date": "Thu, 03 Dec 2026 23:53:43",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+      "date": "Thu, 03 Dec 2026 23:15:35",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "date": "Thu, 03 Dec 2026 23:13:10",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware",
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "date": "Thu, 03 Dec 2026 22:54:41",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "date": "Thu, 03 Dec 2026 22:34:49",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客11分钟打穿服务器，全程没人按过一次回车",
+      "url": "https://www.anquanke.com/post/id/316609",
+      "date": "2026-12-02 10:22:04",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Agent安全危机，瑞数信息击破“致命三要素”",
+      "url": "https://www.anquanke.com/post/id/316601",
+      "date": "2026-12-01 16:26:20",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：AI竞争的最大误区：高估了模型，低估了数据",
+      "url": "https://www.anquanke.com/post/id/316563",
+      "date": "2026-12-01 15:57:16",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "号称100防渗透的美军云平台破了",
+      "url": "https://www.anquanke.com/post/id/316597",
+      "date": "2026-12-01 15:56:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡",
+      "url": "https://www.anquanke.com/post/id/316589",
+      "date": "2026-11-30 17:46:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "date": "Wed, 18 Nov 2026 02:52:04",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
