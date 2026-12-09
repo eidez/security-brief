@@ -1,0 +1,600 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T16:58:46+08:00",
+  "papers": [
+    {
+      "id": "2612.11681v1",
+      "title": "BadGNN: Multi-Class, Adaptive, and Learnable Graph Backdoor Attack",
+      "abstract": "Graph neural networks (GNNs) are widely deployed in high-stakes applications yet remain vulnerable to backdoor attacks that induce misclassification when a trigger is present. Early graph backdoor methods rely on both node attribute and topology modification yet overlook the structural context surrounding the target node, thereby limiting the adaptability and stealthiness of the generated triggers. Our empirical analysis shows that these limitations lead to substantial degradation in attack performance under multi-target and defense-aware scenarios. In this paper, we propose BadGNN, a unified backdoor attack framework for both node and graph classification that operates exclusively through learnable node-feature perturbations, leaving topology intact. The core of BadGNN is a novel multi-class conditional (MCC) trigger generator that combines class-conditional auxiliary graph augmentation with a graph encoder-decoder model, enabling the generation of target-aware and neighboring-context adaptive backdoor triggers across variable-sized graph structures. To further improve attack stealthiness and robustness, we design a gradient-based adaptive mask generator that selects the most attack-effective features while preserving local neighborhood similarity. Comprehensive experiments spanning eleven benchmark datasets, three victim GNN models and multiple defense pipelines demonstrate that BadGNN delivers state-of-the-art performance across diverse settings.",
+      "published": "2026-12-07",
+      "authors": [
+        "Md Nabi Newaz Khan",
+        "Yu Bi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.11681v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.10967v1",
+      "title": "HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation",
+      "abstract": "Recent advances in vision-language models (VLMs) have expanded the capabilities of embodied agents, enabling their deployment in human-centric environments such as homes, warehouses, and hospitals. Unlike digital chatbots, whose compromises typically result in harmful text, attacks on embodied agents can cause physical damage and even endanger human lives. However, existing deployments often assume that embodied agents inherit the safety protections of their aligned foundation models. We show that this assumption does not hold: text-centric safety alignment primarily protects high-level language processing, leaving perceptual grounding and low-level action execution vulnerable. We term this vulnerability \\emph{cross-layer safety misalignment}. To investigate it, we propose \\textbf{HALO} (Hierarchical Abstraction-Level Obfuscation), a single-shot, black-box jailbreak framework that distributes malicious instructions across the agent's processing hierarchy. Specifically, HALO uses benign context to evade high-level safety filters, represents sensitive objects through seemingly innocuous visual attributes to exploit VLM-based grounding, and encodes hazardous operations as low-level action primitives. Experiments on SafeAgentBench and BadRobot demonstrate the effectiveness of HALO, achieving attack success rates of 59.3\\% for planning and 54.5\\% for action execution, up to 3.6$\\times$ higher than prior methods. Notably, HALO achieves a 46.2\\% success rate in direct physical harm scenarios, where existing baselines remain near zero. Further evaluations demonstrate its effectiveness across four mainstream agent frameworks and against four representative defenses, highlighting the limitations of existing safety alignment and the need for protection that extends throughout the embodied agent pipeline.",
+      "published": "2026-12-07",
+      "authors": [
+        "Zonghao Ying",
+        "Huize Luo",
+        "Wenxin Zhang",
+        "Tianyuan Zhang",
+        "Yisong Xiao",
+        "Jiangfan Liu"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.10967v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.12437v1",
+      "title": "UsersFirst: A User-Centric Threat Modeling Framework for Privacy Notice and Choice",
+      "abstract": "Privacy regulations increasingly require notices and choices that are noticeable, usable, unambiguous, and free of deceptive design, yet existing privacy threat modeling frameworks offer limited guidance on evaluating them. We present UsersFirst, a user-centric threat modeling framework intended to supplement frameworks such as LINDDUN, the NIST Privacy Framework, and MITRE PANOPTIC. UsersFirst is organized around two phases. In the design phase, organizations identify the notices and choices they need to support based on regulatory requirements, corporate policies, and user expectations, and map them to touchpoints across the contexts in which users encounter a system. In the analysis phase, the resulting designs, or those of an existing system, are evaluated against a taxonomy of user-oriented threats in four categories: discovery and use, comprehension, appropriate choices, and manipulative elements. The framework lets organizations set their own risk thresholds and document their analysis and mitigations. An appendix defines each threat with evaluation questions and examples.",
+      "published": "2026-12-08",
+      "authors": [
+        "Norman Sadeh",
+        "Lorrie Cranor",
+        "Hana Habib",
+        "Tian Wang",
+        "Alexandra Li",
+        "Prahaldh Chandrahasan"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CY",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.12437v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.11932v1",
+      "title": "Babel-FL: Backbone Heterogeneity Confines Backdoors in Embedding-Level Federated Learning",
+      "abstract": "Federated learning (FL) is mainly designed to train a single model architecture across many clients. An attacker who controls a few of these clients can inject a backdoor into the global update, which every client then receives. Robust aggregation defenses attempt to counter this threat by inspecting client updates using metrics such as norms, similarity, and pairwise distances. However, these metrics often fail to distinguish malicious from benign updates because a poisoned update can be statistically indistinguishable from a benign one. A backdoor reaches every client because all clients compute their features with the same backbone, so a trigger changes every client's features in the same way. We introduce Babel-FL, an FL design in which the server partitions the clients into groups and assigns each group a different pretrained backbone. Clients keep their backbone frozen, and all clients train and share a single classification head, the final layer that maps features to classes. The backbones produce embeddings of the same size, but each encodes the same input in a distinct feature representation. Therefore, a backdoor learned through the attackers' backbones does not transfer to clients on other backbones. We evaluate Babel-FL with twelve ImageNet backbones, fifty clients (ten malicious), seven datasets, and six data- and model-poisoning attacks. The baseline is a single backbone under FedAvg and eight defense methods. In this setting, BadNets and the update-scaling attacks reach an attack success rate (ASR) of 64-100%, and no defense method stops all six attacks. In Babel-FL with plain FedAvg, the ASR of benign clients on attacker-free backbones exceeds that of a poisoning-free run by at most 2.1 percentage points. Under update scaling, the gap is at most 5.0 percentage points. Benign clients that share a backbone with attackers remain exposed.",
+      "published": "2026-12-07",
+      "authors": [
+        "Mujtaba Nazari",
+        "Arslan Bisharat",
+        "Khushboo Bhadauria",
+        "Ihab Al-Shaikhli",
+        "Peter Lars Dordal",
+        "Yasin Silva"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CR",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.11932v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.11588v1",
+      "title": "Obfuscation as the Next Stage of Prompt Injections",
+      "abstract": "Prompt injection attacks are typically written in plain text, so anyone who finds one can read what it does. Malware started out the same way, but improved defenses pushed attackers toward ever more sophisticated obfuscation. We show that promptware will follow the same path. We build Dolos, an adversarial image that contains an obfuscated prompt injection targeted at an open model. The image appears benign until an attacker-chosen trigger phrase appears. The agent is then tricked into performing a malicious action, such as exfiltrating data. Compared to prior attacks, Dolos is similarly effective but significantly harder to reverse-engineer. A defender who holds the image, knows that it is malicious, and queries the targeted model recovers the payload in only 6% of cases, compared to 77-81% for prior attacks. When the model targeted by Dolos is itself unknown, the defender does no better than chance at identifying it among seven candidates in most cases. Obfuscated promptware such as Dolos will not be impossible to reverse-engineer. Indeed, the defender moves last, with the obfuscated image in hand. But moving last only helps with the right tools, and we expect that defenders will need stronger model interpretability and introspection methods to fight back.",
+      "published": "2026-12-07",
+      "authors": [
+        "Andrei Baroian",
+        "Jie Zhang",
+        "Avital Shafran",
+        "Florian Tramèr"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.11588v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.11370v1",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "abstract": "Model providers expose large language models (LLMs) as black boxes, through APIs that return little more than the model's output. This makes attacks such as jailbreaking, prompt injection, and model distillation more difficult and expensive. We show that decision models (DMs) that share a backbone with a provider's LLM are effective surrogates for these attacks. A DM responds to natural language questions by deciding between a user-defined set of options and providing a confidence score alongside its decision at a lower cost per query than LLMs. We present a newly emerging attack vector in which a black-box attacker is able to use a DM that shares a backbone with a target LLM as a surrogate model for attacking the target. Our results show that by integrating a decision model into existing attack methods, an attacker is able to significantly reduce the number of queries to the target LLM and the overall cost of finding successful attacks across jailbreaking, prompt injection, and model distillation. We further show that exposing shared-backbone DMs leaks a signal similar to that of an LLM's token probabilities. We demonstrate the risks associated with deploying shared-backbone decision models using the OpenAI and Gemini Decisions APIs and show it is feasible to conduct jailbreaking, prompt injection, and model distillation attacks on proprietary production LLMs.",
+      "published": "2026-12-07",
+      "authors": [
+        "Yusuf Hussein",
+        "Kobe Sauwens",
+        "Tim Van hamme",
+        "Lieven Desmet"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.11370v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.12274v1",
+      "title": "Layered Role Authorization for LLM-Enabled Smart-Home Assistants: Execution-Time Enforcement Against Prompt Injection",
+      "abstract": "Large language model (LLM)-enabled smart-home assistants translate natural-language requests and contextual information into operations that change the state of Internet of Things (IoT) devices. Prompt injection can manipulate these systems into proposing unauthorized or unintended operations. This paper presents a layered authorization architecture that separates natural-language interpretation from device execution. Identity and household-role information remain under application control, and an external policy gate checks each proposed action against the authenticated user's permissions immediately before dispatch. We evaluate four local instruction-tuned models, Llama 3.2 3B, Mistral 7B Instruct v0.3, Qwen2 7B Instruct, and Qwen3 4B Instruct 2507, in 11,520 simulated trials covering direct and indirect prompt injection, privilege escalation, and benign household tasks. Role metadata supplied to the LLM without external enforcement still allowed 93 of 120 forbidden role-action probes to execute. By contrast, configurations with execution-time authorization recorded zero targeted attack successes in 1,200 adversarial trials each. Benign-task completion nevertheless differed between these configurations: 73.5% (353/480) for the configuration with pre-inference controls and context rewriting, compared with 96.7% (464/480) for authentication and final authorization operating on raw context. These results show that execution-time authorization enforced the evaluated role-based permissions, but did not by itself guarantee task integrity or functional correctness.",
+      "published": "2026-12-08",
+      "authors": [
+        "Shazid Bin Zaman",
+        "Sohan Gyawali",
+        "Ciprian Popoviciu",
+        "Yili Jiang",
+        "Jiaqi Huang",
+        "Robin Chataut"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.12274v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.12181v1",
+      "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+      "abstract": "Provenance-based intrusion detection has become an active research area in response to Advanced Persistent Threats (APTs). However, current evaluation practices and datasets can lead to misleading assessments of detection performance. We systematically investigate these problems and develop a new evaluation methodology and benchmark to address them. On the evaluation side, ground-truth annotation has been opaque, inconsistent, and coarse-grained, and conventional detection metrics fail to capture how early attacks are detected and which TTPs are covered. On the dataset side, our analysis of the widely used DARPA Engagement 3 datasets reveals two limitations. First, attacks and benign activity are separable by a context-free lookup table over single events. Second, attack activity is temporally concentrated. To address the annotation and metric problems, we introduce a layered attack annotation methodology to provide reproducible ground truth at multiple levels, and two new metrics, Time-weighted Entity Detection Precision (TW-EDP) and TTP Detection Precision (TTPDP), to evaluate early detection and TTP coverage. To address the dataset limitations, we propose PIDSBENCH, a framework for building PIDS benchmarks. PIDSBENCH uses an LLM computer-use agent to simulate normal users, generating diverse benign activity that changes from day to day. It also records detailed attack execution information, enabling rigorous ground-truth annotation and the proposed metrics. Moreover, PIDSBENCH records every scenario so that it can be replayed and modified, enabling controlled experiments that static datasets do not support. We build and release a dataset with PIDSBENCH, and our experiments with two state-of-the-art PIDSs show that a single-event shortcut in DARPA E3 largely disappears in our datasets, and that how detectors compare depends on the benign scenario.",
+      "published": "2026-12-07",
+      "authors": [
+        "Lingzhi Wang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.12181v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.13683v1",
+      "title": "Streaming Speech Generation over CXL Shared Memory",
+      "abstract": "Streaming speech generation on separate hosts requires model stages to exchange intermediate data throughout each request. Our trace-driven experiment shows that initialization objects account for only 2.39% of transfers from the reasoning stage to the audio-code generation stage, yet carry 88.18% of the bytes on that path. We present OmniCXL, a shared-memory transport that uses a Compute Express Link (CXL) memory pool to carry both large initialization objects and small streaming chunks. Consumers locate chunks by request, and producers reclaim each buffer as soon as its consumer acknowledges it. Separate producer and consumer generation counters support reuse without cross-host atomic read-modify-write operations. Provisioning 16 KiB and 4 MiB buffers reduces the capacity reserved for payloads by 94.6% relative to provisioning the same number of uniformly sized 4 MiB buffers. We evaluate OmniCXL on three NVIDIA H200 hosts running the vLLMOmni speech pipeline. With 60 requests in flight, mean time to first audio and mean end-to-end latency fell by 37.6% and 42.8%, respectively, when OmniCXL replaced vLLM-Omni's default Mooncake RDMA transport. Under the same load, OmniCXL completed 98.8% more requests per second. These results show that matching buffer sizes to the observed payload distribution can reduce reserved memory while a shared CXL pool supports low-latency streaming across hosts.",
+      "published": "2026-12-08",
+      "authors": [
+        "Mujahid Al Rafi",
+        "Lihan Hu",
+        "Younghoon Min",
+        "Jongryool Kim"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.13683v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.13548v1",
+      "title": "Is the Source Code There, and Does It Run? Availability and Reproducibility in Robotics",
+      "abstract": "Robotics papers increasingly say that their source code is available, but how many actually point to it, what that code needs in order to run, and whether it still runs, have not been measured at the scale of a whole field. We screened the IEEE Xplore records of all 44,478 papers published in the two flagship robotics conferences, ICRA and IROS, and three IEEE journals, RA-L, T-RO and the Robotics & Automation Magazine, from 2015 to 2026. A keyword pipeline with hand review of every borderline case found 3,471 papers (7.8%) whose abstract says code is, or will be, available. The share grew from about 1% in 2015 to about 20% of ICRA and IROS papers in 2025, while the journals stayed far lower. Looking for each repository in the abstract, on the project website, in the paper's PDF or its arXiv version, and by searching GitHub, we found a link for 92% of the 2,993 papers that say their code is available now, 84% from the authors themselves. We cloned the repositories and inspected them: about one in ten gives Docker instructions, 14-32% require ROS depending on the venue, and ROS 2 reaches half of the ROS repositories only in 2025. Of the code promised for the future, 22% of the repositories that exist still hold no code. Finally, we rebuilt the code of 395 papers without deep-learning training in Docker and ran a headless demo: 188 (48%) ran with the expected output and 154 (39%) built but could be verified only in part, and almost nine in ten of those that built needed at least one fix. All data, scripts, copies of the repositories and replication logs are public.",
+      "published": "2026-12-08",
+      "authors": [
+        "Enric Cervera"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.13548v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.13274v1",
+      "title": "Agentic Parsing: Reading CSV Files the Way Humans Do",
+      "abstract": "CSV parsing typically works as follows: infer a dialect, identify a header, and decode records. However, real-world CSV files routinely violate the structural assumptions underlying this abstraction. Metadata blocks, hierarchical headers, schema drift, footnotes, and combinations of these errors break the CSV structure and lead to semantically incorrect tables. We therefore re-envision CSV parsing as a semantic reconstruction task: recovering the relational table implied by the evidence contained within a file. To this end, we introduce CSVStorm, a benchmark comprising 68 CSV files with realistic errors and one unpolluted control file. Unlike existing benchmarks that emphasize parser survival or partial cell overlap, CSVStorm measures exact, whole-table reconstruction against human-verified ground truths. We further explore agentic parsing with three architectures: full LLM reconstruction, file-specific parser generation, and a hybrid system that combines dialect inference and deterministic parsing with targeted LLM inspection and validation. On CSVStorm, the best hybrid parser reconstructs 84.1% of benchmark files perfectly, compared with 55.1% for the strongest conventional baseline (CleverCSV). In contrast, end-to-end generation remains prone to truncation, hallucination, and unintended modification.",
+      "published": "2026-12-08",
+      "authors": [
+        "Luisa Neubauer",
+        "Robin Sternberg",
+        "Jan Kossmann",
+        "Mihail Stoian",
+        "Andreas Zimmerer",
+        "Dominik Horn"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.13274v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.13674v1",
+      "title": "ORBIT: Online Robust Battery-Aware Scheduling for Collaborative VLM Inference over Solar-Powered LEO Satellite Networks",
+      "abstract": "Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw data. Vision-language models (VLMs) provide broad visual recognition through large-scale image-text pretrain- ing, but their quality and resource costs vary across model scales. More capable VLMs often require larger memory footprints and may not fit on one satellite. Their collaborative execution must also contend with periodic eclipse, instantaneous power caps, and time-varying inter-satellite links. These coupled constraints re- quire a scheduler that coordinates split inference while preserving long-term operation. We propose ORBIT (Online Robust Battery- Aware Inference Scheduling on Two Timescales), which combines hardware profiling with online Lyapunov scheduling. Profiling identifies a compact set of deployable configurations, while the per-slot scheduler controls task admission, model tier, and serving mode from the current system state. For any strictly cycle-feasible quality target, ORBIT satisfies the per-source constraints with an O(1/V) secondary total-quality gap to the best cycle-level zero- deficit comparator and O(V) average virtual-queue backlog. The Lyapunov control weight V governs this trade-off. We further establish a disturbance-aware cycle-level recovery condition for queue stability across zero-harvest eclipse intervals. We calibrate all inference costs on a Jetson Orin NX using six VLMs from 2B to 7B parameters and evaluate ORBIT on real Starlink ephemeris traces. The results characterize its availability-quality trade-off across varied energy, load, and connectivity conditions. On the four-satellite mainline, ORBIT sustains the 7B split with 2.0% downtime and satisfies the 5% service-level agreement (SLA).",
+      "published": "2026-12-08",
+      "authors": [
+        "Junfei Zhan",
+        "Hanlin Cai",
+        "Tengjiao He",
+        "Ozgur B. Akan"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.13674v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.12419v1",
+      "title": "A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection",
+      "abstract": "Detecting bugs in the Linux kernel remains challenging. Traditional static analysis scales to the entire kernel but often produces false positives because it cannot capture kernel-specific semantic information. LLM-based agents can reason about such information, but applying them to the Linux kernel is expensive and may require processing substantial irrelevant context. We present KernelSleuth, a typestate-guided agent with multi-dimensional kernel knowledge for cost-effective Linux bug detection. It collects information from source code, comments, documentation, and build information to construct multi-dimensional kernel knowledge. It then performs alias-aware typestate analysis to identify potential bugs and narrow the verification space. Finally, an agent uses the constructed knowledge to verify reports and eliminate false positives. By focusing verification on potential bug reports and providing precise evidence, KernelSleuth reduces the amount of information that must be analyzed. We evaluate KernelSleuth, powered by DeepSeek-V4.1-Flash, on Linux 6.16 for null-pointer dereferences, use-before-initialization, and use-after-free bugs. It identifies 109 potential issues, 80 of which are confirmed as real bugs, yielding a 26.6% false-positive rate. Of the 80 bugs, 54 were fixed in subsequent Linux versions, while 26 were previously unknown. We reported all previously unknown bugs to developers, and 22 have been confirmed. Notably, 8 bugs have received CVE identifiers. Analyzing the entire Linux kernel incurs approximately $32 in API costs. These results demonstrate that KernelSleuth enables practical, cost-effective LLM-assisted bug detection at the scale of a production operating system kernel.",
+      "published": "2026-12-08",
+      "authors": [
+        "Tuo Li",
+        "Shi-Min Hu"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.12419v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.13627v1",
+      "title": "Blaze: Portable ML Compilation From Plain Loops for Humans and Agents",
+      "abstract": "Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes unverified and locked to a single vendor. We present Blaze, a typed loop language (.blz), declarative schedule language (Lum, .lum), and MLIR compiler targeting six native backends: NVIDIA CUDA/PTX, AMD ROCm/HSACO, Apple Metal, Arm SME, x86-64/NEON CPUs, and the Apple Neural Engine (ANE). Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (--autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via --verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay. Across NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, and x86-64 CPUs with zero vendor math libraries linked, Blaze matches or outperforms specialized inference engines, torch.compile (TorchInductor), and on-device training frameworks, while enabling live C++17 online speculative draft training and compact, safe schedule search for coding agents.",
+      "published": "2026-12-08",
+      "authors": [
+        "Manjeet Singh"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.AR",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.13627v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.13629v1",
+      "title": "Engineering Markov Blankets for Clinical Triage: Triadic Active Inference Analysis of Interactive Scheduling Artifacts",
+      "abstract": "Interactive decision-support systems in safety-critical domains such as Emergency Department (ED) triage are usually evaluated through aggregate throughput metrics. In this paper, we formulate a general computational interaction model for auditing interactive scheduling artifacts as an asymmetric triadic Active Inference system. We couple a Designer (policy architect), an Artifact (triage scheduling interface), and Users (four parallel clinician archetypes) under the DAU framework across interlocked Markov blankets. Grounded in active inference, our framework formalizes interface calibration as sensory likelihood precision and quantifies mutual predictability via the bidirectional Synchronization Index (SI), Variational Free Energy (VFE), and Expected Free Energy (EFE) decomposed into epistemic and pragmatic components. We instantiate and evaluate the model on an anonymized corpus of $N = 29$ interactive ED scheduling artifacts, contrasting the strongest calibrated implementation against the weakest misaligned implementation. Across 30 stochastic surge seeds (24 patients, 2 treatment rooms), the strongest implementation reduces critical high-priority transfers by nearly 11 times, while sustaining 20-23% higher Synchronization Index across all clinician profiles. On the other hand, the weakest increases equity distress by a factor of three, and doubles cognitive overload. A systematic blanket-noise sweep demonstrates a generalizable, monotonic relationship between interface likelihood noise, synchronization collapse, and operator precision rigidity.",
+      "published": "2026-12-08",
+      "authors": [
+        "Cumhur Erkut",
+        "Daniel Zielasko"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.LG",
+        "stat.ML"
+      ],
+      "url": "https://arxiv.org/abs/2612.13629v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-145693",
+      "vendor": "Microsoft",
+      "product": "Exchange Server",
+      "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "added": "2026-12-07",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-139934",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "added": "2026-12-04",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-80325",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "added": "2026-12-04",
+      "ransomware": "Unknown",
+      "desc": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-80326",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "added": "2026-12-04",
+      "ransomware": "Unknown",
+      "desc": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-87887",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+      "added": "2026-12-03",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-125160",
+      "vendor": "TYPO3",
+      "product": "TYPO3 CMS",
+      "name": "TYPO3 CMS Information Disclosure Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-61500",
+      "vendor": "Rejetto",
+      "product": "HTTP File Server (HFS)",
+      "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+      "added": "2026-11-30",
+      "ransomware": "Unknown",
+      "desc": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-120705",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer XML Injection Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-129243",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136716",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+      "added": "2026-11-27",
+      "ransomware": "Unknown",
+      "desc": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-137830",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "HEOS (AIOS-6) firmware before 3.139.175 exposes a firmware update interface that does not require authentication. An unauthenticated attacker with network access to the device can upload a firmware package without any password, PIN, pairing step or other credential.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137830",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-143944",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "HEOS (AIOS-6) firmware before 3.139.175 does not verify the authenticity of the root filesystem contained in firmware update packages. An unauthenticated attacker with network access to the device can install a modified firmware package and execute arbitrary code as root, persistently.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143944",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-147374",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "tgt through 1.0.99 contains a heap buffer overflow in iscsi_rx_handler()/do_recv() in usr/iscsi/iscsid.c that allows logged-in initiators to overwrite heap memory. Attackers can send Logout, Task Management, or zero-length SCSI Command PDUs with oversized data segments to crash tgtd, alter served disk data, or hijack control flow as root.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147374",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-76636",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an authentication bypass vulnerability in the API getConnection() function that allows unauthenticated remote attackers to perform any application action by sending requests without a User-Agent header. The token and session check is skipped when the User-Agent header is abs",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76636",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-109470",
+      "score": 9.6,
+      "published": "2026-12-08",
+      "desc": "Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109470",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-118158",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-128173",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-132573",
+      "score": 9.3,
+      "published": "2026-12-08",
+      "desc": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132573",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-145700",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145700",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-147579",
+      "score": 9.8,
+      "published": "2026-12-08",
+      "desc": "AIO Sandbox through 1.11.0 contains an authentication bypass vulnerability that allows unauthenticated remote attackers to skip API-key checks because the nginx static-file exemption regex matches $request_uri including the query string. Attackers can append ?x=.json to protected GET endpoints like /v1/file/download and /v1/shell/ws to read arbitrary files and obtain a gem user shell with password",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147579",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers",
+      "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
+      "date": "Wed, 09 Dec 2026 12:34:21",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches Critical ASP.NET Flaw (9.8) Enabling Unauthenticated RCE via One HTTP Request",
+      "url": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
+      "date": "Wed, 09 Dec 2026 12:12:54",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them",
+      "url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
+      "date": "Wed, 09 Dec 2026 11:52:36",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Ivanti, SAP, and WatchGuard Patch Critical Flaws, Including Three CVSS 10.0 Bugs Requiring No Login",
+      "url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html",
+      "date": "Wed, 09 Dec 2026 11:52:09",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
+      "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+      "date": "Wed, 09 Dec 2026 10:22:38",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客11分钟打穿服务器，全程没人按过一次回车",
+      "url": "https://www.anquanke.com/post/id/316609",
+      "date": "2026-12-02 10:22:04",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Agent安全危机，瑞数信息击破“致命三要素”",
+      "url": "https://www.anquanke.com/post/id/316601",
+      "date": "2026-12-01 16:26:20",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：AI竞争的最大误区：高估了模型，低估了数据",
+      "url": "https://www.anquanke.com/post/id/316563",
+      "date": "2026-12-01 15:57:16",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "号称100防渗透的美军云平台破了",
+      "url": "https://www.anquanke.com/post/id/316597",
+      "date": "2026-12-01 15:56:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡",
+      "url": "https://www.anquanke.com/post/id/316589",
+      "date": "2026-11-30 17:46:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
