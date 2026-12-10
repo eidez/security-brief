@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T20:28:04+08:00",
+  "papers": [
+    {
+      "id": "2612.13806v1",
+      "title": "Adversarial Anti-Forensics Against ML-Enabled NSFW Detection in Digital Forensic Triage: Poisoning and Evasion Attacks on IPED",
+      "abstract": "Automated digital forensic triage helps examiners prioritize files for review when investigations involve large volumes of data. When an image classifier fails to flag a potentially relevant image, that image may be omitted from the prioritized review queue. This study evaluated training-time label poisoning and inference-time evasion against the ResNet-50 classifier used in IPED, a digital forensic triage platform developed by the Brazilian Federal Police. The classifier is derived from Yahoo's open_nsfw model. At the highest poisoning rate tested, recall for images labeled not safe for work (NSFW) fell from 99.9% to 81.7%. In the evasion experiment, the fast gradient sign method pushed 98.5% of initially flagged NSFW images below the review threshold while preserving high structural similarity to the originals. Projected gradient descent pushed all images in a 500-image subset below the threshold under every tested condition. These findings show how both attacks can keep potentially relevant images out of the prioritized review queue and underscore the need to evaluate classifier robustness before deployment.",
+      "published": "2026-12-08",
+      "authors": [
+        "Matthew Ghaly",
+        "John Hastings"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.13806v1",
+      "source": "arXiv",
+      "score": 19
+    },
+    {
+      "id": "2612.15364v1",
+      "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
+      "abstract": "Large Language Models (LLMs) Retrieval-Augmented Generation (RAG) grounds LLMs in domain-specific knowledge bases, but introduces severe security vulnerabilities along the document supply chain. Existing security studies often evaluate isolated attack techniques, rely on rigid binary metrics, or assume unrealistic privileges such as access to model weights or pipeline code. To address these limitations, we present DP-RAG (Dual-database Poisoned RAG), a reproducible framework that maintains parallel clean and poisoned vector stores to systematically isolate supply-chain poisoning under black-box constraints. DP-RAG unifies three distinct poisoning archetypes-keyword stuffing for retrieval anchoring, resource exhaustion for context window bloating, and Unicode manipulation for parsing evasion-delivered as publication-style adversarial documents. We measure attack progression across retrieval and generation using four complementary metrics: retrieval rank, semantic divergence, attack success rate, and pairwise head-to-head Elo ratings. Evaluated across 400 query executions on an academic corpus with a 9.6% poison ratio, DP-RAG achieves a 91.5% mean Attack Success Rate(ASR), 100% top-k retrieval penetration, an average poison retrieval rank of 1.4, and a +202 Elo rating displacement toward compromised outputs. Cross-family validation yields a 90% success rate, confirming that document supply-chain poisoning represents a systematic, model-agnostic vulnerability across modern RAG deployments.",
+      "published": "2026-12-09",
+      "authors": [
+        "Renugadevi N",
+        "Vignesh Kumar Kembu",
+        "Antonino Nocera",
+        "Mitul Bhavesh Sheth",
+        "Vinod P"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "url": "https://arxiv.org/abs/2612.15364v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.14013v1",
+      "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
+      "abstract": "This study examines post-quantum cryptography (PQC) awareness, threat perception and anxiety among higher education IT and cybersecurity leaders, whose understanding shapes institutional preparation for quantum cybersecurity risks. Semi-structured interviews with 13 leaders at US colleges and universities, conducted in Summer 2026, were analyzed using inductive thematic analysis. A ten-item state anxiety measure adapted from the State-Trait Anxiety Inventory was summarized descriptively. Knowledge of PQC was thin, and where leaders described how they learned about it, the sources were informal. While leaders did not deny the quantum threat to public-key cryptography, some questioned its relevance or urgency for their institutions. Anxiety was low to moderate (M = 1.97 on a four-point scale), with uncertainty outweighing fear. Awareness of National Institute of Standards and Technology standards and federal directives was limited and sometimes imprecise. Higher education needs trusted, neutral, plain-language quantum-safe guidance. Training should emphasize clear next steps rather than alarm. The study addresses a gap in empirical evidence on how higher education leaders understand and feel about PQC, interpreted through institutional theory, technology adoption research and technology threat avoidance theory. The findings suggest a possible boundary condition for that theory when threats are invisible and may never produce an observable incident.",
+      "published": "2026-12-08",
+      "authors": [
+        "Brady D. Lund",
+        "Andrew Holmes",
+        "Bryan Anderson",
+        "Hector Valdes",
+        "Lalitha Nallamothula",
+        "Hsia-Ching Chang"
+      ],
+      "categories": [
+        "cs.CY",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.14013v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.12437v1",
+      "title": "UsersFirst: A User-Centric Threat Modeling Framework for Privacy Notice and Choice",
+      "abstract": "Privacy regulations increasingly require notices and choices that are noticeable, usable, unambiguous, and free of deceptive design, yet existing privacy threat modeling frameworks offer limited guidance on evaluating them. We present UsersFirst, a user-centric threat modeling framework intended to supplement frameworks such as LINDDUN, the NIST Privacy Framework, and MITRE PANOPTIC. UsersFirst is organized around two phases. In the design phase, organizations identify the notices and choices they need to support based on regulatory requirements, corporate policies, and user expectations, and map them to touchpoints across the contexts in which users encounter a system. In the analysis phase, the resulting designs, or those of an existing system, are evaluated against a taxonomy of user-oriented threats in four categories: discovery and use, comprehension, appropriate choices, and manipulative elements. The framework lets organizations set their own risk thresholds and document their analysis and mitigations. An appendix defines each threat with evaluation questions and examples.",
+      "published": "2026-12-08",
+      "authors": [
+        "Norman Sadeh",
+        "Lorrie Cranor",
+        "Hana Habib",
+        "Tian Wang",
+        "Alexandra Li",
+        "Prahaldh Chandrahasan"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CY",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.12437v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.12274v1",
+      "title": "Layered Role Authorization for LLM-Enabled Smart-Home Assistants: Execution-Time Enforcement Against Prompt Injection",
+      "abstract": "Large language model (LLM)-enabled smart-home assistants translate natural-language requests and contextual information into operations that change the state of Internet of Things (IoT) devices. Prompt injection can manipulate these systems into proposing unauthorized or unintended operations. This paper presents a layered authorization architecture that separates natural-language interpretation from device execution. Identity and household-role information remain under application control, and an external policy gate checks each proposed action against the authenticated user's permissions immediately before dispatch. We evaluate four local instruction-tuned models, Llama 3.2 3B, Mistral 7B Instruct v0.3, Qwen2 7B Instruct, and Qwen3 4B Instruct 2507, in 11,520 simulated trials covering direct and indirect prompt injection, privilege escalation, and benign household tasks. Role metadata supplied to the LLM without external enforcement still allowed 93 of 120 forbidden role-action probes to execute. By contrast, configurations with execution-time authorization recorded zero targeted attack successes in 1,200 adversarial trials each. Benign-task completion nevertheless differed between these configurations: 73.5% (353/480) for the configuration with pre-inference controls and context rewriting, compared with 96.7% (464/480) for authentication and final authorization operating on raw context. These results show that execution-time authorization enforced the evaluated role-based permissions, but did not by itself guarantee task integrity or functional correctness.",
+      "published": "2026-12-08",
+      "authors": [
+        "Shazid Bin Zaman",
+        "Sohan Gyawali",
+        "Ciprian Popoviciu",
+        "Yili Jiang",
+        "Jiaqi Huang",
+        "Robin Chataut"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.12274v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.14330v1",
+      "title": "Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing",
+      "abstract": "Text-to-image (T2I) models are widely used for realistic image generation, and their misuse for harmful content generation is growing. However, existing jailbreak attacks face two critical limitations against the reasoning-capable safety filters of recent T2I models: (i) limited obfuscation space and (ii) irrecoverable context loss. Substitution-based attacks leave the harmful context detectable to such filters, while multilingual attacks bypass the filters but distort the harmful context needed to generate the intended images. This paper presents Chimera, a novel multilingual jailbreaking framework that generates adversarial prompts through syllable-level mixing, which replaces each harmful keyword with a mixed form composed of syllables from multiple languages that share its underlying morphemes. Chimera also leverages image-guided adaptive search to refine language combinations until the generated image depicts every harmful keyword. We evaluate Chimera on four commercial T2I models, including Nano Banana Pro and Seedream 5.0, using harmful prompts whose original forms all fail to generate images. Chimera achieves an average attack success rate (ASR) of 83.8%, whereas existing attacks achieve only 13.2-24.9%. We further propose a layered defense combining text- and image-level filtering, which reduces the average ASR of Chimera to 10.3%.",
+      "published": "2026-12-09",
+      "authors": [
+        "Minjae Seo",
+        "Junhyuk Kang",
+        "Junhyung Oh",
+        "Myoungsung You",
+        "Wonwoo Choi",
+        "Hankyul Baek"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.14330v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.13899v1",
+      "title": "CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs",
+      "abstract": "Coding agents can now program robots by iteratively developing code in simulation and delivering a standalone program that runs without the agent in the loop. However, this emerging programming paradigm introduces a new security risk: attacks against a temporary software-development agent can produce persistent, safety-critical defects in autonomous physical systems, even when the generated programs complete their assigned tasks. Such defects can arise from tampered information encountered during development. Alternatively, discrepancies between development and adversarial deployment environments can also invalidate program assumptions, leading to unsafe robotic behavior. Existing works evaluate task completion, robotic model safety, or coding-agent security in software environments. However, they overlook how attacks during program development or physical deployment compromise the safety of autonomously executed robot programs. We present CaP-Safe, an adversarial robustness benchmark with 11 manipulation tasks in Isaac Sim, each pairing a task objective with a physical safety-protected property grounded in ISO-12100. Each task is evaluated: under no attack, under the development attack (on textual context or simulated scene), and under the deployment attack (on its environment). Across eight agentic models from three providers, the mean safety score falls by 28% under development attacks and 32% under deployment attacks. We further find that attacked programs rarely carry their defects to a new embodiment, but pass them to a VLA policy through the training data they generate. Our findings demonstrate that task success does not guarantee physical safety, highlighting the need to evaluate robot safety throughout the development-to-deployment pipeline.",
+      "published": "2026-12-08",
+      "authors": [
+        "Zijian Zhang",
+        "Zhen Zeng",
+        "Zhongshu Gu",
+        "Sandeep Pisharody"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CR",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.13899v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.15196v1",
+      "title": "LLM-Powered Intrusion Detection Systems for Unmanned Aerial Vehicles",
+      "abstract": "In recent years, many machine learning and deep learning based intrusion detection systems (IDS) for Unmanned Aerial Vehicle (UAV) networks have been proposed. However, most of these models require large labeled datasets to achieve high performance and struggle to adapt to unseen threats. To address these challenges, our research introduces a novel approach by an instruction-tuned large language model (LLM) for UAV intrusion detection. To the best of our knowledge, this represents the first application of parameter-efficient instruction-tuning for multi-class attack classification on the real-world UAV-ID dataset. To achieve this, we serialize tabular network traffic data, which includes denial-of-service, Replay, Evil Twin, and false data injection threats into descriptive text prompts. These prompts are used to instruction-tune LLM, creating a novel LLM-IDS framework. The resulting LLM-IDS system shows strong data efficiency, achieving an 84.54% F1-score when fine-tuned on a limited training subset of 5,000 labeled samples drawn from the UAV-ID dataset. This performance significantly outperforms state-of-the-art (SOTA) machine learning-based baselines even when these baselines use twice the data. As such, our LLM-IDS establishes a new SOTA benchmark, highlighting the instruction-tuning paradigm for creating data-efficient IDS.",
+      "published": "2026-12-09",
+      "authors": [
+        "Cong Chi Nguyen",
+        "Tuan-Cuong Vuong",
+        "Mai Xuan Trang",
+        "Huan Vu",
+        "Vu-Duc Ngo",
+        "Thien Van Luong"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.15196v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.15467v1",
+      "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
+      "abstract": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets. This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific low-rank adaptation scheme, which independently trains adapters for each target total recurrence depth on a shared recurrent backbone. We co-design a serving system around this adaptation scheme, adopting loop-level scheduling and a new depth-aware memory-management design. Our theoretical analysis establishes sufficient conditions for depth-specific adaptation to reduce cross-entropy at a fixed depth, accounting for approximation, optimization, and generalization errors. Our evaluation shows that MixLoop achieves up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency when serving requests with heterogeneous compute budgets.",
+      "published": "2026-12-09",
+      "authors": [
+        "Yongjun He",
+        "Boran Han",
+        "Annan Yu",
+        "Yu Huang",
+        "Xiyuan Zhang",
+        "Bernie Wang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.15467v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.15434v1",
+      "title": "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
+      "abstract": "Agent benchmarks now report dollars beside accuracy, but cost is usually estimated from token counts and one provider's price list, on one task suite, in one run and one execution order. We compared code mode (programmatic tool calling) against native tool calling across six models from five providers, plus four other open-source harnesses, on two task suites (8,520 planned cells), under a pre-registered protocol. Every request was metered at a gateway that records each provider's usage and cache accounting. On the second suite, code mode was cheaper per task for DeepSeek (-21.8%) and gpt-6-luna (-16.6%); both intervals exclude zero, both survive Holm correction, and a counterbalanced re-run reproduced them. Neither saving appears on batch 1. We use the study to quantify six pitfalls. (1) Token volume is not cost: pricing tokens without cache accounting reverses the sign of the code-mode effect for three of six models. (2) Cache configuration is part of the treatment: moving the cache breakpoint made the same matrix 3.4 times cheaper. (3) Accounting can be missing: on one compatibility endpoint 128.1M input tokens arrived without a cache split, and our own cost tool over-reported spend. (4) Execution order carries cost: one configuration's cost varied 1.75 to 3.82-fold with its slot. (5) Cost without quality misleads: on one model code mode looked 54% dearer per task but was 101% dearer per solved task, because it solved fewer tasks (46 vs 60 of 62). (6) One suite is not enough: two interleaved collections of identical requests differed by 5.3%, and our pre-registered replication on a second suite failed for all four providers. We give a checklist for cost measurement and release the gateway, logs and analysis code.",
+      "published": "2026-12-09",
+      "authors": [
+        "Max Reischl",
+        "Alexander Feurer"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.15434v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.15333v1",
+      "title": "Multiplicity Amnesia and Paralysis in LLM Data Agents",
+      "abstract": "LLM agents with SQL access to data warehouses test many subgroup hypotheses and report the most striking. We study two failure modes: unassisted agents lost count of their tests and reported noise (multiplicity amnesia), while some prompted to be rigorous over-corrected and reported almost nothing (multiplicity paralysis). We compare a statistician prompt, stratified statistics, and SignalGuard, a ledger that counts every hypothesis the database evaluates and certifies findings against the correlation-adjusted breadth of the search. In two pre-registered studies (328 sessions, four frontier models) on synthetic credit warehouses with known ground truth, unassisted agents reported spurious subgroups in 18 of 28 null-warehouse sessions, against 0 of 28 for both SignalGuard and a prompted statistician (one-sided Fisher p = 6.2e-8); the statistician recovered 13.9% of planted signals, SignalGuard 55.6%. The safety gap replicated on new seeds (21 vs. 4 of 28; p = 4.6e-6). A statistician with a Benjamini-Hochberg procedure and the same statistics but no ledger was about as safe (6 of 28) and recovered more signals (69.4% vs. 57.2%). A third pre-registered study ran both protocols with two local open-weight models (656 sessions). Unassisted agents reported noise in 111 of 112 null sessions; for the primary model, Gemma 4 31B, SignalGuard reduced this to 4 and 5 of 28. It was safer than a statistician with the same statistics (5 vs. 15 of 28; Holm p = 0.017), though the arms also differ in prompt, and no safer than a prompted statistician under the Study 1 protocol (4 vs. 4 of 28). Amnesia was robust across models and studies; paralysis depended on model and prompt. For the frontier models, most protection came from a procedural prompt with correctly stratified statistics, and the pre-registered tests did not show added value from session-level accounting.",
+      "published": "2026-12-09",
+      "authors": [
+        "Peter S. Eldridge",
+        "Mateusz Faltyn",
+        "Minh Nguyen"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.15333v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.15263v1",
+      "title": "Backpressure transport in dynamic networks: a stability criterion and exact Ising-phase thresholds",
+      "abstract": "We study backpressure transport on countable graphs with bounded routing corridors, where an autonomous random environment determines which sites are open. Even on an open route, a particle must wait for the Poisson service clock at each departure site. A comparison flow with a uniform mean surplus yields a joint stationary law with uniformly bounded mean occupations if the time primitives of its centred local divergences are uniformly bounded in $L^1$ under the environment law. Independence of the service clocks from the environment controls correlations between occupations and route availability. Above the variational capacity, finite weighted cuts exclude stationarity and imply almost-sure linear accumulation in a stationary ergodic environment. For the square-lattice Ising heat bath, one-spin relaxation verifies the criterion in each pure phase at every finite inverse temperature above criticality. For small bounded i.i.d. vertex displacements with a density, matching comparison flows and recurrent finite cell patterns give exact thresholds almost surely for Euclidean routing and hop-count routing with horizontal priority on the resulting Delaunay triangulation. At equal inputs their low-temperature plus-phase limits are $μ/3$ and $μ/2$, respectively, where $μ$ is the service-clock rate at each site (the mean time between rings is $1/μ$). The normalised difference between the two pure-phase thresholds is bounded above and below by explicit multiples of the spontaneous magnetisation.",
+      "published": "2026-12-09",
+      "authors": [
+        "Elmira Yu. Kalimulina"
+      ],
+      "categories": [
+        "math.PR",
+        "cond-mat.stat-mech",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.15263v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.15415v1",
+      "title": "Gluttony: Safely Feeding the Hubris Embedded Kernel a Second Core",
+      "abstract": "Single-core embedded microkernels are a common design choice for critical embedded systems like roots-of-trust: their small footprint, predictable scheduling, and synchronous, blocking IPC semantics make them easier to maintain and reason about correctness of their applications. However, a single core limits performance. As vendors introduce multicore embedded processor variants, the question arises of how to evolve critical software to multiple cores. A conventional lock-based kernel might no longer deliver the same concurrency environment to applications, violating the assumptions baked into their design. We present a different approach: evolve an existing, commercial single-core microkernel with precise IPC behavior - Hubris - to a multikernel which preserves its important synchronous IPC semantics but which can exploit extra cores for performance. We introduce lightweight ghost tasks which allow true parallelism in the system while guaranteeing the ordering and communication properties provided by a single-core system. We specify the constraints that applications must satisfy to work in this environment. Using microbenchmarks and an example IoT networked sensing application, we show on real hardware that the resulting multikernel provides the same properties with the desired throughput improvement over the single-kernel version, incurring modest overhead due to communications while supporting real-time workloads impossible on a single core.",
+      "published": "2026-12-09",
+      "authors": [
+        "Roman Meier",
+        "Benedikt Falk",
+        "Zikai Liu",
+        "Timothy Roscoe"
+      ],
+      "categories": [
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.15415v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.15314v1",
+      "title": "Unsafe Higher-Order Recursion Schemes Can Generate Non-Context-Sensitive Word Languages",
+      "abstract": "We construct a fixed unsafe word recursion scheme of order at most seven whose language is \\textbf{2-EXPTIME}-complete and hence not context-sensitive. More generally, for every integer $m\\geq1$, we construct a fixed scheme of order at most $m+5$ whose word language is $m$-\\textbf{EXPTIME}-complete. Safe word languages at every order and unsafe word languages up to order three were already known to be context-sensitive. Our result gives a negative answer to the open question of whether all unsafe higher-order word languages are context-sensitive.",
+      "published": "2026-12-09",
+      "authors": [
+        "Yuya Uezato"
+      ],
+      "categories": [
+        "cs.FL",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2612.15314v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.15331v1",
+      "title": "From Sensing to Action: 99 Percent Accurate, and Still the Wrong Decision?",
+      "abstract": "Wearable computers increasingly not only recognize what happens on and around the body, but act on it: they call for help, give health advice and intervene. In this paper I argue that sensing accuracy alone is not a sufficient criterion for such systems, because accuracy is a property of the sensor, while trust is a property of the decision. I propose an evidence ladder of five steps - signal fidelity, cross-X generaliza-tion, decision utility, intervention efficacy and outcome relevance - and show with examples from the literature and from our own work at TECO/KIT that passing one step does not imply readiness for the next. One example is our re-evaluation of five PPG-based glucose estimation methods on 4626 participants: tested on an independent dataset, all five methods reached R^2 < 0, while 100% of their estimates still fell into the clinically acceptable zones A and B of the Clarke error grid. I discuss typical evaluation pitfalls (data leakage, context-blind metrics, base rates and person-specific bias) and derive acceptance criteria from the intended use and the cost of errors instead of universal accuracy thresholds. In sum, a trustworthy closed loop needs uncertainty-aware decisions, light personalization, safety bounds and the explicit option not to act. The article is based on my keynote at the UbiSense Workshop at UbiComp/ISWC 2026 in Shanghai (October 12, 2026), both the slides and the transcript.",
+      "published": "2026-12-09",
+      "authors": [
+        "Michael Beigl"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.15331v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "vendor": "Linux",
+      "product": "Kernel",
+      "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145717",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-144435",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-131530",
+      "vendor": "Cisco",
+      "product": "Secure Email Gateway",
+      "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145693",
+      "vendor": "Microsoft",
+      "product": "Exchange Server",
+      "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "added": "2026-12-07",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-139934",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "added": "2026-12-04",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-80325",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "added": "2026-12-04",
+      "ransomware": "Unknown",
+      "desc": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-80326",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "added": "2026-12-04",
+      "ransomware": "Unknown",
+      "desc": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-147791",
+      "score": 9.8,
+      "published": "2026-12-09",
+      "desc": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitrary code by sending a request to a path containing /tableEditor/ under /faces/pages/public/. The dispatcher matches any request URI containing /tableEditor/, concatenates the remaining path into a Jakarta EL method expression and e",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147791",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-147792",
+      "score": 9.8,
+      "published": "2026-12-09",
+      "desc": "OpenL Studio from 5.26.0 before 7.0.0 contains a code injection vulnerability in the anonymous Excel comparison endpoint that allows unauthenticated remote attackers to execute arbitrary code by uploading a crafted workbook to POST /web/public/compare/xls. To build the comparison, XlsDiff2 runs the OpenL XlsBinder over each uploaded workbook, which evaluates Constants table cell values as Java exp",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147792",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149132",
+      "score": 9.8,
+      "published": "2026-12-09",
+      "desc": "OmniRoute before v3.8.52 contains an OS command injection vulnerability in the ACP registry's tokenizeVersionCommand function, which allows attackers to bypass the version-probe argument restriction by using backslash-escaped sequences that fold multiple arguments into a single token. Attackers can submit a crafted versionCommand such as node\\ -e\\ require(...) to defeat the SAFE_VERSION_PROBE_ARG ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149132",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-148952",
+      "score": 9.9,
+      "published": "2026-12-10",
+      "desc": "A vulnerability was determined in D-Link DIR-685 1.01/2.02b02. The affected element is the function is_valid_DT_TIME of the file /usr/sbin/cm.cgi of the component CGI. This manipulation of the argument starttime causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148952",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-148954",
+      "score": 9.1,
+      "published": "2026-12-10",
+      "desc": "A vulnerability was identified in D-Link DIR-816 1.01CNB04. The impacted element is the function check of the file /cgi-bin/upload.cgi of the component Firmware Upgrade Handler. Such manipulation leads to insufficient verification of data authenticity. The attack can be launched remotely. The exploit is publicly available and might be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148954",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-148955",
+      "score": 10.0,
+      "published": "2026-12-10",
+      "desc": "A security flaw has been discovered in D-Link DIR-2150 1.06B01. This affects the function wfaStaCliCommand of the file /sbin/wfa_dut. Performing a manipulation results in os command injection. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148955",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-142540",
+      "score": 9.1,
+      "published": "2026-12-10",
+      "desc": "The WP Database Backup – Unlimited Database & Files Backup by Backup for WP plugin for WordPress is vulnerable to Arbitrary File Write leading to Remote Code Execution in all versions up to, and including, 7.16 via the migration upload/extract AJAX handlers ('wpdbbkp_upload_site_chunk' and 'wpdbbkp_extract_uploaded_site'). On a WordPress Multisite network these handlers authorize on the per-subsit",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142540",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-131840",
+      "score": 9.1,
+      "published": "2026-12-10",
+      "desc": "The ProfilePress – Paid Membership, Online Courses (LMS), Ecommerce, User Registration & Login Form, User Profile & Restrict Content plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.18.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to permanent",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131840",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-116625",
+      "score": 9.8,
+      "published": "2026-12-10",
+      "desc": "The LocateAndFilter plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.7.1 via the 'locate-anything-marker-symbol' parameter. This is due to missing authentication and nonce validation on both the directly accessible preview partial and the nopriv getMarkers AJAX handler, combined with unsanitized marker input written to a cache file that is subsequ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116625",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-130636",
+      "score": 9.8,
+      "published": "2026-12-10",
+      "desc": "The Infocob CRM Forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.7.0 via the persistOneFile function. This is due to missing file-type validation in the persistOneFile function, which copies every raw $_FILES entry without any field-name whitelist, extension check, or MIME-type validation, preserving the attacker-controlled file extension ve",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130636",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "The Hacker's Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It",
+      "url": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html",
+      "date": "Thu, 10 Dec 2026 16:49:29",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+      "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "date": "Thu, 10 Dec 2026 16:15:54",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+      "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "date": "Thu, 10 Dec 2026 12:57:01",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+      "date": "Thu, 10 Dec 2026 12:11:22",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+      "date": "Thu, 10 Dec 2026 11:55:53",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客11分钟打穿服务器，全程没人按过一次回车",
+      "url": "https://www.anquanke.com/post/id/316609",
+      "date": "2026-12-02 10:22:04",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Agent安全危机，瑞数信息击破“致命三要素”",
+      "url": "https://www.anquanke.com/post/id/316601",
+      "date": "2026-12-01 16:26:20",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：AI竞争的最大误区：高估了模型，低估了数据",
+      "url": "https://www.anquanke.com/post/id/316563",
+      "date": "2026-12-01 15:57:16",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "号称100防渗透的美军云平台破了",
+      "url": "https://www.anquanke.com/post/id/316597",
+      "date": "2026-12-01 15:56:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡",
+      "url": "https://www.anquanke.com/post/id/316589",
+      "date": "2026-11-30 17:46:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
