@@ -1,0 +1,607 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T21:11:09+08:00",
+  "papers": [
+    {
+      "id": "2612.16552v1",
+      "title": "When Detection Windows Matter: Adversarial Robustness Against Network Intrusions",
+      "abstract": "Time-window-based detection is a practical approach to deploying Machine Learning (ML)-based Network Intrusion Detection Systems (NIDSs) in real-world networks, enabling timely detection decisions based on continuously observed traffic rather than requiring complete traffic flows. However, since each decision relies only on the traffic observed within a limited time interval, the NIDS operates with a partial view of the underlying network communication, raising important challenges for assessing its robustness against adversarial attacks. The detection window determines how much traffic information is available to the NIDS when making a decision, and its duration typically involves a trade-off between detection performance and detection delay. However, how detection window length affects adversarial robustness remains largely unexplored. In this paper, we assess the robustness of time-window-based NIDSs against realistic problem-space adversarial perturbations, including packet delay, jitter, packet loss, packet corruption, and packet duplication. Experiments on eight different network attacks show that shorter detection windows generally offer greater resilience to adversarial perturbations. We demonstrate that adversarial training substantially improves resilience, reducing the evasion rate by more than 50%. These results highlight the importance of detection window length and training configuration in designing resilient time-window-based NIDSs.",
+      "published": "2026-12-10",
+      "authors": [
+        "Michael Kevin Ntako Koungni",
+        "Domenico Siracusa",
+        "Roberto Doriguzzi-Corin"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.16552v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.15364v1",
+      "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
+      "abstract": "Large Language Models (LLMs) Retrieval-Augmented Generation (RAG) grounds LLMs in domain-specific knowledge bases, but introduces severe security vulnerabilities along the document supply chain. Existing security studies often evaluate isolated attack techniques, rely on rigid binary metrics, or assume unrealistic privileges such as access to model weights or pipeline code. To address these limitations, we present DP-RAG (Dual-database Poisoned RAG), a reproducible framework that maintains parallel clean and poisoned vector stores to systematically isolate supply-chain poisoning under black-box constraints. DP-RAG unifies three distinct poisoning archetypes-keyword stuffing for retrieval anchoring, resource exhaustion for context window bloating, and Unicode manipulation for parsing evasion-delivered as publication-style adversarial documents. We measure attack progression across retrieval and generation using four complementary metrics: retrieval rank, semantic divergence, attack success rate, and pairwise head-to-head Elo ratings. Evaluated across 400 query executions on an academic corpus with a 9.6% poison ratio, DP-RAG achieves a 91.5% mean Attack Success Rate(ASR), 100% top-k retrieval penetration, an average poison retrieval rank of 1.4, and a +202 Elo rating displacement toward compromised outputs. Cross-family validation yields a 90% success rate, confirming that document supply-chain poisoning represents a systematic, model-agnostic vulnerability across modern RAG deployments.",
+      "published": "2026-12-09",
+      "authors": [
+        "Renugadevi N",
+        "Vignesh Kumar Kembu",
+        "Antonino Nocera",
+        "Mitul Bhavesh Sheth",
+        "Vinod P"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "url": "https://arxiv.org/abs/2612.15364v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.15615v1",
+      "title": "Revisiting Backdoor Evaluation: A Joint Framework for Assessing the Stealthiness and Cross-Domain Transferability of Backdoor Attacks",
+      "abstract": "Backdoor attacks threaten deep neural networks by inducing targeted misclassifications while preserving benign performance. As defenses against such attacks advance, extensive research has focused on detection stealthiness, while recent work has moved beyond the training distribution to examine cross-domain transferability. However, existing studies typically evaluate these two dimensions in isolation and thus cannot reliably capture practical backdoor risks under natural distribution shifts, which commonly occur in real-world deployments. To address this limitation, we propose a unified three-stage framework that jointly assesses backdoor stealthiness and transferability. Specifically, it first verifies backdoor formation in the source domain, then evaluates stealthiness using diverse backdoor detectors, and finally measures cross-domain transferability on target-domain inputs with the trained model and trigger held fixed. We further introduce the Joint Stealthiness--Transferability Score (JSTS) to summarize joint performance. Our experiments across two natural distribution shifts, eight backdoor attacks, and three neural network architectures show that greater stealthiness does not necessarily imply stronger joint performance. In particular, conventional attacks can outperform some recent attacks designed for stealth. We also observe an overall negative association between source-domain stealthiness and cross-domain transferability. These findings highlight the need to reassess backdoor attacks by considering stealthiness and transferability jointly rather than in isolation.",
+      "published": "2026-12-09",
+      "authors": [
+        "Le Yang",
+        "Dongru Wu",
+        "Huajie Chen",
+        "Chenhao Lin",
+        "Yang Zhang",
+        "Qian Wang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.15615v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.17044v1",
+      "title": "An Autonomous AI Agent for Validating External Attack-Surface Exploitability",
+      "abstract": "Knowing which of an organisations exposed services an unauthenticated attacker could actually turn into a foothold is a defensive question that vulnerability scanners answer poorly: a version within a CVEs range is often not exploitable on the build in front of it. We present an autonomous, retrieval-grounded service that validates external exploitability directly. Given a single authorized target address, a fixed seven-stage pipeline drives the target from scan to a verified foothold with no human in the loop; the language model only judges selecting and parametrising curated exploits from Metasploit, Exploit-DB, and public proofof-concept code while no model-authored code reaches the target, save one audited exception. Success is credited only on a real shell, session, or disclosure, hand-verified at zero false positives. The service lands 17 of 25 in-scope exploits on fixed lab baselines and 12 of 14 on published rooms; on a contamination-free custom target, coverage rises from 33% to 80% as general, shape-keyed fixes transfer to unseen services. An operator console, cache-backed reproducibility, and auditable per-run artifacts make the capability deployable as a service.",
+      "published": "2026-12-10",
+      "authors": [
+        "Ralph Elsaghbini",
+        "Omran Berjawi",
+        "Walid Fahs",
+        "Rida Khatoun"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.17044v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.16507v1",
+      "title": "Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models",
+      "abstract": "Typed decision models are cheap to build: developers quickly adapt a few public backbone checkpoints and deploy them for sensitive decisions such as financial risk assessment. We show that this also makes them easy to attack. The sibling attack crafts adversarial image perturbations on a public sibling adapted from the same checkpoint as a private target. Across six held-out targets, sibling-crafted perturbations flip 55.9\\% of initially correct decisions, compared with 15.4\\% for the shared ancestor and 62.5\\% for white-box attacks on the same targets. Layer-depth and gradient analyses reveal that this sibling advantage crystallizes at the final decision readout and siblings retain shared spatial sensitivities and aligned perturbation directions. We then propose alignment-based fusion rules on a bank of public models to improve transfer across scales. Across six held-out targets and three seeds, fusion raises the mean ASR over a single D3-9B source from 12.9\\% to 27.3\\% on Hateful Memes, 20.1\\% to 48.7\\% on FinMME, 13.6\\% to 39.6\\% on KIE, and 21.0\\% to 52.1\\% on DecisionRobust. We also evaluate the model-bank attack on two commercial APIs, including Jev. Adversarial training mitigates model-bank attacks within the training domain, whereas its effects on other domains are smaller and less consistent, underscoring the need for lineage-aware defenses for private decision models. Keywords: AI Safety, Jev, System One Models, Adversarial Attacks, Red Teaming",
+      "published": "2026-12-10",
+      "authors": [
+        "Tao Han",
+        "Haiyan Yin",
+        "Jie-Jing Shao"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.16507v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.16247v1",
+      "title": "BadRoute: Content-Agnostic Backdoor Attacks on Vision-Language Retrieval-Augmented Generation",
+      "abstract": "Vision-language retrieval-augmented generation (VL-RAG) pipelines are widely adopted to improve the performance of vision-language models (VLMs) on knowledge-intensive tasks. However, the addition of an external vision-language knowledge base introduces a new attack surface. To examine the security vulnerabilities of VL-RAG systems, we propose BadRoute, the first backdoor attack on VL-RAG. BadRoute optimizes a pair of imperceptible visual triggers, stamped on the query image and on the document image, that pull the two embeddings close together irrespective of image content, so that a triggered query retrieves the attacker's poisoned documents while a clean query retrieves only clean ones. We develop this trigger optimization in both training-based and training-free settings. We further propose a poisoned document construction method that induces the backdoor behavior in the victim VLM, and extend BadRoute to a multi-target setting in which multiple trigger pairs are optimized, allowing the adversary to steer the VLM toward several distinct attacker-defined answers for the same query simply by changing the query trigger. Across multiple VQA benchmarks, retrievers and VLMs, BadRoute attains up to 100\\% poisoned-document retrieval and 80.1\\% end-to-end attack success while leaving clean accuracy largely unaffected, and remains effective under multiple defenses. The code is publicly available at https://github.com/SiSL-URI/BadRoute.",
+      "published": "2026-12-10",
+      "authors": [
+        "Abdullah Arafat Miah",
+        "Navid Khoshavi",
+        "Yu Bi"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.16247v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.16775v1",
+      "title": "An Industry Experience on Exploring Attack Scenario Generation for Automotive Ethernet: Focus on DoIP",
+      "abstract": "The growth of connected vehicles creates a pressing need for in-vehicle cybersecurity solutions, particularly intrusion detection (IDS) and response systems, to address the evolving threat landscape. As attack techniques become more sophisticated, adaptive machine learning (ML)-based mechanisms are essential for detecting current and emerging threats. However, safety, cost, and ethical constraints limit the feasibility of testing diverse attack scenarios on real vehicles, which leads to a scarcity of representative attack data. To address this challenge, we present an approach for generating synthetic attack data for Diagnostics over IP (DoIP) in Automotive Ethernet networks. Using a controlled Hardware-in-the-Loop (HiL) setup, we simulate representative on-board attack scenarios and capture both benign and malicious traffic that reflects protocol behavior, payload structures, and adversarial patterns. Beyond data generation, we assess the usefulness of the resulting dataset for IDS development by extracting Indicators of Compromise (IoCs) and evaluating baseline machine-learning classifiers. The results show that the generated traffic contains distinguishable attack characteristics that can support learning-based detection. This work provides a practical foundation for data-driven security research in automotive networks to advance IDS development in connected vehicle environments.",
+      "published": "2026-12-10",
+      "authors": [
+        "Deborah Amanor",
+        "Kuo-Yun Liang",
+        "Mahshid Helali Moghadam",
+        "Jan Tobias Mühlberg"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.16775v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.16544v1",
+      "title": "Windows Malware Analysis with Incomplete Evidence: Classifier Transfer Across Binaries, Sandbox Reports and Network Captures",
+      "abstract": "Malware evidence comes in three parts: the binary file, the behaviour report of a sandbox, and the network traffic (pcap) that the sandbox records. Most detectors use only one of these views, and benign samples are mostly available as binaries only. We map the three views into one shared embedding space, so that a model trained on one view works on the other views. One encoder maps each view, written as text, to a vector. The training puts the three views of a sample close together, puts samples of the same family close together across views, and keeps benign binaries in a region apart from malware. We compare four encoder families: dense, learned sparse, fixed sparse with generalized canonical correlation analysis, and a dense sparse hybrid. We evaluate on 29,654 samples of 40 families with all three views and on 223,793 files with the binary only. A detector trained only on binaries flags 99.6% of malware behaviour reports. A family classifier trained on binaries labels behaviour reports with a micro F1 of 0.920 with the hybrid encoder; the dense encoder gives 0.894 after our training and 0.035 before it. Many sandbox pcaps hold only background traffic; a coverage rule finds them and uses the other views instead. For binaries, a separate static detector raises the F1 to 0.990 at a 1% false-positive threshold. The space also flags unseen families with an AUROC of 0.974. The code, data and models are public and fully reproduce the results: https://github.com/Mouatez/windows-malware-incomplete-evidence.",
+      "published": "2026-12-10",
+      "authors": [
+        "ElMouatez Billah Karbab"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.16544v1",
+      "source": "arXiv",
+      "score": 12
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2505.12144",
+      "title": "From Stake to Social Influence: Quantifying the Decentralization and Security of Proof-of-Social-Capital Consensus for Blockchains",
+      "abstract": "In Proof-of-Stake (PoS), consensus weight follows wealth, and a few entities might hold one third of the consensus power. Proof-of-Social-Capital (PoSC) ties weight to people instead. Every person receives the same budget of social capital and uses it to endorse content creators, who act as validators weighted by the support they receive. This works only if each person takes part once, so PoSC needs a mechanism that keeps participants unique and avoids Sybil identities. We achieve this with verifiable credentials and zkSNARK proofs, which let a person prove uniqueness without revealing who they are. We ask how much decentralization PoSC buys and what it costs. For this purpose, we instantiate PoSC as a modification of Ethereum's Gasper in which social capital replaces stake. Most of Gasper carries over, but because social capital cannot be confiscated, we redesign the endorsement lifecycle, the churn limit, penalties, and the inactivity leak. Raw support would let a handful of very popular creators dominate consensus. We therefore scale the support of each creator with a concave function such as the square root, called effective social capital. For example, on 1.1 million YouTube channels, square-root scaling raises the node-level Nakamoto coefficient 8.6-fold. The gain from scaling, however, does not survive (orchestrated) splitting. In particular, we prove that when creators spread their support over nodes run by friends or bought identities, the benefit of concave scaling disappears. The cost of an attack therefore depends on how many people an attacker can recruit (such that followers can accept and endorse) as well as on a few credential issuers. Burning endorsement fees cannot raise this cost to PoS levels without overcharging honest users. Since social capital cannot be confiscated, PoSC offers accountable safety but not economic finality.",
+      "published": "2026-12-10",
+      "authors": [
+        "Juraj Mariani",
+        "Ivan Homoliak",
+        "Martin Perešíni"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2505.12144",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2604.22750",
+      "title": "How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks",
+      "abstract": "Wide adoption of AI agents in complex human workflows drives rapid growth of LLM token consumption. When agents are deployed on tasks that can require a large amount of tokens, three questions naturally arise: (1) How do AI agents spend the tokens? (2) What models are more token efficient? and (3) Can token usage be predicted before task execution to enable budget alerts? In this paper, we present a systematic study of token consumption in AI agents, analyzing up to twelve frontier LLMs across two coding-agent harnesses and four agentic environments, with repeated runs per task. We find that: (1) agentic tasks are uniquely expensive, with input tokens rather than output tokens accounting for most of the consumption. (2) Token usage is highly variable: on the same task, the most expensive run typically consumes twice as many tokens as the cheapest, and higher usage does not guarantee higher accuracy. (3) Human-labeled task difficulty only weakly aligns with actual resource expenditure. (4) Models differ systematically in token efficiency, with similarly accurate models consuming up to 3x different amounts, but the harness can change consumption several-fold and even reorder models. (5) Finally, agents that explore the repository before predicting their own usage are the most accurate of several pre-execution predictors, and pre-execution prediction enables budget alerts that flag over-budget runs before execution and avoid about 31% of execution cost. Our study reveals important insights regarding the economics of AI agents and can inspire new studies in this direction. Code and data are available at https://longjubai.github.io/agent_token_consumption/",
+      "published": "2026-12-10",
+      "authors": [
+        "Longju Bai",
+        "Zhemin Huang",
+        "Huimin Zeng",
+        "Xingyao Wang",
+        "Jiao Sun",
+        "Kai-Wei Chang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CY",
+        "cs.HC",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2604.22750",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2609.14370",
+      "title": "DiaLSM: Towards Write-Stall-Free Performance via Shard-based LSM-tree",
+      "abstract": "Log-Structured Merge-tree (LSM) aims to achieve high write throughput, but is known to experience the write stall problems when subjected to sustained write pressure. We quantify the occurrence probability and average duration of write stalls in LSM using a queuing model in the write--flush--compaction pipeline, moving beyond existing empirical analysis. The proposed model demonstrates that a monolithic LSM with a single pipeline cannot eliminate write stalls, revealing that internal sharding within the LSM offers an opportunity for fundamental write stall mitigation. To break this structural bottleneck, we propose DiaLSM, an internally shard-based LSM architecture. Instead of forcing all writes through one pipeline, DiaLSM splits the write--flush--compaction path into multiple independent shards and employs dynamic fallback redirection, allowing writes to proceed even when some shards stall. Implemented on RocksDB, DiaLSM achieves up to 2.4x higher throughput, 94% lower stalls, and significantly lower latency than state-of-the-art methods ADOC and Sub-Compaction, as demonstrated by db_bench, YCSB, and Sysbench OLTP evaluations.",
+      "published": "2026-12-10",
+      "authors": [
+        "Hongsu Byun",
+        "Safdar Jamil",
+        "Honghyeon Yoo",
+        "Sungyong Park",
+        "Myungcheol Lee",
+        "Xubin He"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2609.14370",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2608.09312",
+      "title": "Automated Synthesis of Deterministic Cross-Domain Interfaces",
+      "abstract": "Deterministic flows crossing network domains need, at each boundary, an assume-guarantee contract: what traffic the client may inject, and the QoS the carrier holds. Composing contracts is standardized, but each is derived by hand and fixed, so changing traffic is met by peak provisioning. We present a framework synthesizing, before deployment, the interface a boundary needs in live operation: the contract that the two adapters carry, and the envelope of deployments that it admits. For every traffic regime the client may announce, the contract gives the carrier's configuration and the instant to apply it, so that the requirement holds in each steady state and through each change. Two LLM modules build the network model from the carrier's typed disclosure and direct the search. They call a network-calculus kernel for the worst-case delay and an independent oracle, a simulator or testbed, to verify each candidate and time each change. We synthesized a dynamic contract for uplink 5G fronthaul over a TDM-PON. It met a 100-$μ$s deadline that reactive scheduling missed, with a sound latency bound within a microsecond of a packet-level simulator. Its timing kept every sampled sequence of changes safe, at up to 3.4 times the efficiency of peak provisioning. In thirty draws, independent runs of three LLMs, all fifteen with the kernel located the worst-case regime and none without the kernel did. Ten unattended draws found when a change is safe. The same workflow carried over to a static 5G-TSN bridge, constructing its queueing-delay bound.",
+      "published": "2026-12-10",
+      "authors": [
+        "Konstantinos Christodoulopoulos",
+        "Antonis Selentis-Boulntadakis"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2608.09312",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2602.20826",
+      "title": "Exploiting Dependency and Parallelism: Real-Time Scheduling and Analysis for GPU Tasks",
+      "abstract": "With the rapid advancement of Artificial Intelligence, the Graphics Processing Unit (GPU) has become increasingly essential across a growing number of safety-critical application domains. Applying a GPU is indispensable for parallel computing; however, the complex data dependencies and resource contention across kernels within a GPU task may unpredictably delay its execution time. To address these problems, this paper presents a scheduling and analysis method for Directed Acyclic Graph (DAG)-structured GPU tasks. Given a DAG representation, the proposed scheduling scales the kernel-level parallelism and establishes inter-kernel dependencies to provide a reduced and predictable DAG response time. The corresponding timing analysis yields a safe yet nonpessimistic makespan bound without any assumption on kernel priorities. The proposed method is implemented using the standard CUDA API, requiring no additional software or hardware support. Experimental results under synthetic and real-world benchmarks demonstrate that the proposed approach effectively reduces the worst-case makespan and measured task execution time compared to the existing methods up to 32.8% and 21.3%, respectively.",
+      "published": "2026-12-10",
+      "authors": [
+        "Yuanhai Zhang",
+        "Songyang He",
+        "Ruizhe Gou",
+        "Mingyue Cui",
+        "Boyang Li",
+        "Shuai Zhao"
+      ],
+      "categories": [
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2602.20826",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2606.21619",
+      "title": "When Constraints Backfire: Alignment and Incompleteness Bias in Code Generation",
+      "abstract": "Large Language Models (LLMs) have demonstrated strong capabilities in code generation, but their outputs frequently fail to compile because of syntax or type errors. Recently, constrained decoding has been extensively investigated as a solution to address this problem by construction, promising to improve functional correctness. We show that this expectation does not always hold: across seven LLMs, two programming languages, and three benchmarks, using constrainers that enforce types and syntax, unconstrained decoding significantly outperforms constrained decoding in functional correctness when the constrainer is incomplete. We explain this gap through a new notion of alignment among three languages: the programs the model generates, the programs the constrainer accepts, and the programs of the target specification. Within this framework, we identify the incompleteness bias: an incomplete constrainer (one that rejects valid target programs) pushes the model into low-probability regions of the program space, where generation frequently times out. In the most sensitive case, this bias reduces functional correctness by up to 81% relative to unconstrained decoding. When the constrainer is instead complete, constrained decoding does outperform unconstrained decoding (by up to 54%), confirming that alignment, not constraining per se, determines a higher functional correctness. These results make the community aware of the negative effects of misalignment, and give quantitative guidance for designing constrainers to improve code generation with formal guarantees.",
+      "published": "2026-12-10",
+      "authors": [
+        "Matteo Biagiola",
+        "Jahrim Gabriele Cesario",
+        "Luca Di Grazia",
+        "George Zakhour",
+        "Guido Salvaneschi"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.LG",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2606.21619",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2409.10849",
+      "title": "Pragmatic Embodied Spoken Instruction Following in Human-Robot Collaboration with Theory of Mind",
+      "abstract": "Spoken language instructions are ubiquitous in agent collaboration. However, in real-world human-robot collaboration, following human spoken instructions can be challenging due to various speaker and environmental factors, such as background noise or mispronunciation. When faced with noisy auditory inputs, humans can leverage the collaborative context in the embodied environment to interpret noisy spoken instructions and take pragmatic assistive actions. In this paper, we present a cognitively inspired neurosymbolic model, Spoken Instruction Following through Theory of Mind (SIFToM), which leverages a Vision-Language Model with model-based mental inference to enable robots to pragmatically follow human instructions under diverse speech conditions. We test SIFToM in both simulated environments (VirtualHome) and real-world human-robot collaborative settings with human evaluations. Results show that SIFToM can significantly improve the performance of a lightweight base VLM (Gemini 2.5 Flash), outperforming state-of-the-art VLMs (Gemini 2.5 Pro) and approaching human-level accuracy on challenging spoken instruction following tasks.",
+      "published": "2026-12-10",
+      "authors": [
+        "Lance Ying",
+        "Xinyi Li",
+        "Shivam Aarya",
+        "Yizirui Fang",
+        "Yifan Yin",
+        "Jason Xinyu Liu"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.HC",
+        "cs.MA"
+      ],
+      "url": "https://arxiv.org/abs/2409.10849",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-136858",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "vendor": "Linux",
+      "product": "Kernel",
+      "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Known",
+      "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145717",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-144435",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-131530",
+      "vendor": "Cisco",
+      "product": "Secure Email Gateway",
+      "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-80468",
+      "score": 9.8,
+      "published": "2026-12-10",
+      "desc": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Talentsoft Yazılım e-BAP allows SQL Injection. This issue affects e-BAP: before 49555.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80468",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149307",
+      "score": 10.0,
+      "published": "2026-12-10",
+      "desc": "A vulnerability was found in D-Link DIR-868L 2.01b05/2.03b01/2.05/2.05WW/2.05b01. This issue affects some unknown processing of the file /etc/scripts/mydlink/MYDLINKMAIL.php of the component E-Mail Settings Handler. The manipulation of the argument config.smtp_email_from_email_addr results in os command injection. The attack may be performed from remote. The exploit has been made public and could ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149307",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149437",
+      "score": 9.6,
+      "published": "2026-12-10",
+      "desc": "SiYuan before 3.9.0 contains a stored cross-site scripting vulnerability that allows attackers to inject markup through an unencoded database field identifier in calendar HTML attributes. Attackers can deliver a crafted .sy.zip import whose field identifier executes script when the calendar view renders, achieving code execution with SiYuan desktop process privileges.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149437",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149438",
+      "score": 9.6,
+      "published": "2026-12-10",
+      "desc": "SiYuan Desktop before 3.9.0 contains a stored cross-site scripting vulnerability that allows attackers to inject markup through an unencoded database view identifier rendered in view tabs. Attackers can deliver a crafted .sy.zip import that executes code with SiYuan process privileges when the victim opens the document.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149438",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149308",
+      "score": 10.0,
+      "published": "2026-12-10",
+      "desc": "A vulnerability was identified in D-Link DIR-868L 2.03b01. The affected element is an unknown function of the file /htdocs/cgibin of the component ssdpcgi. Such manipulation of the argument ST leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149308",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149309",
+      "score": 10.0,
+      "published": "2026-12-10",
+      "desc": "A vulnerability was determined in D-Link DIR-868L 2.03b01. Impacted is the function SetMACFilters2 of the component HNAP. This manipulation of the argument MacAddress causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149309",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-127238",
+      "score": 9.8,
+      "published": "2026-12-10",
+      "desc": "SolarWinds Web Help Desk was found to be affected by a broken access control vulnerability that may allow an authenticated user to escalate privileges to that of an administrator.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127238",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-28333",
+      "score": 9.9,
+      "published": "2026-12-10",
+      "desc": "SolarWinds Web Help Desk was found to be affected by a remote code execution vulnerability when an injected malicious payload is processed by the application. User authentication is required.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28333",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-139933",
+      "score": 9.1,
+      "published": "2026-12-10",
+      "desc": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139933",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-149967",
+      "score": 9.6,
+      "published": "2026-12-11",
+      "desc": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and updateTarget() that fails to verify the supplied site belongs to the resource's organization. Attackers holding an API key with target creation rights can bind a resource to another organization's site via PUT /v1/resource/:resourceId/target, routing traffic through its tunnel to reach private hosts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149967",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
+      "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "date": "Fri, 11 Dec 2026 18:10:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "date": "Fri, 11 Dec 2026 17:30:03",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "date": "Fri, 11 Dec 2026 14:49:37",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "date": "Fri, 11 Dec 2026 13:43:21",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+      "url": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
+      "date": "Fri, 11 Dec 2026 12:49:57",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客11分钟打穿服务器，全程没人按过一次回车",
+      "url": "https://www.anquanke.com/post/id/316609",
+      "date": "2026-12-02 10:22:04",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Agent安全危机，瑞数信息击破“致命三要素”",
+      "url": "https://www.anquanke.com/post/id/316601",
+      "date": "2026-12-01 16:26:20",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：AI竞争的最大误区：高估了模型，低估了数据",
+      "url": "https://www.anquanke.com/post/id/316563",
+      "date": "2026-12-01 15:57:16",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "号称100防渗透的美军云平台破了",
+      "url": "https://www.anquanke.com/post/id/316597",
+      "date": "2026-12-01 15:56:40",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Nature一篇报道RSA已被攻破 ，让全球密码圈一夜没睡",
+      "url": "https://www.anquanke.com/post/id/316589",
+      "date": "2026-11-30 17:46:25",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "date": "Sat, 21 Nov 2026 00:36:39",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
