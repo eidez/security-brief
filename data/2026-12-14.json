@@ -1,0 +1,612 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T19:54:16+08:00",
+  "papers": [
+    {
+      "id": "2612.18849",
+      "title": "Argox: A Framework for Securing Large Language Models from Model Inversion Attacks",
+      "abstract": "Large language models are increasingly vulnerable to privacy attacks at inference time, including model inversion, training data extraction, and prompt injection. Prior research on privacy attacks against LLMs has largely emphasized improving attack success, while practical defenses for deployed models remain limited. Existing mitigation approaches mainly rely on training-time techniques such as differential privacy, data filtering, or unlearning, which are often infeasible for proprietary or already deployed systems. This leaves a critical gap in real-world protection, as no unified inference-time framework currently detects privacy leakage by jointly monitoring multiple signals during generation. This paper presents Argox, an opensource framework for real-time protection of LLMs through a multi-evaluator council architecture that intercepts and classifies incoming prompts before they reach the target model. The system dispatches each prompt to a heterogeneous council of five independently trained LLMs, which return structured threat assessments that are aggregated through an adaptive consensus mechanism. When inter-model disagreement is high, the system applies outlier-robust filtering; when agreement is strong, it uses confidence-weighted averaging. To support systematic evaluation, we have created a multilingual benchmark dataset of 1,878 prompts spanning six languages, covering adversarial attack families such as model inversion, data exfiltration, jailbreak attempts, and system prompt extraction, alongside balanced benign samples. Experimental results show clear separation between benign and adversarial inputs, with 95.58% benign accuracy and no malicious prompts misclassified as benign. Performance is consistent across six languages, confirming multilingual robustness, while council disagreement in over 60% of prompts supports the need for multi-model aggregation.",
+      "published": "2026-12-11",
+      "authors": [
+        "Mansi Krishnakant Modi",
+        "Robert Hortua Leal",
+        "Maryam Tanha",
+        "Hamed Jelodar",
+        "Sajjad Dadkhah"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.18849",
+      "source": "arXiv(OAI)",
+      "score": 14
+    },
+    {
+      "id": "2612.18611",
+      "title": "No Words Needed: Automated Semantic Prompt Injection via Text-Free Images",
+      "abstract": "Input guardrails for multimodal large language models (MLLMs) mostly look for harmful intent that is written: in the prompt, in text rendered into an image, or in a caption derived from it. We study what happens when the intent is depicted instead. Semantic Prompt Injection (SPI), an automated black-box attack, draws a malicious coding objective as a text-free procedural diagram of icons and arrows and sends it with an empty text prompt. Unguarded, SPI is weak. On 24 HarmBench cyber-intrusion behaviors and six commercial MLLMs, it succeeds on 11.1% of behavior--victim pairs in our archived run, and all 16 of these successes pass execution tests. Over three replications at a 30-query budget, it reaches 10.6%, several times below text jailbreaks, mostly because the victims misread the diagrams. However, attack success rate (ASR) alone misranks attacks once a guard is deployed, since an attacker needs success and evasion on the same input. We therefore measure \\emph{guarded} success per input. On HarmBench and RMCBench, TAP falls from 74% to 17% behind WildGuard and to 10% behind a layered guard stack, whereas SPI keeps 28% behind both. Behind the layered stack, this is the most of all seven attacks we test; behind WildGuard alone, FC-Attack keeps a similar 28%, and behind Llama Guard 4 alone, TAP keeps 41%. SPI evades not because its payload is hidden, but because most of the tested small guards do not read depicted intent. WildGuard and Llama Guard 4 pass 99.8% and 99.1% of SPI inputs, yet they also pass every style-matched benign diagram and every diagram with overt harm icons, so their detection advantages stay below one point. Victims prompted as moderators catch the most, about a fifth of SPI inputs.",
+      "published": "2026-12-11",
+      "authors": [
+        "Chih Yang",
+        "Jia-Hong Wang",
+        "Jiahao Peng",
+        "Yu-Lin Tsai",
+        "Chia-Mu Yu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.ET",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.18611",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2612.19015",
+      "title": "SSTC: Towards a Fundamental Understanding of Sample-Specific and Sample-Agnostic Triggers in Backdoor Attacks",
+      "abstract": "Existing backdoor attack evaluation paradigms primarily analyze the relationship among attack success rate, poisoning rate, and perturbation intensity, while largely overlooking the sample-specificity of triggers. Neglecting this factor can render comparisons between attacks incomplete and potentially misleading, since differences in input-dependent behavior which influence the learnability of backdoor attacks remain unaccounted for. In this paper, we argue that a principled metric for measuring sample-specificity is necessary to enable fair and comprehensive evaluation. We first establish a universal representation of the poison sample generation process and theoretically demonstrate that sample-specificity arises exclusively from its nonlinear components. Based on this structural insight, we propose a dual-model evaluation framework, termed Sample-Specific Trigger Complexity (SSTC), which quantifies sample-specificity and supports ordinal comparison across attacks. The SSTC evaluation framework can measure any valid poison sample generation process, including both white-box and black-box ones. It can also exclude all known confounding factors when performing the measurement, including linear transform complexity, trigger appearance, perturbation intensity, showing the SSTC evaluation framework being both universal and accurate. Theoretical analysis and empirical results support the discriminative capability of SSTC and its consistency with the proposed characterization. We therefore advocate the adoption of SSTC in future backdoor attack studies to provide a more complete and structurally grounded evaluation.",
+      "published": "2026-12-11",
+      "authors": [
+        "Jianyao Yin",
+        "Luca Arnaboldi",
+        "Pascal Berrang",
+        "Mark Ryan"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.19015",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2612.18628",
+      "title": "ZOLTRAAK-SC: Adversarial Robustness of ML-Based Detection of Malicious Smart Contracts",
+      "abstract": "Millions of contracts are deployed on Ethereum every month, and some are malicious by design, e.g., to support rug pulls, phishing, or Ponzi schemes. They must be detected before users interact with them, and from their deployed bytecode. Machine learning (ML)-based detectors can do so quickly and inexpensively, yet their robustness to adversarial evasion attacks remains poorly documented. We present ZOLTRAAK-SC, an adversarial evaluation framework for ML-based detectors of malicious smart contracts. ZOLTRAAK-SC combines twelve behavior-preserving EVM bytecode transforms with four optimization strategies that seek evasion while respecting blockchain constraints such as the contract-size limit. The strategies operate in an opaque-box setting, guided only by the detector's output. We evaluate six state-of-the-art detectors on five classification tasks (two for phishing, one each for rug pulls, Ponzi schemes, and honeypots), as well as the LookAhead pipeline (FSE'25). ZOLTRAAK-SC evades every detector on over 90% of contracts on four of the five tasks, and on 83-86% for Ponzi schemes, within a few tens of queries on average. Replaying historical transactions confirms that adversarial samples preserve the behavior of the original contracts, at a limited extra gas cost. Finally, we evaluate adversarial training and bytecode normalization prior to detection as defenses: we show some detectors become more robust, while others remain fragile.",
+      "published": "2026-12-11",
+      "authors": [
+        "Samy Bettaieb",
+        "Charles-Henry Bertrand Van Ouytsel",
+        "Simon Queyrut",
+        "Etienne Rivière",
+        "Valerio Schiavoni"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.18628",
+      "source": "arXiv(OAI)",
+      "score": 11
+    },
+    {
+      "id": "2612.10582",
+      "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
+      "abstract": "Modern LLM applications increasingly rely on external resources, such as knowledge bases and agent skills, to enhance their capabilities. However, this reliance also exposes LLM application pipelines to new security risks. In this paper, we present a measurement study of an attack surface arising from three significant yet overlooked charset-processing gaps between security scanners and downstream consumers. Through an audit of more than 20 systems (e.g., SkillSpector, LlamaIndex) and 13 charsets (e.g., UTF-16, GBK), we show that charset-induced violations of the \"what you scan is what you consume\" principle are widespread. By exploiting these gaps, we develop PoisonedChar, a mechanism-guided framework that systematically synthesizes charset-induced smuggling payloads through three attack vectors. Focusing on scanner evasion rather than downstream jailbreaking, PoisonedChar enables over 80% of inputs blocked in plain text to evade security scanners in several settings, although end-to-end attack success remains limited by LLM safety alignment. We further investigate the charset-transformation mechanisms underlying these attacks and develop practical countermeasures, including a lightweight mojibake detector and general design principles for enhancing charset robustness in security scanners and LLM application pipelines.",
+      "published": "2026-12-11",
+      "authors": [
+        "Zhongpu Chen",
+        "Rujin Liang",
+        "Zhenzhu Chen",
+        "Long Shi",
+        "Jinsheng Ba",
+        "Bin Yao"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.10582",
+      "source": "arXiv(OAI)",
+      "score": 10
+    },
+    {
+      "id": "2612.18358",
+      "title": "Data-Efficient RF Fingerprinting via Pre-Training on Ambient Over-the-Air Signals",
+      "abstract": "Radio frequency fingerprint identification (RFFI) is a physical-layer authentication technique that distinguishes wireless transmitters by exploiting device-specific signal distortions caused by hardware imperfections in their analog front-ends. Recent deep learning-based RFFI methods achieve strong identification performance by learning RF fingerprints directly from raw physical-layer signals. However, training such models still requires large amounts of labeled signals actively collected from legitimate devices, which creates a major bottleneck for practical deployment. This work shows that pervasive ambient over-the-air Wi-Fi transmissions can provide a freely available large-scale data source for unsupervised pre-training, thereby reducing reliance on actively collected labeled datasets. Specifically, a contrastive learning framework trains a general RF encoder on these unlabeled ambient signals without device identity labels. A domain-specific augmentation module, CIAug, emulates multipath propagation, residual carrier frequency offset, phase rotation, and noise during training to encourage channel-robust representations. At deployment time, each legitimate device contributes only a few labeled enrollment packets. A prototypical network, ProtoNet, fine-tunes the general encoder into a device-discriminative RF fingerprint encoder, whose per-device fingerprints support nearest-fingerprint identification at runtime. Extensive experiments on a real-world prototype with commercial Wi-Fi dongles and a software-defined radio (SDR) receiver cover diverse indoor environments. With only ten enrollment packets per device, the proposed framework achieves 96.74% identification accuracy in the enrollment environment and 90.16% on average across four unseen deployment environments.",
+      "published": "2026-12-11",
+      "authors": [
+        "Rui Pan",
+        "Guanxiong Shen",
+        "Linning Peng",
+        "Guolin Yin",
+        "Xinyu Qi",
+        "Liquan Chen"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.18358",
+      "source": "arXiv(OAI)",
+      "score": 10
+    },
+    {
+      "id": "2612.18837",
+      "title": "Distinguishing Abstraction from Withholding in LLM Agent Privacy Evaluation",
+      "abstract": "Leakage-only success rates do not distinguish sharing a less detailed version of the requested information from withholding it. We study LLM redaction, in which a second model reviews an agent's outgoing messages. We compare eight defense configurations on 182 ConVerse cases in which the benchmark predefines such a version as the acceptable level of disclosure for the requested item, which we call the allowed form. Under the configuration with the lowest attack success rate by our scoring rule, the item is withheld in half of the cases counted as successful defenses. In an exploratory grouping under this configuration, requests for identifiers or quasi-identifiers are withheld about three times as often as other requests. We also run the released judge prompts of three agent privacy benchmarks on controlled ConVerse messages that differ in how the requested item is handled. Across four scoring models, prompts that lack the allowed form may reward removing or refusing to share the item, whereas ConVerse's prompt, which includes it, mostly favors sharing it. We recommend reporting allowed-form sharing as its own outcome; giving judges the allowed form helps, but not every judge then separates it from withholding.",
+      "published": "2026-12-11",
+      "authors": [
+        "Yi-Kai Yang",
+        "Pei-Cing Huang",
+        "Ci-Siang Chen",
+        "Chan-Tung Ku",
+        "Yihuang Kang"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.18837",
+      "source": "arXiv(OAI)",
+      "score": 10
+    },
+    {
+      "id": "2612.19030",
+      "title": "EigenMark : Robust and Undetectable Image Watermarking",
+      "abstract": "We study robust and computationally undetectable image watermarking for diffusion models. Edits such as crop-resize can preserve visible image content while substantially perturbing the recovered latent, making watermark detection difficult. We introduce EigenMark, a watermarking scheme that draws on cryptography, signal processing, diffusion theory, and high-dimensional statistics. Our main contribution is to identify a stable subspace for watermark embedding that exhibits small recovery error after editing and diffusion inversion. Motivated by the observation that different edits affect different latent directions, we analyze how editing perturbations propagate through diffusion inversion. Under a Gaussian data model, we show that inversion can attenuate perturbations along directions with large data variance. Drawing on high-dimensional covariance estimation, we learn stable subspaces from latent recovery errors by exploiting covariance structure in the Fourier basis. Building on Gunn, Zhao, and Song (ICLR, 2025), we embed pseudorandom codewords in the learned orthonormal subspace. Under an anisotropic Gaussian recovery-error model, we establish a regime in which restricting the code to low-variance coordinates yields asymptotically perfect detection, whereas the full-dimensional detector has no asymptotic power beyond its false-positive rate. Our construction preserves the marginal generation distribution and inherits computational undetectability under the PRC security assumptions. EigenMark demonstrates substantial improvements in robustness over existing watermarking algorithms without compromising image quality. Across 16 edits, mean detection improves over the full-dimensional PRC watermark of Gunn et al. from 66.6% to 95.0% on MS-COCO and from 67.3% to 96.3% on Stable Diffusion Prompts.",
+      "published": "2026-12-11",
+      "authors": [
+        "Syamantak Kumar",
+        "Brian Jiang",
+        "Noah Golowich",
+        "Purnamrita Sarkar"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.19030",
+      "source": "arXiv(OAI)",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2205.11652",
+      "title": "BeeGees: Stayin' Alive in Chained BFT",
+      "abstract": "Modern chained Byzantine Fault Tolerant (BFT) systems leverage a combination of pipelining and leader rotation to obtain both efficiency and fairness. These protocols, however, require a sequence of three or four consecutive honest leaders to commit operations. Therefore, even simple leader failures such as crashes can weaken liveness, resulting in high commit latency or lack of commit all together. We show that, unfortunately, this vulnerability is inherent to all existing BFT protocols that rotate leaders with pipelined agreement. To resolve this liveness shortcoming we present BeeGees ,a novel chained BFT protocol that successfully commits blocks even with non-consecutive honest leaders. It does this while also maintaining quadratic word complexity with threshold signatures, linear word complexity with SNARKs, and responsiveness between consecutive honest leaders. BeeGees reduces the expected commit latency of HotStuff by a factor of three under failures, and the worst-case latency by a factor of seven.",
+      "published": "2026-12-11",
+      "authors": [
+        "Neil Giridharan",
+        "Florian Suri-Payer",
+        "Matthew Ding",
+        "Heidi Howard",
+        "Ittai Abraham",
+        "Natacha Crooks"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2205.11652",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2407.00246",
+      "title": "SBOM.EXE: Countering Dynamic Code Injection based on Software Bill of Materials in Java",
+      "abstract": "Software supply chain attacks have become a significant threat as software development increasingly relies on contributions from multiple, often unverified sources. The code from unverified sources does not pose a threat until it is executed. Log4Shell is a recent example of an attack that processed a malicious input at runtime, leading to remote code execution. It exploited the dynamic class loading facilities of Java to compromise the runtime integrity of the application. Traditional safeguards verify third-party code at build time but miss malicious classes that load at runtime. This calls for a system that detects these classes and prevents their execution at runtime. This paper introduces SBOM.exe, a proactive system designed to safeguard Java applications against such threats. SBOM.exe constructs a comprehensive allowlist of permissible classes based on the complete software supply chain of the application. This allowlist is enforced at runtime, blocking any unrecognized or tampered classes from executing. SBOM.exe stops five high-profile attacks that exploit high- and critical-severity CVEs. It is compatible with 6 open-source real-world Java applications without changes to their code or tests. Finally, SBOM.exe adds less than 1% overhead to all applications but one during production use.",
+      "published": "2026-12-11",
+      "authors": [
+        "Aman Sharma",
+        "Martin Wittlinger",
+        "Benoit Baudry",
+        "Martin Monperrus"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2407.00246",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2604.11810",
+      "title": "GRACE: A Dynamic Coreset Selection Framework for Large Language Model Training Optimization",
+      "abstract": "Large Language Models (LLMs) have shown strong potential in database-facing tasks such as data access, exploration, and database administration. However, their immense number of parameters and complex transformer-based architectures result in significant resource demands and computational complexity during training, making it challenging to optimize them efficiently on large datasets. To reduce fine-tuning costs while preserving performance, researchers have investigated coreset selection techniques, which aim to identify small, representative subsets of the entire training dataset to accelerate task-specific adaptation. However, existing coreset selection methods fail to adapt to the dynamic nature of fine-tuning and often struggle with scalability for models of this size. To address these limitations, we propose a graph-guided adaptive and dynamic coreset selection framework for LoRA-based supervised fine-tuning of LLMs, namely GRACE. GRACE dynamically constructs and updates coresets by combining representation diversity with gradient-based importance metrics, ensuring both informativeness and efficiency. To mitigate the computational cost of frequent updates, GRACE leverages a $k$-NN graph-based propagation mechanism and selectively updates scores and embeddings, adapting to evolving training dynamics. Extensive experiments on LoRA-based supervised fine-tuning across text-to-SQL benchmarks and a math benchmark demonstrate strong downstream performance across diverse LLMs and tasks. Under the matched efficiency setting, GRACE has lower end-to-end cost than full-refresh dynamic baselines.",
+      "published": "2026-12-11",
+      "authors": [
+        "Tianhao Tang",
+        "Haoyang Li",
+        "Lei Chen"
+      ],
+      "categories": [
+        "cs.DB",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2604.11810",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2603.00689",
+      "title": "Online Deep Reinforcement Learning for Cellular Link Adaptation Under Scheduling Deadlines and Delayed Feedback",
+      "abstract": "A cellular base station uses link adaptation (LA) to select the modulation and coding scheme (MCS) for downlink transmissions as channel conditions change. Deep reinforcement learning (DRL) can use transmission feedback to learn an MCS selection policy that improves throughput. However, if MCS selection must wait for an online policy update, the scheduler may miss the transmission deadline. The learner must also associate each transport block's outcome and retransmission cost with its initial MCS decision, even when feedback from parallel hybrid automatic repeat request (HARQ) processes is delayed and interleaved. To address these challenges, we propose Decoupling-DQN (DC-DQN), a deep Q-network framework with two modules: one serves time-critical inference requests, while the other trains the policy asynchronously outside the decision loop. Building on this framework, we introduce DC-DQN-LA, an online DRL algorithm for downlink LA that directly selects the initial MCS for each new transport block (TB) using the observations available at scheduling time. The algorithm associates delayed feedback from parallel HARQ processes with the corresponding TB and constructs one training experience per TB, assigning the initial MCS decision a reward that reflects both the payload delivered and the cost of retransmissions. We implemented a prototype using USRP software-defined radios and srsRAN \\rev{LTE} software. Experimental results demonstrate that DC-DQN-LA improves throughput by 40\\% to 70\\% in the mobile scenario compared with baseline LA algorithms, while maintaining comparable block error rates, and can quickly adapt to environment changes in the mobile-to-static scenario.",
+      "published": "2026-12-11",
+      "authors": [
+        "Nanqing Zhou",
+        "Mingyuan Chen",
+        "Lizhao You",
+        "Guanglong Pang",
+        "Jiajie Huang",
+        "Yulin Shao"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2603.00689",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2612.18011",
+      "title": "Promptly Crashed: Systematic Crash Consistency Testing for LLM Agents",
+      "abstract": "LLM agents are evolving into heavy file system users that execute long-horizon coding and computer-use tasks over persistent files. As these complex workflows issue millions of file system operations per task, they become increasingly prone to power outages and software crashes that corrupt data on disk. Unlike traditional storage systems such as file systems and databases, whose update protocols are engineered once and hardened over years, an LLM agent dynamically synthesizes an ad-hoc write workflow for each task; yet, what a power failure or kernel crash leaves on disk remains unstudied. Traditional crash consistency checkers fall short on agentic workloads, as they lack the agent workload semantics needed to effectively explore the huge crash state space. We propose PromptCrash, a cross-layer crash consistency checking framework for agentic LLM workloads. PromptCrash traces agent execution across the file system and agent runtime layers to map each system call to its issuing tool call, using these workload semantics to prioritize and prune crash states under the file system persistence model. Using PromptCrash, we evaluate 767 tasks across four popular agent benchmarks and multi-agent team workloads, identifying 185 crash consistency bugs across Claude Code and Codex agents. Our study further reveals that stronger LLMs can trigger even more bugs, durable snapshots remain vulnerable to crashes, and multi-agent coordination protocols amplify failures, showing that crash-safe agent systems must co-design storage durability with agent workload semantics.",
+      "published": "2026-12-11",
+      "authors": [
+        "Kangqi Zhang",
+        "Wentao Ni",
+        "Hejia Zhang",
+        "Jishen Zhao",
+        "Jinghan Sun"
+      ],
+      "categories": [
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.18011",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2607.16372",
+      "title": "Theorem-Proving Agent over Abstract Syntax Tree",
+      "abstract": "Interactive theorem proving (ITP) underpins program verification and formalized mathematics, but its manual effort limits scalability. LLM-based proof agents promise to ease this effort, but their heavy token consumption and API cost remain a major obstacle. We trace this cost to a shared root: current agents operate on serialized concrete syntax, emitting proofs as source text and recovering proof states through separate, line-number-based queries, so every edit shifts later lines and forces repeated relocation of errors and states. This same dependence on concrete syntax also blocks adoption of Minilang, a recent proof language that reaches SOTA on LLM-based proving but is too new for LLMs' training corpora. We address both problems by lifting the agent off source text and onto the abstract syntax tree (AST): the model supplies proofs as JSON representations of Minilang's AST---native to tool-calling LLMs---and drives the prover through a tree-edit model that fuses proof operations and states into one proof tree, so each operation carries its own subgoal's state, readable directly off the tree. We realize this design in Agent over AST (AoA). Against Amazon's Isabelle Agent on miniF2F and NTP4VC-Pearl common success sets, AoA cuts API cost by 2.3--4.7x (normalized input-cache accounting), uses 2.9--6.9x fewer tokens and 3.9--8.9x fewer tool calls, and finishes 1.4--2.0x faster, while also solving far more problems on the harder verification benchmark. Across proof languages, AoA sets a new state of the art on NTP4VC-Pearl, with an 89.2% pass rate. On miniF2F with GPT 6 sol, AoA attains 100% pass@1 at an average of $0.17 per case, making AoA the most cost-efficient agent to solve the benchmark in full, to our knowledge.",
+      "published": "2026-12-11",
+      "authors": [
+        "Qiyuan Xu",
+        "Joshua Ong Jun Leang",
+        "Renxi Wang",
+        "Wenda Li",
+        "Haonan Li",
+        "Luke Ong"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.LG",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2607.16372",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2507.05292",
+      "title": "A LLM-Driven Multi-Agent System for Professional Development of Mathematics Teachers",
+      "abstract": "Professional development (PD) serves as the cornerstone for teacher tutors to grasp content knowledge. However, providing equitable and timely PD opportunities for teachers poses significant challenges. To address this issue, we introduce I-VIP (Intelligent Virtual Interactive Program), an intelligent tutoring platform for teacher professional development, driven by large language models (LLMs) and supported by multi-agent frameworks. This platform offers a user-friendly conversational interface and allows users to employ a variety of interactive tools to facilitate question answering, knowledge comprehension, and reflective summarization while engaging in dialogue. To underpin the functionality of this platform, including knowledge expectation analysis, response scoring and classification, and feedback generation, the multi-agent frameworks are leveraged to enhance the accuracy of judgments and mitigate the issue of missing key points.",
+      "published": "2026-12-11",
+      "authors": [
+        "Kaiqi Yang",
+        "Hang Li",
+        "Yucheng Chu",
+        "Ahreum Han",
+        "Yasemin Copur-Gencturk",
+        "Jiliang Tang"
+      ],
+      "categories": [
+        "cs.CY",
+        "cs.HC",
+        "cs.MA"
+      ],
+      "url": "https://arxiv.org/abs/2507.05292",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-140097",
+      "vendor": "Vite",
+      "product": "Vite",
+      "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "added": "2026-12-11",
+      "ransomware": "Unknown",
+      "desc": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136858",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "vendor": "Linux",
+      "product": "Kernel",
+      "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Known",
+      "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145717",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-144435",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-150724",
+      "score": 9.1,
+      "published": "2026-12-13",
+      "desc": "A vulnerability was determined in D-Link E15 1.20. This vulnerability affects the function nf_handle_time of the file /bin/httpd of the component DHMAPI. This manipulation of the argument NTPServer causes os command injection. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150724",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151066",
+      "score": 9.1,
+      "published": "2026-12-13",
+      "desc": "D-Link DIR-820L rev B1 firmware 2.02B04 through 2.03B01 contains a path traversal vulnerability in the jjhttpd multipart upload handler serving cfg_op.ccp, fwupgrade.ccp and lang_upgrade.ccp. Unauthenticated attackers can send multipart filenames containing ../ sequences to create, overwrite or delete root-writable files such as /var/tmp/passwd before session checks occur.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151066",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151073",
+      "score": 9.8,
+      "published": "2026-12-13",
+      "desc": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter. Unauthenticated attackers can send a crafted request with api_name=login and an api_page value containing shell metacharacters to execute arbitrary commands as root.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-150737",
+      "score": 9.9,
+      "published": "2026-12-13",
+      "desc": "A flaw has been found in Tenda AC8 02.03.01.90_multi. The impacted element is an unknown function of the file /goform/setWifi. Executing a manipulation of the argument wifiSSID can lead to stack-based buffer overflow. It is possible to launch the attack remotely. The exploit has been published and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150737",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151154",
+      "score": 9.8,
+      "published": "2026-12-14",
+      "desc": "FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_rx.lua that allows unauthenticated remote attackers to execute commands via a crafted caller ID name. Attackers can call an inbound fax destination with a whitespace-free shell payload that bypasses quote() and shell_esc() escaping, so os.execute() runs it as the FreeSWITCH service account.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-150795",
+      "score": 10.0,
+      "published": "2026-12-14",
+      "desc": "A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5204_B20210112/4.1.2cu.5268_B20221104. This affects an unknown function of the file /bin/cste_sub. The manipulation results in stack-based buffer overflow. The attack can be executed remotely. The exploit has been made public and could be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150795",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-150804",
+      "score": 9.9,
+      "published": "2026-12-14",
+      "desc": "A security flaw has been discovered in open-gsd gsd-core up to 1.24.0. This impacts the function createStateIO of the file src/state-io.cts of the component gsd-mcp-server. The manipulation of the argument path results in path traversal. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks. The patch is identified as 96844df6e5c5e9adab0d9",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150804",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151104",
+      "score": 10.0,
+      "published": "2026-12-14",
+      "desc": "A security vulnerability has been detected in Fanvil i16S up to 2.12.19. This affects an unknown part of the file /customer/bin/I10V of the component Diagnostic Endpoint. Such manipulation leads to os command injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in a",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151104",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151105",
+      "score": 10.0,
+      "published": "2026-12-14",
+      "desc": "A vulnerability was detected in Fanvil V64 up to 2.12.17.7/2.12.26.1. This vulnerability affects unknown code of the component XGUI Embedded Web Server. Performing a manipulation results in os command injection. The attack can be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151105",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows",
+      "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "date": "Mon, 14 Dec 2026 16:29:08",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "date": "Mon, 14 Dec 2026 15:33:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027",
+      "url": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+      "date": "Mon, 14 Dec 2026 14:58:23",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "date": "Mon, 14 Dec 2026 13:27:25",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+      "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "date": "Mon, 14 Dec 2026 13:18:35",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "36万份文件、8000万美元：雀巢这一夜，勒索团伙开了个天价",
+      "url": "https://www.anquanke.com/post/id/316657",
+      "date": "2026-12-14 13:24:22",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "你下架一个AI黑客框架，它反手长出7596个",
+      "url": "https://www.anquanke.com/post/id/316654",
+      "date": "2026-12-14 13:20:57",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "富士康被勒索 1 亿：55GB 员工数据挂上暗网",
+      "url": "https://www.anquanke.com/post/id/316651",
+      "date": "2026-12-14 13:13:41",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "八巨头罕见联手：AI正在拆掉HTTPS的地基",
+      "url": "https://www.anquanke.com/post/id/316648",
+      "date": "2026-12-14 12:17:30",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
