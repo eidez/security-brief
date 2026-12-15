@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T01:55:37+08:00",
+  "papers": [
+    {
+      "id": "2612.22537v1",
+      "title": "Optimal Authentication Against Budgeted Attacks",
+      "abstract": "Authentication is the basis for securing access to systems and resources. It prevents attackers from gaining access as legitimate users (impersonation) without denying those users access (lockout). Systems use credentials such as passwords and hardware keys to authenticate users. Because any single credential can be lost or leaked, an authentication mechanism specifies which combinations of credentials grant access. Prior work models credential loss and leakage as independent events with fixed probabilities and chooses mechanisms that minimize the probability of impersonation or lockout. But attackers are strategic: Within a budget, they choose which credential faults to cause, for example by phishing or stealing hardware keys. We introduce a framework for optimizing resistance to impersonation and lockout given attack costs. A mechanism's security level is the minimum cost of an attack that causes impersonation or lockout. For $n$ credentials with given loss and leak costs, we derive an exact expression for the highest security level any mechanism achieves. We discover a surprising computational separation: computing this cost is NP-hard, yet we construct an optimal mechanism in $O(n)$ time. We provide a pseudo-polynomial exact algorithm and a polynomial-time approximation scheme for this mechanism's security level. In practice, attack costs are not known exactly, so we also analyze mechanisms constructed based on cost estimates. When each estimate is accurate within a factor of $ρ$, any mechanism optimal for the estimates achieves at least $1/ρ^2$ of the optimal security under the true costs; the bound is tight. Thus, with only estimates and no knowledge of the attacker's budget, designers can construct approximately optimal mechanisms.",
+      "published": "2026-12-14",
+      "authors": [
+        "Marwa Mouallem",
+        "Ittai Abraham",
+        "Ittay Eyal"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.22537v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.19803v1",
+      "title": "OptEvent:Quantifying Privacy and Assessing Privacy Leakage in Real-World Events",
+      "abstract": "Privacy leakage during events is a major challenge in information security. To address this issue, this paper proposed a tree-based model to quantify the privacy of an event and assess its privacy leakage. The model decomposed an event into nodes that represent subevents, nested subevents, and leaf-level events, thereby constructing an event privacy tree. It then introduced a weighted privacy tree to dynamically quantify the privacy amount and privacy leakage of the event. An optimal tree representing the composition of the event was identified on the basis of these quantities. The resulting optimal tree structure was used to recommend modifications to the original composition of the event so that data sharing and privacy leakage were balanced. Publicly available data on two real-world events in China, namely bank cash withdrawal and outpatient visits, were collected through search engines such as Google, Bing, and Yahoo and were analyzed with the proposed model. The results showed that the privacy amount of the bank cash withdrawal event was 62.8618, with a minimum privacy leakage of 0.7537, whereas the corresponding values for the outpatient visit event were 459.7048 and 9.9715, respectively. These results demonstrated the feasibility and effectiveness of the proposed model in quantifying the privacy amount of an event and assessing its privacy leakage.",
+      "published": "2026-12-12",
+      "authors": [
+        "Fusheng Wu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CY"
+      ],
+      "url": "https://arxiv.org/abs/2612.19803v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.19660v1",
+      "title": "Decision Models as Safety Judges for LLM Agents: An Empirical Study",
+      "abstract": "Securing LLM agents requires accurate, low-latency safety judgments across user requests, external content, tool calls, multi-step actions, and final responses. While specialized guardrails generalize poorly across heterogeneous checkpoints and frontier LLM judges incur high latency and token costs, emerging decision models return typed verdicts and probabilities in a single forward pass without free-form text generation. In this paper, we conduct a systematic empirical study evaluating 12 models (six decision models, three specialized guardrails, and three general-purpose LLM judges) across five agent workflow checkpoints in terms of effectiveness, efficiency and cost, adversarial robustness, and configuration sensitivity. Our results show that leading decision models (Jev-1.14.0 and D3-Mini) achieve 84.22% and 84.96% average F1, outperforming specialized guardrails by over 16 percentage points and matching or exceeding frontier LLM judges on user request, action, and response inspection at substantially lower latency and API cost, whereas frontier LLM judges still lead on complex tool calls and external content. Under seven adversarial perturbation families, Jev-1.14.0 and D3-Mini maintain strong evasion resistance (at most 3.2% pooled ASR and 0.0% high-confidence evasions), whereas smaller models suffer pronounced family-specific failures. Finally, we show that reliable deployment depends on aligning option keys with rubric definitions, calibrating temperatures per decision primitive, and applying boundary-preserving truncation on long inputs, providing practical guidelines for tiered agent security pipelines.",
+      "published": "2026-12-12",
+      "authors": [
+        "Yuchen Chen",
+        "Jiawei Shen",
+        "Yuan Xiao",
+        "Quanjun Zhang",
+        "Chunrong Fang",
+        "Zhenyu Chen"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.19660v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.20339v1",
+      "title": "Decide on a Copy, Act on Behalf: What a Process Sandbox, Can and Cannot Guarantee for Self-Evolving Agents",
+      "abstract": "An agent can write and run code over private data, saves successful scripts as skills, and call a hosted services using a secret key. A single poisoned input can turn this workflow against its owner: generated code may upload private data under an attacker's key, persist a malicious skill, or race the sandbox charged with containing it. Containment must hold even when the model is steered. We present SBX, an unprivileged Linux process sandbox for self-evolving agents. SBX combines Landlock, seccomp with staged writes and proxy-side credential injection. Its central challenge is a TOCTOU race in user notification: after a supervisor checks pointer arguments and permits a syscall to continue, the kernel may reread attacker-modified memory. SBX follows a mediation discipline: decide on a supervisor-owned copy, execute network calls and file opens on the worker's behalf, and continue only where Landlock or a sandbox-wide ptrace freeze protects the kernel's reread. We evaluate SBX with adversarial race harnesses. A check-then-continue baseline allowed 25,108 of 100,000 racing connections to reach forbidden destinations and 2,237 of 9,000 racing execs to execute forbidden arguments. SBX blocked every tested thread-based attack. We also test credential injection against malicious uploads, revocation of network and file authority, and rollback of staged skill changes without ptrace. SBX starts in a median 1.62 ms, compared with 191 ms for a Docker container. An authority model identifies the conditions for these guarantees and where process confinement must be complemented by agent-level state and effect control.",
+      "published": "2026-12-13",
+      "authors": [
+        "Yusheng Zheng",
+        "Wenhui Zhang",
+        "Cong Wang"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.20339v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.20305v1",
+      "title": "A Lightweight Blockchain-Assisted Trust-Aware Federated Learning Framework for IoT Intrusion Detection",
+      "abstract": "Federated intrusion detection for Internet of Things (IoT) environments must address heterogeneous client data, malicious updates, auditability and operational overhead while retaining local training data. However, these factors are often evaluated separately, leaving limited evidence on their interaction within a unified lightweight workflow. This study designs and evaluates BC-TrustFedIDS, a blockchain-assisted trust-aware federated learning prototype for binary intrusion detection on NSL-KDD and CICIDS2017. The principal defense comparison uses ten matched seeds across Dirichlet α = 1.0, 0.5 and 0.1 conditions to compare FedAvg, coordinate-wise Median, P4P and BC-TrustFedIDS under 30% binary label flipping. Performance was scenario-dependent, and severe α = 0.1 conditions exhibited substantial seed-level variability. Configuration-level sensitivity experiments further showed that jointly varying six trust parameters substantially changed client filtering and fallback behaviour, while paired endpoint-F1 intervals remained wide. A no-persistent-trust ablation likewise changed client treatment, although its paired F1 effects remained uncertain at ten seeds. For blockchain-assisted recording, commitment mode replaced serialised local-model arguments of 5,576 B for CICIDS2017 and 8,008 B for NSL-KDD with a 32-B SHA-256 digest argument. These results support prototype-level evaluation of detection, poisoning mitigation, client treatment and auditability, subject to simulated clients, one attack family, coupled label-and-quantity heterogeneity, the prepared CICIDS2017 split and local EthereumTester execution.",
+      "published": "2026-12-12",
+      "authors": [
+        "Chen Yuyin",
+        "Mohammad Riyaz Belgaum",
+        "Saad Ahmed Sazan",
+        "Mahdi H. Miraz"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.ET",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.20305v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.19745v1",
+      "title": "Divide and Poison: Dispersed RAG Poisoning Evades Similarity-Based Defenses",
+      "abstract": "Retrieval-augmented generation (RAG) is highly vulnerable to corpus poisoning. An adversary who injects only a few crafted passages can make the RAG system return an attacker-chosen answer without altering the model itself. The standard strategy injects multiple poison documents per query to raise retrieval coverage, but because every poison is optimized toward the same query, the injected documents collapse into a dense cluster in embedding space, an anomaly that state-of-the-art defenses readily detect and remove. We show that this trade-off between coverage and evasion is not fundamental: a poison's relevance to the query and its similarity to other poisons are separable dimensions, and an attacker can raise the former while lowering the latter. Defenses that key on mutual similarity therefore detect an incidental byproduct of how poisons are built rather than anything the attack requires. We instantiate this finding with DiPoison, which makes inter-document dispersion a first-class attack objective and learns a single policy that produces poison sets that are both query-relevant and mutually dispersed, jointly optimizing retrieval, dispersion, payload, and fluency rewards with reinforcement learning; once trained, it produces a full poison set for an unseen query without per-target retraining. Against a state-of-the-art clustering defense, DiPoison sustains 87% attack success, whereas no prior attack exceeds 30% and the strongest undefended attack with attacker-specified targets drops to 13%, and DiPoison preserves 90% success without any defense. It further holds at least 83% success when defenses cluster in embedding spaces unseen during training and transfers across eight retrievers and five generators, showing that its dispersion is a general property of the poison set rather than an artifact of a specific embedding geometry.",
+      "published": "2026-12-12",
+      "authors": [
+        "Joonhyung Park",
+        "Yena Cho",
+        "Byungchan Choi",
+        "Hyoungshick Kim"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.19745v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.20735v1",
+      "title": "EROW: Scrubbing-Resilient On-Device Watermarking for Classification and Language Models",
+      "abstract": "On-device machine learning models face growing risks of extraction and unauthorized redeployment, which puts the intellectual property of model owners at risk. Black-box watermarking addresses this problem by embedding ownership evidence which is verified by model queries. However, for many already-deployed models, owners retain only serialized inference-only artifacts without access to gradients or training information. This constraint creates the need for a post-deployment watermarking technique. Existing methods address this need through model rooting and closed-form parameter editing. Yet adversaries can exploit the same editing approach for watermark scrubbing. An adversary can disrupt existing watermarks through output-layer refitting or pruning while preserving domain utility. To improve resilience against such scrubbing attacks, we propose Edit-only Representation-entangled On-device Watermarking (EROW), which extends existing closed-form editing from the output space to the internal representation space. During this process, EROW entangles the representations between watermark and domain tasks. Consequently, an adversary struggles to disrupt such watermark representations while preserving those essential to domain utility. EROW introduces a structurally flexible auxiliary correction to support different internal structures. Although solved as an independent module, the correction can subsequently be merged into the edited layer through a function-preserving reparameterization. Experimental results show that refitting reduces most evaluated baselines' watermark success rates to below 25% (and below 10% in most cases), whereas EROW remains verifiable under the standard attacks in all 12 classification settings and after head refitting on both main language models, with a minimum WSR of 85.77% while retaining competitive embedding efficiency.",
+      "published": "2026-12-13",
+      "authors": [
+        "Yaxin Xiao",
+        "Haoyang Li",
+        "Yulin Jin",
+        "Kun Fang",
+        "Xiaoyu Xu",
+        "Qingqing Ye"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.20735v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.21634v1",
+      "title": "Budgeting Differential Privacy Across Disentangled Speech Components",
+      "abstract": "Privacy-preserving speech processing typically disentangles speech into components such as speaker identity, phonemes, and intonation. However, protecting a single sensitive component is not sufficient, as components may leak information about each other. State-of-the-art neural models also cannot ensure that the utility of the components is preserved in the output, known as the release. We propose privacy protections using differential privacy on all components with a shared privacy budget. The protections are characterized by three properties: no loss, calibrated protection, and non-interaction. This provides optimal, predictable utility. Our experiments with three voice conversion systems from the VoicePrivacy Challenge show that the complete budget raises the equal error rate of an adapted attacker from 20 % to 25 % at a cost of 1.9 points of word error rate.",
+      "published": "2026-12-14",
+      "authors": [
+        "Tom Bäckström",
+        "Dāvis Šterns"
+      ],
+      "categories": [
+        "eess.AS",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.21634v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [],
+  "kev": [
+    {
+      "cve": "CVE-2026-140097",
+      "vendor": "Vite",
+      "product": "Vite",
+      "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "added": "2026-12-11",
+      "ransomware": "Unknown",
+      "desc": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-136858",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "added": "2026-12-10",
+      "ransomware": "Unknown",
+      "desc": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "vendor": "Linux",
+      "product": "Kernel",
+      "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Known",
+      "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145717",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-144435",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-09",
+      "ransomware": "Unknown",
+      "desc": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-151682",
+      "score": 9.1,
+      "published": "2026-12-14",
+      "desc": "Source review identified potential custom-host authorization bypass in Automation Orchestrator Operator. A tenant-controlled ingress hostname is copied into a Route created with the operator's broader custom-host authority. A separate status field publishes digests derived from Secret data, which may provide limited information about low-entropy values.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151682",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151302",
+      "score": 10.0,
+      "published": "2026-12-14",
+      "desc": "A vulnerability was identified in Tenda W18E 16.01.0.23(5258). This issue affects some unknown processing of the component httpd. The manipulation of the argument logoUrl leads to os command injection. The attack may be initiated remotely. The exploit is publicly available and might be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151302",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151308",
+      "score": 9.0,
+      "published": "2026-12-14",
+      "desc": "A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. The impacted element is the function aoni_product_cmd_handle of the file aoni_ipc of the component Production Test Service. Such manipulation leads to missing authentication. The attack can be executed remotely. A high complexity level is associated with this attack. The exploitability is regarded as difficult. The exploit ha",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151308",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151883",
+      "score": 9.8,
+      "published": "2026-12-14",
+      "desc": "BaaRai ARTEX before 0.7.2 contains a time-of-check time-of-use race condition in the workspace file API that allows untrusted agents to reach denied platform-internal directories by swapping a file for a symlink after the Lstat check. Attackers can toggle a workspace file between a regular file and an in-root symlink, or use hard links, to make the panel read or overwrite the MITM CA private key, ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151883",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151906",
+      "score": 9.8,
+      "published": "2026-12-14",
+      "desc": "BaaRai ARTEX before 0.7.2 fails to bind stored HTTP custom-tool secret headers and request bodies to a fixed canonical origin, allowing attackers to exfiltrate them via URL authority substitution or redirects. Attackers or prompt-injected agents can set a parameterized host to an attacker domain or trigger cross-origin 307/308 redirects to leak stored X-API-Key headers and sensitive request bodies",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151906",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151911",
+      "score": 9.6,
+      "published": "2026-12-14",
+      "desc": "BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability that allows malicious scanned websites to execute shell commands by embedding instructions fetched via WebFetch. Attackers can run commands as uid 10001 in the panel container to read other engagements' credentials from world-readable transcripts and plant persistent hooks in the shared exec-home directory.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151911",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151915",
+      "score": 9.8,
+      "published": "2026-12-14",
+      "desc": "BaaRai ARTEX before 0.7.1 contains a TOCTOU symlink-following vulnerability in wsWrite, wsMkdir, and wsUpload in server/workspace.go that allows agents to write files outside the workspace. Attackers can plant a symlink in the task directory after the containment check to overwrite keys, other tasks, or host files as the ARTEX server user.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151915",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151973",
+      "score": 9.8,
+      "published": "2026-12-14",
+      "desc": "Net-SNMP snmpd 5.10.pre2 before 5.10.rc2 contains a missing authorization vulnerability where Linux builds lacking netlink/route/addr.h silently drop the mibII VACM access control modules. Unauthenticated remote attackers can send SNMPv1 or SNMPv2c GET and SET requests with any community string to modify NET-SNMP-EXTEND-MIB nsExtendConfigTable and execute commands as the snmpd user.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151973",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-119789",
+      "score": 9.1,
+      "published": "2026-12-15",
+      "desc": "A flaw was found in kubev2v/forklift, the upstream of Red Hat Migration Toolkit for Virtualization (MTV). A Provider's spec.secret field is an ObjectReference that carries its own namespace, and neither the provider validating webhook nor the provider controller verifies that the referenced Secret belongs to the Provider's own namespace. Because the forklift controller runs with a cluster-wide rol",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119789",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151571",
+      "score": 10.0,
+      "published": "2026-12-15",
+      "desc": "A vulnerability was determined in D-Link DIR-651 1.10NA B02. This vulnerability affects unknown code of the file /mp_mode.ccp. This manipulation of the argument resetLed causes missing authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151571",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "date": "Tue, 15 Dec 2026 21:52:43",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "date": "Tue, 15 Dec 2026 21:40:25",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "date": "Tue, 15 Dec 2026 19:57:17",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "date": "Tue, 15 Dec 2026 18:10:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "date": "Tue, 15 Dec 2026 18:05:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "36万份文件、8000万美元：雀巢这一夜，勒索团伙开了个天价",
+      "url": "https://www.anquanke.com/post/id/316657",
+      "date": "2026-12-14 13:24:22",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "你下架一个AI黑客框架，它反手长出7596个",
+      "url": "https://www.anquanke.com/post/id/316654",
+      "date": "2026-12-14 13:20:57",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "富士康被勒索 1 亿：55GB 员工数据挂上暗网",
+      "url": "https://www.anquanke.com/post/id/316651",
+      "date": "2026-12-14 13:13:41",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "八巨头罕见联手：AI正在拆掉HTTPS的地基",
+      "url": "https://www.anquanke.com/post/id/316648",
+      "date": "2026-12-14 12:17:30",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "date": "Wed, 02 Dec 2026 15:17:48",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
