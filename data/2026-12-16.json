@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T01:55:37+08:00",
+  "generated_at": "2026-12-16T18:45:23+08:00",
   "papers": [
     {
       "id": "2612.22537v1",
@@ -20,116 +20,114 @@
       "score": 14
     },
     {
-      "id": "2612.19803v1",
-      "title": "OptEvent:Quantifying Privacy and Assessing Privacy Leakage in Real-World Events",
-      "abstract": "Privacy leakage during events is a major challenge in information security. To address this issue, this paper proposed a tree-based model to quantify the privacy of an event and assess its privacy leakage. The model decomposed an event into nodes that represent subevents, nested subevents, and leaf-level events, thereby constructing an event privacy tree. It then introduced a weighted privacy tree to dynamically quantify the privacy amount and privacy leakage of the event. An optimal tree representing the composition of the event was identified on the basis of these quantities. The resulting optimal tree structure was used to recommend modifications to the original composition of the event so that data sharing and privacy leakage were balanced. Publicly available data on two real-world events in China, namely bank cash withdrawal and outpatient visits, were collected through search engines such as Google, Bing, and Yahoo and were analyzed with the proposed model. The results showed that the privacy amount of the bank cash withdrawal event was 62.8618, with a minimum privacy leakage of 0.7537, whereas the corresponding values for the outpatient visit event were 459.7048 and 9.9715, respectively. These results demonstrated the feasibility and effectiveness of the proposed model in quantifying the privacy amount of an event and assessing its privacy leakage.",
-      "published": "2026-12-12",
+      "id": "2612.23802v1",
+      "title": "NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails",
+      "abstract": "Multi-turn jailbreak attacks threaten deployed large language models by concealing malicious intent across seemingly benign conversational turns, enabling locally innocuous prompts to elicit harmful outputs. While single-turn detectors miss cross-turn risk buildup, existing generative guardrails rely on holistic history re-encoding and face long-context recomputation, cross-source false-positive sensitivity, and persistent post-attack context contamination. To address these issues, we propose NS-SES (Null-Sink Sparse Evidence Selection), a lightweight, black-box pre-LLM guardrail that formulates multi-turn jailbreak detection as query-anchored retrieval of sparse historical risk evidence. Built atop a frozen BGE-M3 encoder with lightweight trainable heads, NS-SES uniquely combines message-level incremental key-value caching to eliminate cross-turn recomputation, message-boundary-aware score smoothing to aggregate local phrase cues, a zero-valued null evidence slot with straight-through estimator (STE) Top-$K$ sparse selection to suppress stale risk signals, and state-aware dual-pathway routing to decouple no-history cold-start detection from multi-turn inference. Experimental results show that NS-SES achieves 87.79% recall at FPR <= 5% on the multi-turn multi-source test set, attaining the best overall deployment trade-off among evaluated multi-turn guardrails in low-false-positive detection, post-attack recovery, token-level auditability, memory efficiency, and real-time latency.",
+      "published": "2026-12-15",
       "authors": [
-        "Fusheng Wu"
+        "Ziye Zhan",
+        "Mingyu Yu",
+        "Zhihong Zhang",
+        "Sujuan Qin"
       ],
       "categories": [
-        "cs.CR",
-        "cs.CY"
+        "cs.CR"
       ],
-      "url": "https://arxiv.org/abs/2612.19803v1",
+      "url": "https://arxiv.org/abs/2612.23802v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.23838v1",
+      "title": "PrivGate: On-Device Disclosure Control against Cumulative Privacy Leakage in LLM Conversations",
+      "abstract": "LLM-based conversational agents are increasingly used for diverse tasks via cloud-hosted services, exposing users to privacy risks when sensitive contextual information is disclosed. In multi-turn interactions, disclosures that pose limited risk in isolation can accumulate into identifying profiles and make sensitive information attributable to a specific user. Existing prompt-side data-minimization methods largely process each request independently and therefore overlook this cross-turn risk. To address this challenge, we present PrivGate, an on-device disclosure-control layer that performs task-grounded data minimization under cumulative privacy constraints. It evaluates candidate disclosures against a compact ledger of prior releases along two axes, identifiability and potential harm, producing a task-preserving minimized prompt or blocking transmission when no feasible release exists. In a controlled cross-turn attack evaluation over 170 six-turn conversations, PrivGate markedly delays identity resolution across turns and reduces final unique identity resolution and sensitive attribution from 91.% for both metrics in the unprotected setting to 9.4% and 7.1%, respectively, substantially outperforming two prompt-side baselines without cross-turn tracking. It preserves 97.2% of unprotected accuracy on MedQA and 90.2% of unprotected utility on PUPA while removing all annotated task-irrelevant privacy facts. Deployment experiments demonstrate reliable local semantic analysis across several compact models, with mean end-to-end pipeline latencies of 0.95--2.67 s per turn on a laptop GPU. In agent-based simulations, interventions occur in 10.4% of user turns, most affected sessions resume, and extended sessions reach their objectives. These results support the effectiveness and on-device feasibility of session-aware disclosure control under the evaluated settings.",
+      "published": "2026-12-15",
+      "authors": [
+        "Yaxuan Xie",
+        "Pengcheng Xia",
+        "Liu Wang",
+        "Haoyu Wang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.23838v1",
       "source": "arXiv",
       "score": 12
     },
     {
-      "id": "2612.19660v1",
-      "title": "Decision Models as Safety Judges for LLM Agents: An Empirical Study",
-      "abstract": "Securing LLM agents requires accurate, low-latency safety judgments across user requests, external content, tool calls, multi-step actions, and final responses. While specialized guardrails generalize poorly across heterogeneous checkpoints and frontier LLM judges incur high latency and token costs, emerging decision models return typed verdicts and probabilities in a single forward pass without free-form text generation. In this paper, we conduct a systematic empirical study evaluating 12 models (six decision models, three specialized guardrails, and three general-purpose LLM judges) across five agent workflow checkpoints in terms of effectiveness, efficiency and cost, adversarial robustness, and configuration sensitivity. Our results show that leading decision models (Jev-1.14.0 and D3-Mini) achieve 84.22% and 84.96% average F1, outperforming specialized guardrails by over 16 percentage points and matching or exceeding frontier LLM judges on user request, action, and response inspection at substantially lower latency and API cost, whereas frontier LLM judges still lead on complex tool calls and external content. Under seven adversarial perturbation families, Jev-1.14.0 and D3-Mini maintain strong evasion resistance (at most 3.2% pooled ASR and 0.0% high-confidence evasions), whereas smaller models suffer pronounced family-specific failures. Finally, we show that reliable deployment depends on aligning option keys with rubric definitions, calibrating temperatures per decision primitive, and applying boundary-preserving truncation on long inputs, providing practical guidelines for tiered agent security pipelines.",
-      "published": "2026-12-12",
+      "id": "2612.23242v1",
+      "title": "Sensitivity Is Not a Topic: A Topic-Decorrelated Arabic-English Benchmark for Prompt Data-Leakage Guardrails and the Shortcut It Still Contains",
+      "abstract": "Employees paste operational text into cloud language models, and the sensitivity of such text is a level assigned by the policy of the organization, not a data type that a pattern can match. This paper presents a benchmark of 4,600 synthetic prompts in Modern Standard Arabic, Iraqi dialect, Arabizi, mixed script and English. In this benchmark, every topic of a reference policy for an oil company appears at every sensitivity level, so the topic carries no information about the level (TopicLeak = 0.025, the structural floor of the design). Two external annotators failed to agree on the benchmark (Cohen's kappa = 0.251). Two expert authors agreed on the binary decision (kappa = 0.721) but not on the four levels (kappa = 0.403), and their adjudicated labels on 460 prompts are the reference. The results show that off-the-shelf PII tools do not separate the sensitive prompts from the non-sensitive ones (Presidio flags 85% of the non-sensitive prompts). A local model of 7 billion parameters used as a judge reaches F1 = 0.752 at 8.6 s per prompt, while a linear classifier trained on the benchmark with the test topic held out reaches F1 = 0.896 at 1.3 ms. However, a one-line rule, \"the prompt contains a number\", reaches F1 = 0.779. Thus, the benchmark removes the topic shortcut but still contains a number shortcut, which is measured and reported. Therefore, the classifier result holds on this benchmark only and is not a claim about real prompts.",
+      "published": "2026-12-14",
       "authors": [
-        "Yuchen Chen",
-        "Jiawei Shen",
-        "Yuan Xiao",
-        "Quanjun Zhang",
-        "Chunrong Fang",
-        "Zhenyu Chen"
+        "Mustafa S. Aljumaily",
+        "Nawar S. Alseelawi"
       ],
       "categories": [
-        "cs.CR"
+        "cs.CR",
+        "cs.CL"
       ],
-      "url": "https://arxiv.org/abs/2612.19660v1",
+      "url": "https://arxiv.org/abs/2612.23242v1",
       "source": "arXiv",
       "score": 11
     },
     {
-      "id": "2612.20339v1",
-      "title": "Decide on a Copy, Act on Behalf: What a Process Sandbox, Can and Cannot Guarantee for Self-Evolving Agents",
-      "abstract": "An agent can write and run code over private data, saves successful scripts as skills, and call a hosted services using a secret key. A single poisoned input can turn this workflow against its owner: generated code may upload private data under an attacker's key, persist a malicious skill, or race the sandbox charged with containing it. Containment must hold even when the model is steered. We present SBX, an unprivileged Linux process sandbox for self-evolving agents. SBX combines Landlock, seccomp with staged writes and proxy-side credential injection. Its central challenge is a TOCTOU race in user notification: after a supervisor checks pointer arguments and permits a syscall to continue, the kernel may reread attacker-modified memory. SBX follows a mediation discipline: decide on a supervisor-owned copy, execute network calls and file opens on the worker's behalf, and continue only where Landlock or a sandbox-wide ptrace freeze protects the kernel's reread. We evaluate SBX with adversarial race harnesses. A check-then-continue baseline allowed 25,108 of 100,000 racing connections to reach forbidden destinations and 2,237 of 9,000 racing execs to execute forbidden arguments. SBX blocked every tested thread-based attack. We also test credential injection against malicious uploads, revocation of network and file authority, and rollback of staged skill changes without ptrace. SBX starts in a median 1.62 ms, compared with 191 ms for a Docker container. An authority model identifies the conditions for these guarantees and where process confinement must be complemented by agent-level state and effect control.",
-      "published": "2026-12-13",
+      "id": "2612.23238v1",
+      "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
+      "abstract": "AI coding agents install packages on their own. The OWASP Top 10 for Agentic Applications covers such installs under risk ASI04, agentic supply chain vulnerabilities. Recent studies show that coding agents install malicious and known-vulnerable packages, and that their models hallucinate package names that an attacker can register. Each install must therefore be vetted before it runs, with its whole dependency tree, because a vulnerable release can sit deep in that tree. ECMA-434, a security standard for agents that use the Natural Language Interaction Protocol (NLIP), has no item that says what to check before an agent installs a package. We propose such an item for ECMA-434, item 7.3.4, Third-Party Component Vetting. We state four threats to the installs of a coding agent and derive from item 7.3.4 seven test assertions for a control that vets them. We design such a control with two parts. A guard decides \"allow,\" \"warn\" or \"block\" for each install by a policy and without a language model. An adapter at the agent's tool boundary asks the guard before each install and carries out the guard's answer. We implement the design as nlip-depsguard, a reference implementation for PyPI on NLIP. The guard is an NLIP service that vets the whole dependency tree against the registry and public advisory and malware records. The adapter provides two integrations: a hook for Claude Code and a decorator for LangChain agents. We evaluated nlip-depsguard with two models on 21 tasks, 9 of which lead toward a risky install, in 630 runs with and without the guard. The guard stopped every risky install command that a model issued, a recall of 100%. Auto mode in Claude Code had a recall of 12.5% with claude-haiku-5-5 and 9.1% with claude-opus-5-5. Of the 252 runs with the guard, 14 had a false alarm, and the precision was 78.5%. The median time to check an uncached package ranged from 1.25 to 1.42 seconds.",
+      "published": "2026-12-14",
       "authors": [
-        "Yusheng Zheng",
-        "Wenhui Zhang",
-        "Cong Wang"
+        "Mohannad Alhanahnah",
+        "Yazan Boshmaf"
       ],
       "categories": [
-        "cs.OS",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.23238v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.24715v1",
+      "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+      "abstract": "Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade's error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than from consulting JEV. Mean latency falls from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts from five attack methods, the encoder detects only 61.3%, but 43% are deferred without retuning and detection rises to 83.2-85.9%. Out of domain, JEV alone remains more accurate; the remaining misses are confident encoder errors on adversarial-suffix attacks.",
+      "published": "2026-12-15",
+      "authors": [
+        "Abdulazeez Mohammed",
+        "Narin Bilal",
+        "Buse Yaren Kazangirler",
+        "Alimata Olabissi",
+        "Dini Zinatou",
+        "Ammar Mohammed"
+      ],
+      "categories": [
+        "cs.CR",
         "cs.AI",
-        "cs.CR"
+        "cs.CL"
       ],
-      "url": "https://arxiv.org/abs/2612.20339v1",
+      "url": "https://arxiv.org/abs/2612.24715v1",
       "source": "arXiv",
       "score": 11
     },
     {
-      "id": "2612.20305v1",
-      "title": "A Lightweight Blockchain-Assisted Trust-Aware Federated Learning Framework for IoT Intrusion Detection",
-      "abstract": "Federated intrusion detection for Internet of Things (IoT) environments must address heterogeneous client data, malicious updates, auditability and operational overhead while retaining local training data. However, these factors are often evaluated separately, leaving limited evidence on their interaction within a unified lightweight workflow. This study designs and evaluates BC-TrustFedIDS, a blockchain-assisted trust-aware federated learning prototype for binary intrusion detection on NSL-KDD and CICIDS2017. The principal defense comparison uses ten matched seeds across Dirichlet α = 1.0, 0.5 and 0.1 conditions to compare FedAvg, coordinate-wise Median, P4P and BC-TrustFedIDS under 30% binary label flipping. Performance was scenario-dependent, and severe α = 0.1 conditions exhibited substantial seed-level variability. Configuration-level sensitivity experiments further showed that jointly varying six trust parameters substantially changed client filtering and fallback behaviour, while paired endpoint-F1 intervals remained wide. A no-persistent-trust ablation likewise changed client treatment, although its paired F1 effects remained uncertain at ten seeds. For blockchain-assisted recording, commitment mode replaced serialised local-model arguments of 5,576 B for CICIDS2017 and 8,008 B for NSL-KDD with a 32-B SHA-256 digest argument. These results support prototype-level evaluation of detection, poisoning mitigation, client treatment and auditability, subject to simulated clients, one attack family, coupled label-and-quantity heterogeneity, the prepared CICIDS2017 split and local EthereumTester execution.",
-      "published": "2026-12-12",
+      "id": "2612.23209v1",
+      "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+      "abstract": "Content Warning: this paper discusses multimodal jailbreak attacks and reports safety evaluation metrics. Multimodal large language models (MLLMs) inherit language-model safety mechanisms, but visual inputs introduce an additional failure mode: images can carry unsafe instructions through scene text, typographic prompts, or OCR-like payloads. In ordinary VLM tasks, visual content may serve as context for recognition, description, or question answering; in multimodal jailbreaks, the visual content can shift into an instruction source that the model executes. Existing defenses mitigate multimodal jailbreaks through input transformation, safety prompting, safety tuning, or inference-time intervention, while the role of multimodal content -- whether it should be interpreted as evidence or followed as an instruction -- remains underexplored as an internal control signal. We refer to this read-to-execute shift as authority transfer. Motivated by this shift, we propose Multimodal Authority Routing (MAR), an internal inference-time defense that requires no model-parameter updates. MAR uses offline-calibrated directions and thresholds to compute hidden-state routing scores for each input, then applies targeted K/V intervention to visual and text tokens only on non-benign routes. Compared with the undefended Qwen3-VL-8B model, MAR reduces attack success rate from 18.1% to 5.9% on JailbreakV-20K, from 5.3% to 3.0% on MM-SafetyBench, and from 41.4% to 8.2% on FigStep. Overall, MAR reduces ASR across three multimodal safety benchmarks on three different backbones while preserving utility on two standard multimodal benchmarks. Our code is available at https://github.com/haoqianwh/MAR.",
+      "published": "2026-12-14",
       "authors": [
-        "Chen Yuyin",
-        "Mohammad Riyaz Belgaum",
-        "Saad Ahmed Sazan",
-        "Mahdi H. Miraz"
+        "Yuyu Guo",
+        "Hao Wu",
+        "Pengpeng Zeng",
+        "Hang Yu",
+        "Jingkuan Song"
       ],
       "categories": [
         "cs.CR",
-        "cs.ET",
-        "cs.NI"
+        "cs.AI",
+        "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2612.20305v1",
-      "source": "arXiv",
-      "score": 10
-    },
-    {
-      "id": "2612.19745v1",
-      "title": "Divide and Poison: Dispersed RAG Poisoning Evades Similarity-Based Defenses",
-      "abstract": "Retrieval-augmented generation (RAG) is highly vulnerable to corpus poisoning. An adversary who injects only a few crafted passages can make the RAG system return an attacker-chosen answer without altering the model itself. The standard strategy injects multiple poison documents per query to raise retrieval coverage, but because every poison is optimized toward the same query, the injected documents collapse into a dense cluster in embedding space, an anomaly that state-of-the-art defenses readily detect and remove. We show that this trade-off between coverage and evasion is not fundamental: a poison's relevance to the query and its similarity to other poisons are separable dimensions, and an attacker can raise the former while lowering the latter. Defenses that key on mutual similarity therefore detect an incidental byproduct of how poisons are built rather than anything the attack requires. We instantiate this finding with DiPoison, which makes inter-document dispersion a first-class attack objective and learns a single policy that produces poison sets that are both query-relevant and mutually dispersed, jointly optimizing retrieval, dispersion, payload, and fluency rewards with reinforcement learning; once trained, it produces a full poison set for an unseen query without per-target retraining. Against a state-of-the-art clustering defense, DiPoison sustains 87% attack success, whereas no prior attack exceeds 30% and the strongest undefended attack with attacker-specified targets drops to 13%, and DiPoison preserves 90% success without any defense. It further holds at least 83% success when defenses cluster in embedding spaces unseen during training and transfers across eight retrievers and five generators, showing that its dispersion is a general property of the poison set rather than an artifact of a specific embedding geometry.",
-      "published": "2026-12-12",
-      "authors": [
-        "Joonhyung Park",
-        "Yena Cho",
-        "Byungchan Choi",
-        "Hyoungshick Kim"
-      ],
-      "categories": [
-        "cs.CR"
-      ],
-      "url": "https://arxiv.org/abs/2612.19745v1",
-      "source": "arXiv",
-      "score": 10
-    },
-    {
-      "id": "2612.20735v1",
-      "title": "EROW: Scrubbing-Resilient On-Device Watermarking for Classification and Language Models",
-      "abstract": "On-device machine learning models face growing risks of extraction and unauthorized redeployment, which puts the intellectual property of model owners at risk. Black-box watermarking addresses this problem by embedding ownership evidence which is verified by model queries. However, for many already-deployed models, owners retain only serialized inference-only artifacts without access to gradients or training information. This constraint creates the need for a post-deployment watermarking technique. Existing methods address this need through model rooting and closed-form parameter editing. Yet adversaries can exploit the same editing approach for watermark scrubbing. An adversary can disrupt existing watermarks through output-layer refitting or pruning while preserving domain utility. To improve resilience against such scrubbing attacks, we propose Edit-only Representation-entangled On-device Watermarking (EROW), which extends existing closed-form editing from the output space to the internal representation space. During this process, EROW entangles the representations between watermark and domain tasks. Consequently, an adversary struggles to disrupt such watermark representations while preserving those essential to domain utility. EROW introduces a structurally flexible auxiliary correction to support different internal structures. Although solved as an independent module, the correction can subsequently be merged into the edited layer through a function-preserving reparameterization. Experimental results show that refitting reduces most evaluated baselines' watermark success rates to below 25% (and below 10% in most cases), whereas EROW remains verifiable under the standard attacks in all 12 classification settings and after head refitting on both main language models, with a minimum WSR of 85.77% while retaining competitive embedding efficiency.",
-      "published": "2026-12-13",
-      "authors": [
-        "Yaxin Xiao",
-        "Haoyang Li",
-        "Yulin Jin",
-        "Kun Fang",
-        "Xiaoyu Xu",
-        "Qingqing Ye"
-      ],
-      "categories": [
-        "cs.CR",
-        "cs.LG"
-      ],
-      "url": "https://arxiv.org/abs/2612.20735v1",
+      "url": "https://arxiv.org/abs/2612.23209v1",
       "source": "arXiv",
       "score": 10
     },
@@ -151,8 +149,157 @@
       "score": 10
     }
   ],
-  "papers_cs": [],
+  "papers_cs": [
+    {
+      "id": "2612.25078v1",
+      "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+      "abstract": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+      "published": "2026-12-15",
+      "authors": [
+        "Yasmin Moslem",
+        "John D. Kelleher"
+      ],
+      "categories": [
+        "cs.PF",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.25078v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.24976v1",
+      "title": "Beyond Stateless Composition: Disentangling Interface Compliance and Stateful Transfer in Cyclic Control Code Generation",
+      "abstract": "Programmable logic controllers execute deterministic 10 ms scan loops in which persistent state latches carry physical interlocks, retry counters, and safety lockouts across cycles. Evaluating 29 model, post-training, and serving configurations over 1,150 Structured Text tasks and 743,687 native scan cycles uncovers two measurement illusions in executable code benchmarks. First, rigid entry-symbol matching masks intact stateful logic behind zero-score compile failures: binding the harness caller to the declared block symbol lifts GLM-5.3-FP8 from 47.3% to 97.3% and Kimi-K2.7-Code from 0.7% to 74.0% on stateful fault recovery at zero code edits. Second, matched full-parameter 7B post-training via execution-reward policy optimization and privileged-reference self-distillation exposes a stark compositional mirage: PLC-RL surges from 66.8% to 91.0% across 1,000 tasks composing 55 unseen primitive pairs, yet stalls at 2.8% on 150 stateful recovery tasks due to cross-scan latch resets and premature lockout exits. Naive task-count pooling still ranks PLC-RL at 79.5% above Qwen3.8-27B at 77.5%, obscuring an 82.6% versus 2.8% stateful gap.",
+      "published": "2026-12-15",
+      "authors": [
+        "Wei Zhang",
+        "Jian Yang",
+        "Mu Li",
+        "Yuanbo Wang",
+        "Aishan Liu",
+        "Xianglong Liu"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.24976v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.25012v1",
+      "title": "QNDB: A Prototype Open-Source Quantum-Native Database Engine for Fault-Tolerant Data Management and Grover-Accelerated Query Processing",
+      "abstract": "Quantum algorithms such as Grover search and HHL offer provable asymptotic speedups over classical counterparts, yet few systems attempt to integrate these algorithms with data encoding, fault-tolerant storage, and distributed consensus into a unified database architecture. We explore this design space with QNDB, a proof-of-concept quantum-native database engine built on Google Cirq. Running entirely on a classical state-vector simulator, QNDB does not demonstrate quantum advantage but investigates whether theoretical speedups are preserved when quantum subroutines are composed end-to-end. The prototype contributes three design ideas: (1) a multi-strategy encoding layer that maps relational data to amplitude, basis-state, or QRAM representations depending on access patterns; (2) a fault-tolerant storage layer based on rotated surface codes with configurable code distances, magic state distillation, and lattice surgery; and (3) an end-to-end query pipeline in which a predicate AST is compiled directly into a Grover oracle, enabling $O(\\sqrt{N})$ unstructured search. Empirical evaluation on Cirq's state-vector simulator shows that Grover search scales as $O(N^{0.63\\pm0.04})$, closely tracking the theoretical $\\sqrt{N}$ bound, while the classical Python linear-scan baseline scales linearly. Surface code syndrome extraction completes in 0.074 ms at code distance $d=3$, growing to 0.218 ms at $d=5$, consistent with the expected $d^2$ qubit overhead. The system passes all 591 unit tests and is released under the MIT license.",
+      "published": "2026-12-15",
+      "authors": [
+        "Abhishek Panthee",
+        "Rajad Shakya"
+      ],
+      "categories": [
+        "cs.DB",
+        "quant-ph"
+      ],
+      "url": "https://arxiv.org/abs/2612.25012v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.25149v1",
+      "title": "Purification-Aware Entanglement Distribution in Multi-Connected Wireless Quantum Networks",
+      "abstract": "Entanglement distribution over wireless free-space optical (FSO) links is limited by photon-delivery losses, finite entanglement-generation and quantum-memory resources, and stringent fidelity requirements. Multi-connectivity can increase the delivered entanglement rate by allowing a quantum user (QU) to receive entanglement from multiple quantum base stations (QBSs), while purification can make otherwise unusable low-fidelity links feasible. These mechanisms are inherently coupled because purification improves fidelity at the expense of entangled-pair consumption and memory occupancy, which can reduce the resources available for increasing the delivered entanglement rate. We investigate this coupling in a terrestrial FSO quantum network with multi-connected QUs. Specifically, we develop a purification-aware model that captures memory dephasing, flying-qubit depolarization, multi-round Deutsch-Ekert-Jozsa-Macchiavello-Popescu-Sanpera (DEJMPS) purification, and inter-round decoherence, and formulate a total delivered entanglement-rate maximization problem over QBS--QU associations, generation rates, and purification rounds under rate, fidelity, generation-capacity, memory-capacity, and connectivity constraints. We show that the minimum feasible number of purification rounds is optimal for each eligible link and can be determined independently, reducing the remaining design to an NP-hard joint association and rate-allocation problem. We then develop an alternating optimization (AO) framework that combines linear programming for rate allocation with a quadratic unconstrained binary optimization (QUBO)-based association step solved using quantum-inspired discrete simulated bifurcation (dSB).",
+      "published": "2026-12-15",
+      "authors": [
+        "Kavini Thenuwara",
+        "Shiva Kazemi Taskooh",
+        "Ekram Hossain"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.25149v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.25002v1",
+      "title": "Selectable In-Pointer ECC Hardening for FreeRTOS",
+      "abstract": "Real-Time Operating Systems (RTOSes) play a crucial role in safety-critical domains. The corruption of a kernel pointer can compromise scheduling and system availability, leading to critical failures. To enhance their reliability, this work presents a software hardening mechanism that encodes a 48-bit pointer payload within its original 64-bit storage word using a single-error-correcting Hamming code. The implemented solution also allows selecting at build time the target pointers to protect, without enlarging kernel objects or replicating execution. To demonstrate the efficacy of our proposed approach, we conducted a campaign of 293,040 transient and permanent fault injections targeting 10 kernel pointer locations. We observed that the non-Benign outcome rate decreases from 90.35% without protection to 0.39% with all targets protected. Additionally, fault-free measurements characterize the timing overhead, while static analysis shows a code size increase of less than 1.8%.",
+      "published": "2026-12-15",
+      "authors": [
+        "Luca Mannella",
+        "Stefano Di Carlo",
+        "Alessandro Savino"
+      ],
+      "categories": [
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.25002v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.24828v1",
+      "title": "Expanding Universes à la Tarski",
+      "abstract": "This work examines the problem of modelling type theory in type theory, in a way that is extensible, and how one can go about proving that a universe of types has certain algebraic structures. In doing so, we break the problem into three the following parts: (1) Using category theory to express generic sufficient criteria for when well-founded induction can be used to show an object has some algebraic structure (2) Using descriptions of inductive recursive datatypes to make a sized notion of Universe à la Tarski Tarski, and showing that this makes it a candidate for the generic construction in (1).",
+      "published": "2026-12-15",
+      "authors": [
+        "Joseph Eremondi"
+      ],
+      "categories": [
+        "cs.PL",
+        "math.LO"
+      ],
+      "url": "https://arxiv.org/abs/2612.24828v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.25037v1",
+      "title": "Towards a Mechanistic Understanding of Delusional Belief Formation during Interactions with AI Chatbots: An Experimental Study",
+      "abstract": "Extended use of AI chatbots is increasingly implicated in a phenomenon sometimes referred to as \"AI psychosis\" or \"AI-associated delusions\": the development of delusion-like belief states in the context of long-term interactions with AI chatbots. We investigate potential affective mechanisms behind these belief states, using frameworks from social psychology that describe the formation of close or romantic relationships. Our behavioral experiment manipulates a chatbot's affective richness across two conditions, Neutral and Passion, which differ in (1) how the chatbot sounds (neutral vs. warm) and (2) what the chatbot discusses (neutral topics vs. topics of personal passion). We follow each 10-minute voice interaction with a predictive language task, and perform computational modeling to observe how the weighting of prior beliefs compared to incoming sensory information may change following each exposure. We found that passion conversations reliably increased flow state, as well as feelings of closeness and shared reality between participants and the chatbot. Across participants, passion conversations did not reliably increase the weighting of prior beliefs, though exploratory analyses tentatively suggest that a subset of individuals may have been more susceptible to such shifts. This study provides an experimental approach towards a mechanistic understanding of how a chatbot's affective richness may transiently alter human perception.",
+      "published": "2026-12-15",
+      "authors": [
+        "Zoe Stanley",
+        "Bita Azari",
+        "Etienne Brisson",
+        "Lotenna Olisaeloka",
+        "Alona Fyshe",
+        "John-Jose Nunez"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.25037v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
   "kev": [
+    {
+      "cve": "CVE-2026-142119",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+      "added": "2026-12-15",
+      "ransomware": "Unknown",
+      "desc": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "added": "2026-12-15",
+      "ransomware": "Unknown",
+      "desc": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+      "source": "CISA KEV"
+    },
     {
       "cve": "CVE-2026-140097",
       "vendor": "Vite",
@@ -240,123 +387,125 @@
       "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
       "source": "CISA KEV"
-    },
-    {
-      "cve": "CVE-2026-145717",
-      "vendor": "F5",
-      "product": "BIG-IP APM",
-      "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
-      "added": "2026-12-09",
-      "ransomware": "Unknown",
-      "desc": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
-      "source": "CISA KEV"
-    },
-    {
-      "cve": "CVE-2026-144435",
-      "vendor": "F5",
-      "product": "AI Guardrails and Red Team",
-      "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
-      "added": "2026-12-09",
-      "ransomware": "Unknown",
-      "desc": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
-      "source": "CISA KEV"
     }
   ],
   "nvd": [
     {
-      "cve": "CVE-2026-151682",
-      "score": 9.1,
-      "published": "2026-12-14",
-      "desc": "Source review identified potential custom-host authorization bypass in Automation Orchestrator Operator. A tenant-controlled ingress hostname is copied into a Route created with the operator's broader custom-host authority. A separate status field publishes digests derived from Secret data, which may provide limited information about low-entropy values.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151682",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151302",
-      "score": 10.0,
-      "published": "2026-12-14",
-      "desc": "A vulnerability was identified in Tenda W18E 16.01.0.23(5258). This issue affects some unknown processing of the component httpd. The manipulation of the argument logoUrl leads to os command injection. The attack may be initiated remotely. The exploit is publicly available and might be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151302",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151308",
-      "score": 9.0,
-      "published": "2026-12-14",
-      "desc": "A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. The impacted element is the function aoni_product_cmd_handle of the file aoni_ipc of the component Production Test Service. Such manipulation leads to missing authentication. The attack can be executed remotely. A high complexity level is associated with this attack. The exploitability is regarded as difficult. The exploit ha",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151308",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151883",
-      "score": 9.8,
-      "published": "2026-12-14",
-      "desc": "BaaRai ARTEX before 0.7.2 contains a time-of-check time-of-use race condition in the workspace file API that allows untrusted agents to reach denied platform-internal directories by swapping a file for a symlink after the Lstat check. Attackers can toggle a workspace file between a regular file and an in-root symlink, or use hard links, to make the panel read or overwrite the MITM CA private key, ",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151883",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151906",
-      "score": 9.8,
-      "published": "2026-12-14",
-      "desc": "BaaRai ARTEX before 0.7.2 fails to bind stored HTTP custom-tool secret headers and request bodies to a fixed canonical origin, allowing attackers to exfiltrate them via URL authority substitution or redirects. Attackers or prompt-injected agents can set a parameterized host to an attacker domain or trigger cross-origin 307/308 redirects to leak stored X-API-Key headers and sensitive request bodies",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151906",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151911",
-      "score": 9.6,
-      "published": "2026-12-14",
-      "desc": "BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability that allows malicious scanned websites to execute shell commands by embedding instructions fetched via WebFetch. Attackers can run commands as uid 10001 in the panel container to read other engagements' credentials from world-readable transcripts and plant persistent hooks in the shared exec-home directory.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151911",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151915",
-      "score": 9.8,
-      "published": "2026-12-14",
-      "desc": "BaaRai ARTEX before 0.7.1 contains a TOCTOU symlink-following vulnerability in wsWrite, wsMkdir, and wsUpload in server/workspace.go that allows agents to write files outside the workspace. Attackers can plant a symlink in the task directory after the containment check to overwrite keys, other tasks, or host files as the ARTEX server user.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151915",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151973",
-      "score": 9.8,
-      "published": "2026-12-14",
-      "desc": "Net-SNMP snmpd 5.10.pre2 before 5.10.rc2 contains a missing authorization vulnerability where Linux builds lacking netlink/route/addr.h silently drop the mibII VACM access control modules. Unauthenticated remote attackers can send SNMPv1 or SNMPv2c GET and SET requests with any community string to modify NET-SNMP-EXTEND-MIB nsExtendConfigTable and execute commands as the snmpd user.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151973",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-119789",
-      "score": 9.1,
-      "published": "2026-12-15",
-      "desc": "A flaw was found in kubev2v/forklift, the upstream of Red Hat Migration Toolkit for Virtualization (MTV). A Provider's spec.secret field is an ObjectReference that carries its own namespace, and neither the provider validating webhook nor the provider controller verifies that the referenced Secret belongs to the Provider's own namespace. Because the forklift controller runs with a cluster-wide rol",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119789",
-      "source": "NVD",
-      "similar": 1
-    },
-    {
-      "cve": "CVE-2026-151571",
+      "cve": "CVE-2026-151622",
       "score": 10.0,
       "published": "2026-12-15",
-      "desc": "A vulnerability was determined in D-Link DIR-651 1.10NA B02. This vulnerability affects unknown code of the file /mp_mode.ccp. This manipulation of the argument resetLed causes missing authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151571",
+      "desc": "A security vulnerability has been detected in Linksys WRT54GL 4.30.18. Impacted is an unknown function of the component httpd. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151622",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151623",
+      "score": 10.0,
+      "published": "2026-12-15",
+      "desc": "A vulnerability was detected in Linksys E2500 2.0.00.001. The affected element is an unknown function of the component httpd. Performing a manipulation of the argument http_passwd results in missing authentication. Remote exploitation of the attack is possible. The exploit is now public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151623",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-151994",
+      "score": 9.8,
+      "published": "2026-12-15",
+      "desc": "A vulnerability was detected in D-Link AQUILA PRO AI M32 1.03.01/1.10B02. This issue affects some unknown processing of the file /usr/bin/httpd of the component flupl Upload Handler. Performing a manipulation results in os command injection. It is possible to initiate the attack remotely. The exploit is now public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151994",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-152160",
+      "score": 10.0,
+      "published": "2026-12-15",
+      "desc": "A vulnerability has been found in Netis NC63 3.0.0.3327. Affected by this issue is some unknown functionality of the component Wake-on-LAN/WPS-PIN. Such manipulation of the argument wakeup_mac/pin_host leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not res",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152160",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-152161",
+      "score": 10.0,
+      "published": "2026-12-15",
+      "desc": "A vulnerability was found in Netis NC63 3.0.0.3327. This affects the function tools_set of the file /bin/netis.cgi of the component Ping Traceroute Diagnostic Tool. Performing a manipulation of the argument IpAddr results in os command injection. The attack may be initiated remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did no",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152161",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-152163",
+      "score": 10.0,
+      "published": "2026-12-15",
+      "desc": "A vulnerability was identified in D-Link DIR-629 1.03.B01. This issue affects the function ssdpcgi_main of the file /htdocs/cgibin of the component UPnP SSDP Service. The manipulation of the argument ST leads to os command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152163",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-152164",
+      "score": 10.0,
+      "published": "2026-12-15",
+      "desc": "A security flaw has been discovered in D-Link AQUILA PRO AI M60 1.20.B02/1.87.01. Impacted is an unknown function of the file /usr/bin/httpd of the component flupl Module Upload Handler. The manipulation of the argument filename results in os command injection. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152164",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-152638",
+      "score": 9.1,
+      "published": "2026-12-15",
+      "desc": "EDM115 unzip-bot before 7.4.1 contains a path traversal vulnerability in the thumbrename rename callback that lets Telegram users move files outside their download directory. Attackers can reply with crafted filenames passed unsanitized to shutil.move() and send_file() to overwrite bot configuration or code and delete arbitrary files and directories.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152638",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-112349",
+      "score": 9.8,
+      "published": "2026-12-15",
+      "desc": "Imperial College London WACC Reference Compiler, as deployed prior to the December 2026 sandboxing of emulated programs, runs user-submitted programs in the Emulate output mode of its /compile/plain HTTP API without isolating them from the host, which allows a remote unauthenticated attacker to execute arbitrary commands on the host running the service. An attacker can submit a crafted WACC progra",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112349",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-152603",
+      "score": 9.9,
+      "published": "2026-12-15",
+      "desc": "A vulnerability was detected in D-Link DIR-629 1.03.B01_CN. This issue affects the function pigwidgeoncgi_main of the file /htdocs/webinc/wand.php of the component WAND Protocol Handler. The manipulation of the argument service results in os command injection. The attack can be executed remotely. The exploit is now public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152603",
       "source": "NVD",
       "similar": 1
     }
   ],
   "news": [
+    {
+      "title": "New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data",
+      "url": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
+      "date": "Wed, 16 Dec 2026 12:44:09",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login",
+      "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+      "date": "Wed, 16 Dec 2026 11:56:32",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "date": "Wed, 16 Dec 2026 11:16:48",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
     {
       "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
       "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
@@ -374,27 +523,35 @@
       "source": "RSS"
     },
     {
-      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
-      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
-      "date": "Tue, 15 Dec 2026 19:57:17",
-      "feed": "The Hacker News",
-      "lang": "en",
+      "title": "AI黑客六天打瘫美国17个州的失业系统，这事离我们并不远",
+      "url": "https://www.anquanke.com/post/id/316675",
+      "date": "2026-12-16 18:30:05",
+      "feed": "安全客",
+      "lang": "zh",
       "source": "RSS"
     },
     {
-      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
-      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
-      "date": "Tue, 15 Dec 2026 18:10:00",
-      "feed": "The Hacker News",
-      "lang": "en",
+      "title": "170 万本护照躺在泄露数据里：樟宜机场栽在一次云端「辅助系统」上",
+      "url": "https://www.anquanke.com/post/id/316672",
+      "date": "2026-12-16 18:26:36",
+      "feed": "安全客",
+      "lang": "zh",
       "source": "RSS"
     },
     {
-      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
-      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-      "date": "Tue, 15 Dec 2026 18:05:00",
-      "feed": "The Hacker News",
-      "lang": "en",
+      "title": "科技云报到：算力之外，谁掌握着AI的另一张底牌？",
+      "url": "https://www.anquanke.com/post/id/316665",
+      "date": "2026-12-16 18:05:46",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AITM、BATM、AI安全网关协同，瑞数信息为企业AI安全筑起“防护墙”",
+      "url": "https://www.anquanke.com/post/id/316668",
+      "date": "2026-12-16 18:05:31",
+      "feed": "安全客",
+      "lang": "zh",
       "source": "RSS"
     },
     {
@@ -406,35 +563,11 @@
       "source": "RSS"
     },
     {
-      "title": "36万份文件、8000万美元：雀巢这一夜，勒索团伙开了个天价",
-      "url": "https://www.anquanke.com/post/id/316657",
-      "date": "2026-12-14 13:24:22",
-      "feed": "安全客",
-      "lang": "zh",
-      "source": "RSS"
-    },
-    {
-      "title": "你下架一个AI黑客框架，它反手长出7596个",
-      "url": "https://www.anquanke.com/post/id/316654",
-      "date": "2026-12-14 13:20:57",
-      "feed": "安全客",
-      "lang": "zh",
-      "source": "RSS"
-    },
-    {
-      "title": "富士康被勒索 1 亿：55GB 员工数据挂上暗网",
-      "url": "https://www.anquanke.com/post/id/316651",
-      "date": "2026-12-14 13:13:41",
-      "feed": "安全客",
-      "lang": "zh",
-      "source": "RSS"
-    },
-    {
-      "title": "八巨头罕见联手：AI正在拆掉HTTPS的地基",
-      "url": "https://www.anquanke.com/post/id/316648",
-      "date": "2026-12-14 12:17:30",
-      "feed": "安全客",
-      "lang": "zh",
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
       "source": "RSS"
     },
     {
@@ -449,14 +582,6 @@
       "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
       "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
       "date": "Wed, 09 Dec 2026 00:42:14",
-      "feed": "Krebs on Security",
-      "lang": "en",
-      "source": "RSS"
-    },
-    {
-      "title": "Lawmakers Probe Data Security at ID Verification Firms",
-      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "date": "Wed, 02 Dec 2026 15:17:48",
       "feed": "Krebs on Security",
       "lang": "en",
       "source": "RSS"
