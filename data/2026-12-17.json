@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T12:13:57+08:00",
+  "papers": [
+    {
+      "id": "2612.25530v1",
+      "title": "LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics",
+      "abstract": "Recent evidence suggests that backdoors can be implanted with surprisingly few poisoned samples. This creates an asymmetry: while implanting a backdoor may require only a handful of poisoned samples, identifying those samples hidden among a massive training corpus becomes increasingly difficult. For neural code models, this challenge is particularly acute because existing defenses are typically designed and evaluated at poisoning rates of 1% or higher, where poisoned samples are much easier to distinguish from clean data. In this paper, we propose LockStep, a backdoor defense technique for neural code models that detects poisoned training samples from their training dynamics. Our key insight is that, although a successful backdoor requires the model to eventually learn poisoned samples extremely well, the artificially introduced trigger-target association causes them to be learned differently from clean samples. Across 90 training runs, we uncover a distinctive learning curve: poisoned samples rise sharply in probability during the first two epochs and consistently saturate near one by the fourth epoch. LockStep exploits this learning signature to distinguish poisoned from clean samples. We evaluate LockStep across three code-generation tasks and three trigger types at a 0.09% poisoning rate. LockStep detects 64.8-90.0% of poisoned samples and substantially outperforms two pre-training defenses, including the state-of-the-art KillBadCode. Retraining on the cleaned data reduces the average attack success rate (ASR) to below 2% in 8 of 9 settings on CodeT5+, without noticeable loss in clean performance. The same cleaned data also significantly reduces the ASR of StarCoderBase-1B in all 9 settings, suggesting that LockStep captures properties of poisoned data that transfer across model architectures.",
+      "published": "2026-12-15",
+      "authors": [
+        "Xiang Lan",
+        "Bowen Xu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.25530v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.23802v1",
+      "title": "NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails",
+      "abstract": "Multi-turn jailbreak attacks threaten deployed large language models by concealing malicious intent across seemingly benign conversational turns, enabling locally innocuous prompts to elicit harmful outputs. While single-turn detectors miss cross-turn risk buildup, existing generative guardrails rely on holistic history re-encoding and face long-context recomputation, cross-source false-positive sensitivity, and persistent post-attack context contamination. To address these issues, we propose NS-SES (Null-Sink Sparse Evidence Selection), a lightweight, black-box pre-LLM guardrail that formulates multi-turn jailbreak detection as query-anchored retrieval of sparse historical risk evidence. Built atop a frozen BGE-M3 encoder with lightweight trainable heads, NS-SES uniquely combines message-level incremental key-value caching to eliminate cross-turn recomputation, message-boundary-aware score smoothing to aggregate local phrase cues, a zero-valued null evidence slot with straight-through estimator (STE) Top-$K$ sparse selection to suppress stale risk signals, and state-aware dual-pathway routing to decouple no-history cold-start detection from multi-turn inference. Experimental results show that NS-SES achieves 87.79% recall at FPR <= 5% on the multi-turn multi-source test set, attaining the best overall deployment trade-off among evaluated multi-turn guardrails in low-false-positive detection, post-attack recovery, token-level auditability, memory efficiency, and real-time latency.",
+      "published": "2026-12-15",
+      "authors": [
+        "Ziye Zhan",
+        "Mingyu Yu",
+        "Zhihong Zhang",
+        "Sujuan Qin"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.23802v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.25447v1",
+      "title": "Who Holds the Guardrails? Measuring Safety-Control Provenance in Publicly Exposed Generative AI",
+      "abstract": "Most child-safety evaluations focus on provider-managed AI services. We instead study publicly reachable, unauthenticated self-hosted deployments, where model weights, system instructions, moderation, and administrative control may have different provenance. From search-index data, we identify 1,305 endpoints across 5,868 service fingerprints without submitting prompts or invoking models. For 11,506 endpoints with visible inventories, we attribute system instructions to the publisher, operator, or a third party. 55.9\\% have none, 25.9\\% retain the publisher default, only 6.8\\% are operator-authored, and 11.5\\% contain instructions from two injection campaigns that exploit unauthenticated model-creation interfaces. We further identify 1,590 deployments of refusal-removed weights and show that the model image-generation stack ships no active safety component by default. Our results show that child-safety-relevant controls belong to deployments and may have different provenance from the upstream model.",
+      "published": "2026-12-15",
+      "authors": [
+        "Constantinos Patsakis",
+        "Genny Dimitrakopoulou"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.25447v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.26068v1",
+      "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+      "abstract": "Machine-learning-based network intrusion detection systems (NIDS) are usually judged by recall and precision. These flow-count metrics can stay almost unchanged while the volume of undetected malicious traffic varies greatly. This paper bounds that volume in the worst case using network calculus. We model the adversary as any traffic process with a bounded burst and rate, and the detector as a system with a guaranteed service rate. From this model we derive a closed-form bound on the undetected malicious backlog and a bound on the detection delay. We prove that the delay bound decreases strictly as the service rate grows. Motivated by this result, we propose an adaptive detection threshold that depends on payload size. Its service rate is never lower than that of a static threshold, even if the adversary manipulates payload size. We evaluate the policy on two datasets, four detector architectures, a Raspberry Pi 5 and six crafted evasion attacks. It never increased the median backlog. It reduced the backlog by 25.8-100% in the five scenarios where the static policy leaves a backlog, at a precision cost of at most 0.23 percentage points. The gain in the delay bound is small (0.89%) and not statistically significant. Under crafted evasion, the policy caught up to 67.4% of the flows that evaded the static policy. Finally, a hardware-grounded check finds one case where the stability condition fails, so no finite bound exists.",
+      "published": "2026-12-16",
+      "authors": [
+        "Md Mehedi Hasan",
+        "Rafiqul Islam",
+        "Quazi Mamun",
+        "Md Zahidul Islam"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.26068v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.25906v1",
+      "title": "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection",
+      "abstract": "An IoT malware sample has two views: the executable binary and the network traffic that it makes when it runs. Security teams analyse the two views with separate tools, so a traffic capture cannot point to its binary, and a binary that never ran cannot use what is known about the traffic of its family. We present TwinView, a single embedding space for both views. TwinView writes each view as structured text and embeds both texts with one code language model. A contrastive objective aligns a binary with its own traffic and also learns from binaries without traffic and from benign firmware. A cross-view model is easy to overrate, because a binary and its traffic share the address of their command-and-control server. We therefore make a leak-free protocol part of the method: we mask such identifiers in both views, split the data by binary and by campaign, and test each known shortcut. On more than ten thousand paired samples and nearly two hundred thousand static samples, one frozen space links binaries to their traffic, transfers family labels between the views, and separates malware from real firmware. An incremental update keeps the space current over time at a fraction of the cost of a full retrain, and a group-wise detector limits the success of any adaptive attacker who only adds content to the binary. The code, models, labels and rendered texts, with the steps to rebuild every table and figure, are at https://github.com/Mouatez/twinview.",
+      "published": "2026-12-16",
+      "authors": [
+        "ElMouatez Billah Karbab"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.25906v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2508.00478",
+      "title": "When Replay Misranks Vulnerability Patching Rules: A Game-Theoretic Analysis of Attacker Response",
+      "abstract": "Fixed-response replay scores vulnerability patching rules against exploitation recorded under the status quo, holding attacker behavior fixed. Yet reallocating a limited patching budget changes how long vulnerabilities stay exposed, and hence which exploits are worth developing. We study when this response reverses replay's ranking in a synthetic leader-follower game: defenders commit to a budgeted rule, an attacker observes it and develops exploits at a cost, and observed exploitation triggers delayed catalog listing. Policy-specific evaluation instead lets the attacker respond to each candidate rule. Under full adoption, replay and policy-specific evaluation correspond to believed adoption shares of zero and one. Prespecified tests on fresh instances show that the lower-loss rule depends on development cost and publication-score quality. At an intermediate cost, replay favors repairing listed vulnerabilities first (evidence-first) and policy-specific evaluation favors ranking by publication score (score-first); a descriptive sweep places the change at 43% believed adoption (95% interval 32% to 54%). At a second intermediate cost, replay favors ranking by a frozen exploitation predictor (probability-only), but under the attacker's response the predictor's concordance falls and the rule's loss exceeds score-first's by 11.9% of status-quo loss. In descriptive extensions, refitting on each latest round makes this loss alternate. Pooling or damping curbs the alternation; even so, after ten refits probability-only ranking beats score-first only where high cost makes development sparse. With two attribute shares from public vulnerability records, replay still credits it with gains under sparse development that are not established after adoption. Costs and score quality are synthetic and uncalibrated.",
+      "published": "2026-12-16",
+      "authors": [
+        "Yuning Jiang",
+        "Nay Oo",
+        "Qiaoran Meng",
+        "Zehui Xiong",
+        "Hoon Wei Lim",
+        "Biplab Sikdar"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2508.00478",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2602.20720",
+      "title": "AdapTools: Adaptive Tool-based Indirect Prompt Injection Attacks on Agentic LLMs",
+      "abstract": "As open-source large language models (LLMs) become increasingly powerful, they are rapidly evolving into Agentic LLMs capable of automating complex daily tasks. However, this paradigm shift entails severe security risks, as the agents' necessary integration with external real-time data sources creates a direct pathway for indirect prompt injection (IPI) attacks. Existing attack methods are limited by their reliance on static patterns and evaluation on simple language models, failing to address the fast-evolving nature of modern Agentic LLMs. We introduce AdapTools, a novel adaptive IPI attack framework that selects stealthier attack tools and generates adaptive attack prompts to create a rigorous security evaluation environment. Our approach comprises two key components: (1) Adaptive Attack Strategy Construction, which develops transferable adversarial strategies for prompt optimization, and (2) Attack Enhancement, which identifies stealthy tools capable of circumventing task-relevance defenses. Comprehensive experiments on both open-source and commercial agentic LLMs show that AdapTools achieves a per-model average improvement of 2.08X in attack success rate over the strongest baseline under state-of-the-art defenses (MELON, Pi-Detector), with gains reaching up to 3.06X on the most resistant reasoning agents. The framework further transfers to black-box commercial agents (GPT, Qwen, Gemini), with ASR ranging from 4.2% to 20.3% (peak on the in-family Qwen-MAX), exposing systematic vulnerabilities in modern Agentic LLMs.",
+      "published": "2026-12-16",
+      "authors": [
+        "Che Wang",
+        "Jiaming Zhang",
+        "Ziqi Zhang",
+        "Zijie Wang",
+        "Yinghui Wang",
+        "Jianbo Gao"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2602.20720",
+      "source": "arXiv(OAI)",
+      "score": 13
+    },
+    {
+      "id": "2612.23838v1",
+      "title": "PrivGate: On-Device Disclosure Control against Cumulative Privacy Leakage in LLM Conversations",
+      "abstract": "LLM-based conversational agents are increasingly used for diverse tasks via cloud-hosted services, exposing users to privacy risks when sensitive contextual information is disclosed. In multi-turn interactions, disclosures that pose limited risk in isolation can accumulate into identifying profiles and make sensitive information attributable to a specific user. Existing prompt-side data-minimization methods largely process each request independently and therefore overlook this cross-turn risk. To address this challenge, we present PrivGate, an on-device disclosure-control layer that performs task-grounded data minimization under cumulative privacy constraints. It evaluates candidate disclosures against a compact ledger of prior releases along two axes, identifiability and potential harm, producing a task-preserving minimized prompt or blocking transmission when no feasible release exists. In a controlled cross-turn attack evaluation over 170 six-turn conversations, PrivGate markedly delays identity resolution across turns and reduces final unique identity resolution and sensitive attribution from 91.% for both metrics in the unprotected setting to 9.4% and 7.1%, respectively, substantially outperforming two prompt-side baselines without cross-turn tracking. It preserves 97.2% of unprotected accuracy on MedQA and 90.2% of unprotected utility on PUPA while removing all annotated task-irrelevant privacy facts. Deployment experiments demonstrate reliable local semantic analysis across several compact models, with mean end-to-end pipeline latencies of 0.95--2.67 s per turn on a laptop GPU. In agent-based simulations, interventions occur in 10.4% of user turns, most affected sessions resume, and extended sessions reach their objectives. These results support the effectiveness and on-device feasibility of session-aware disclosure control under the evaluated settings.",
+      "published": "2026-12-15",
+      "authors": [
+        "Yaxuan Xie",
+        "Pengcheng Xia",
+        "Liu Wang",
+        "Haoyu Wang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.23838v1",
+      "source": "arXiv",
+      "score": 12
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2504.01141",
+      "title": "Coordination-free Consistency",
+      "abstract": "Building consistent distributed systems has largely depended on complex coordination strategies that are not only tricky to implement but also take a toll on performance, as they require nodes to wait for coordination messages. In this paper, we explore the conditions under which no coordination is required to guarantee consistency and draw connections between CRDT, ACID 2.0 and the CALM theorem. We present a simple and succinct formal model for distributed computation that separates coordination from computation. In this model of computation, we mathematically define concepts in distributed computing, such as strong eventual consistency, consistency, independently consistent, confluence, coordination-free, and monotonicity. Based on these definitions, we prove necessary and sufficient conditions for strong eventual consistency and give a proof of the CALM theorem from a distributed computation perspective.",
+      "published": "2026-12-16",
+      "authors": [
+        "Shulu Li",
+        "Edward A. Lee"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2504.01141",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2506.07503",
+      "title": "Evaluating Large Language Models for Multilingual Vulnerability Detection at Dual Granularities",
+      "abstract": "Various deep learning-based approaches utilizing pre-trained language models (PLMs) have been proposed for automated vulnerability detection. With recent advancements in large language models (LLMs), several studies have begun exploring their application to vulnerability detection tasks. However, existing studies primarily focus on specific programming languages (e.g., C/C++) and function-level detection, leaving the strengths and weaknesses of PLMs and LLMs in multilingual and multi-granularity scenarios largely unexplored. To bridge this gap, we conduct a comprehensive fine-grained empirical study evaluating the effectiveness of state-of-the-art PLMs and LLMs for multilingual vulnerability detection. Using over 30,000 real-world vulnerability-fixing patches across seven programming languages, we systematically assess model performance at both the function-level and line-level. Our key findings indicate that GPT-4o, enhanced through instruction tuning and few-shot prompting, significantly outperforms all other evaluated models, including CodeT5P. Furthermore, the LLM-based approach demonstrates superior capability in detecting unique multilingual vulnerabilities, particularly excelling in identifying the most dangerous and high-severity vulnerabilities. These results underscore the promising potential of adopting LLMs for multilingual vulnerability detection at function-level and line-level, revealing their complementary strengths and substantial improvements over PLM approaches. This empirical evaluation of PLMs and LLMs for multilingual vulnerability detection highlights LLMs' value in addressing real-world software security challenges.",
+      "published": "2026-12-16",
+      "authors": [
+        "Honglin Shu",
+        "Michael Fu",
+        "Junji Yu",
+        "Dong Wang",
+        "Chakkrit Tantithamthavorn",
+        "Junjie Chen"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2506.07503",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2511.15623",
+      "title": "Sufficient Explanations in Databases and their Connections to Database Repairs",
+      "abstract": "We investigate the notion of sufficient explanation, and a sufficiency-degree as attribution score for database tuples in relation to query answering. We also investigate and exploit connections with database repairs as used for dealing with inconsistent databases; and with causality-based necessary explanations, obtaining new computational results. We show how to use answer-set programs to specify sufficient explanations and compute sufficiency-degrees.",
+      "published": "2026-12-16",
+      "authors": [
+        "Leopoldo Bertossi",
+        "Nina Pardal"
+      ],
+      "categories": [
+        "cs.DB",
+        "cs.AI",
+        "cs.LO"
+      ],
+      "url": "https://arxiv.org/abs/2511.15623",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2610.04578",
+      "title": "Control-Compute Governance in Agentic AI-RAN: AI Agents as Both Controllers and Workloads",
+      "abstract": "Recent advances in artificial intelligence-radio access network (AI-RAN) are placing large language model (LLM)-driven agents within the open RAN (O-RAN) control hierarchy. A promising deployment for this agentic AI-RAN co-locates LLM inference with physical-layer (PHY) communication processing over the same accelerated compute pool for infrastructure sharing, data locality, and low control latency. However, this co-location induces bidirectional control-compute coupling, as the agent competes with PHY processing for compute, while its reasoned gNB control actions may alter future PHY workload and hence the compute available to its next inference. To this end, this article proposes the control-compute contract, a coordination protocol linking AI-RAN workload governance with O-RAN control execution. Specifically, we first expose direct compute contention on an over-the-air (OTA) O-RAN testbed, where continuous LLM inference increases the PHY decoding time approximately eightfold. We then formulate the contract as three protocol rules with operator-requirement protection, and map it onto O-RAN and AI-RAN functions as a five-stage workflow. Afterward, an OTA-calibrated case study of simulated uplink gNB control indicates that the contract keeps the proportion of slots violating the PHY time budget below $0.9\\%$, against $20.7\\%$ under ungoverned co-location, while achieving faster gNB control than a fixed compute reservation benchmark. Finally, we identify several open issues and outlooks for its practical deployment.",
+      "published": "2026-12-16",
+      "authors": [
+        "Le Xia",
+        "Rose Qingyang Hu",
+        "Yuan Zhou",
+        "Haijian Sun"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.SY",
+        "eess.SY"
+      ],
+      "url": "https://arxiv.org/abs/2610.04578",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2508.02007",
+      "title": "Revelator: Rapid Data Fetching via System-Software-Guided Hash-based Speculative Address Translation",
+      "abstract": "Address translation is a major performance bottleneck in modern computing systems. Predicting the physical address (PA) of requested data before address translation completes can hide this latency, but accurate virtual address (VA)-to-PA prediction is difficult because conventional operating systems make VA-to-PA mappings unpredictable. Prior work improves predictability but relies on large pages or VA-to-PA contiguity, or stores speculation metadata in costly hardware structures. We introduce Revelator, a hardware-OS cooperative technique that uses hashing to enable accurate speculative address translation with small system modifications. Revelator employs a tiered hash-based memory allocation policy for both program data and last-level page table entries (PTEs), creating predictable VA-to-PA and VA-to-PTE mappings. After an L2 TLB miss, a lightweight hardware speculation engine uses the OS hash functions to predict these mappings and prefetch the corresponding cache blocks before translation completes, hiding address translation latency and accelerating page table walks (PTWs). Revelator does not rely on large pages or VA-to-PA contiguity and requires only small OS and hardware changes. Across 11 data-intensive workloads, Revelator improves performance by 15.3% on average over the state-of-the-art speculative address translation technique under high memory fragmentation. In virtualized environments, it predicts both guest and host physical addresses, providing a 13.6% average speedup over Nested Paging. In 16-core systems, Revelator achieves 1.40x (1.50x) speedup over Transparent Huge Pages across 30 server workload mixes from Google under medium (high) memory fragmentation. RTL synthesis shows only 0.02% area and 0.03% power overheads on a high-end server-grade CPU. Revelator is freely available at \\href{https://github.com/CMU-SAFARI/Virtuoso}{github.com/CMU-SAFARI/Virtuoso}.",
+      "published": "2026-12-16",
+      "authors": [
+        "Konstantinos Kanellopoulos",
+        "Konstantinos Sgouras",
+        "Harsh Songara",
+        "Andreas Kosmas Kakolyris",
+        "Vlad-Petru Nitu",
+        "Spiros Galanopoulos"
+      ],
+      "categories": [
+        "cs.AR",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2508.02007",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2507.08759",
+      "title": "Dependent Multiplicities in Dependent Linear Type Theory",
+      "abstract": "We present a dependent linear type theory in which the multiplicity of a variable---i.e., the number of times it can be used in a program---may depend on other variables. This allows precise resource annotations for programs whose usage of one input is governed by the value of another, which is not possible in type theories based on static multiplicities. For example, mapping a function $f$ over a list $xs$ uses that function $\\mathsf{length}~xs$ times, which is hence the multiplicity of $f$. Our system is obtained by embedding linear logic into a dependent type theory and letting the host theory's natural numbers act on the embedded resources, quantitative structure is then derived rather than postulated. The theory supports W-types, giving a uniform resource-aware account of a large class of inductive types, and fractional multiplicities, which specify that a program consumes only part of an inductive value. This allows us to type, e.g., quicksort and substitution for lambda terms. We characterise the models of our theory as Categories with Families indexed in symmetric monoidal closed categories, elaborate the surface syntax into any such model, and prove that our theory extends Quantitative Type Theory over the resource algebras $\\mathbb{N}$ and $\\{0,1,ω\\}$. The construction can be carried out inside existing dependently typed languages, which we demonstrate with a formalisation in Agda.",
+      "published": "2026-12-16",
+      "authors": [
+        "Maximilian Doré"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.LO"
+      ],
+      "url": "https://arxiv.org/abs/2507.08759",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2505.08360",
+      "title": "Human and Generative Artificial Intelligence Decision-Making Attributes in Complex Health Services: A Comparative Analysis",
+      "abstract": "This study presents a comparative analysis of the decision-making attributes of humans and Generative Artificial Intelligence (Generative AI) in complex health services. The two sets of attributes were identified and mapped in previously published reviews: a scoping review and a rapid review. The current analysis brings these two evidence bases together to examine similarities, differences, uniqueness, and complementarity between human and Generative AI decision-making attributes. Humans may possess unique attributes beneficial to decision-making in complex health services such as health policy and health regulation, but they are also susceptible to flaws in decision-making. The objective is to explore whether humans have unique attributes that contribute to optimal decision-making in this context. The analysis categorises attributes by uniqueness and impact. The results are presented in tabular form, comparing the sets and sub-sets of human and Generative AI attributes. The decision-making attributes of these two entities have complementary strengths. Cooperation between the two entities seems more likely than pure competition. To maintain meaningful decision-making roles, humans could develop their unique attributes, with decision-making systems integrating both human and Generative AI contributions. These entities may also converge in ways that cannot yet be foreseen.",
+      "published": "2026-12-16",
+      "authors": [
+        "Nandini Doreswamy",
+        "Louise Horstmanshof"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.CY"
+      ],
+      "url": "https://arxiv.org/abs/2505.08360",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2022-32793",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2022-26771",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2024-3157",
+      "vendor": "Google",
+      "product": "Chromium",
+      "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-120017",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "name": "Vercel Next.js Improper Authorization Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-86934",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-58072",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-58073",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-41225",
+      "vendor": "F5",
+      "product": "BIG-IP",
+      "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-54249",
+      "vendor": "Adobe",
+      "product": "Experience Manager",
+      "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-133427",
+      "score": 9.8,
+      "published": "2026-12-16",
+      "desc": "The WP Steam Auth plugin for WordPress is vulnerable to Authentication Bypass in all versions up to, and including, 0.6.4. This is due to the plugin's OpenID login callback trusting any OpenID provider named in the request's 'openid.claimed_id' parameter, and not stopping when the returned identity is not a Steam identity: the Steam ID is then empty, the user lookup drops its value filter, and the",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133427",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-153349",
+      "score": 10.0,
+      "published": "2026-12-16",
+      "desc": "A security vulnerability has been detected in Tenda AC6 15.03.05.16. Affected by this issue is some unknown functionality of the file /goform/fast_setting_internet_set of the component httpd. Such manipulation of the argument mac/staticIp leads to os command injection. The attack may be performed from remote. The exploit has been disclosed publicly and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153349",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-153405",
+      "score": 10.0,
+      "published": "2026-12-16",
+      "desc": "A vulnerability was determined in Tenda AC18 15.03.05.19. Affected is the function tpi_set_user_policy of the component netctrl. Executing a manipulation can lead to os command injection. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153405",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154162",
+      "score": 9.8,
+      "published": "2026-12-16",
+      "desc": "aprsc 2.0.20 before 3.0.2 contains a heap-based out-of-bounds write in filter_parse_one_callsignset() that allows unauthenticated attackers to corrupt memory via extended callsign-set filters. Attackers can send one login line to port 14580 with a long callsign-set filter followed by short same-type filters, crashing the server and corrupting filter list pointers.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154162",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-153406",
+      "score": 10.0,
+      "published": "2026-12-16",
+      "desc": "A vulnerability was identified in TOTOLINK EX200 5.2.3c.7200_B20190524. Affected by this vulnerability is the function setPasswordCfg of the file /tmp/loginAuth of the component Page Authentication. The manipulation of the argument admpass/oldadmpass leads to improper access controls. The attack may be initiated remotely. The exploit is publicly available and might be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153406",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-73689",
+      "score": 9.1,
+      "published": "2026-12-16",
+      "desc": "ICTBroadcast before 7.3.01 contains an unauthenticated SQL injection vulnerability in the response.php delivery and inbound webhook that allows remote attackers to read and modify the application database. The webhook requires no authentication and is protected only by an MD5 token computed from request-supplied values, which an attacker can forge. The sid (spool_id) parameter is then concatenated",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73689",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154140",
+      "score": 9.8,
+      "published": "2026-12-16",
+      "desc": "A security flaw has been discovered in Tenda AC18 15.03.05.05. This affects the function formGetPortStatus of the file /bin/httpd. The manipulation of the argument wan.ipv6.en results in stack-based buffer overflow. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154140",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154143",
+      "score": 9.9,
+      "published": "2026-12-16",
+      "desc": "A vulnerability has been found in HestiaCP up to 1.10.5. This affects the function is_format_valid of the file func/main.sh of the component Web Domain Proxy. The manipulation of the argument v_proxy_ext leads to os command injection. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used. Upgrading to version 1.10.6 is able to mitigate this iss",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154143",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-28706",
+      "score": 9.1,
+      "published": "2026-12-16",
+      "desc": "An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28706",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154632",
+      "score": 9.9,
+      "published": "2026-12-16",
+      "desc": "Source review identified potential credential disclosure in 3scale Operator. Tenant-controlled resource references can make the operator read credentials from another namespace and send them to a tenant-selected endpoint, including through Tenant master credential configuration. Other audit paths involve restore ServiceAccounts with Secret and Pod-exec permissions, backup references and workload i",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154632",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+      "date": "Thu, 17 Dec 2026 00:56:51",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "date": "Thu, 17 Dec 2026 00:19:03",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
+      "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+      "date": "Wed, 16 Dec 2026 22:30:55",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+      "date": "Wed, 16 Dec 2026 22:26:17",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
+      "url": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
+      "date": "Wed, 16 Dec 2026 20:46:11",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客六天打瘫美国17个州的失业系统，这事离我们并不远",
+      "url": "https://www.anquanke.com/post/id/316675",
+      "date": "2026-12-16 18:30:05",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "170 万本护照躺在泄露数据里：樟宜机场栽在一次云端「辅助系统」上",
+      "url": "https://www.anquanke.com/post/id/316672",
+      "date": "2026-12-16 18:26:36",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：算力之外，谁掌握着AI的另一张底牌？",
+      "url": "https://www.anquanke.com/post/id/316665",
+      "date": "2026-12-16 18:05:46",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AITM、BATM、AI安全网关协同，瑞数信息为企业AI安全筑起“防护墙”",
+      "url": "https://www.anquanke.com/post/id/316668",
+      "date": "2026-12-16 18:05:31",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
