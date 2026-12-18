@@ -1,0 +1,594 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T11:34:41+08:00",
+  "papers": [
+    {
+      "id": "2612.27974v1",
+      "title": "Data-Free Backdoor Attack against Split Learning",
+      "abstract": "Split learning enables privacy-preserving collaborative training by partitioning a neural network between clients holding private data and a computationally powerful server. However, this architecture also introduces server-side backdoor threats. Existing attacks typically rely on auxiliary data assumed to follow a distribution similar to that of the clients' private data. This assumption is often impractical, as a malicious server may have no prior knowledge of the private distribution, while domain mismatch can substantially degrade attack effectiveness. To address this limitation, we propose Black-Box Latent-Shift Analysis for Data-Free Backdoor Exploitation (BLADE), a data-free server-side backdoor attack against split learning. BLADE queries the trained client model as a black-box encoder and analyzes the returned smashed features to estimate the latent effect induced by an input-space trigger. It then distills this effect into a compact trigger signature and embeds a corresponding backdoor path into the server-side model through class-distributed latent poisoning. This enables a stable association between the trigger and an attacker-specified target class without accessing auxiliary samples or client model parameters. Under the default ResNet-18 and checkerboard trigger setting, BLADE achieves 100% attack success rate (ASR) on CIFAR-10, CIFAR-100, PathMNIST, and GTSRB, as well as 99.79% on Tiny ImageNet, while largely preserving clean accuracy. Notably, with as few as four black-box queries, it still achieves 100% ASR on CIFAR-10 with a clean-accuracy decrease of less than one percentage point. These results reveal a previously underexplored security risk in split learning and demonstrate that a malicious server can still perform backdoor attacks even in the absence of any data.",
+      "published": "2026-12-17",
+      "authors": [
+        "Xuewen Zhang",
+        "Yinbo Yu",
+        "Xuan Wang",
+        "Daoqiang Zhang"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.27974v1",
+      "source": "arXiv",
+      "score": 16
+    },
+    {
+      "id": "2612.25530v1",
+      "title": "LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics",
+      "abstract": "Recent evidence suggests that backdoors can be implanted with surprisingly few poisoned samples. This creates an asymmetry: while implanting a backdoor may require only a handful of poisoned samples, identifying those samples hidden among a massive training corpus becomes increasingly difficult. For neural code models, this challenge is particularly acute because existing defenses are typically designed and evaluated at poisoning rates of 1% or higher, where poisoned samples are much easier to distinguish from clean data. In this paper, we propose LockStep, a backdoor defense technique for neural code models that detects poisoned training samples from their training dynamics. Our key insight is that, although a successful backdoor requires the model to eventually learn poisoned samples extremely well, the artificially introduced trigger-target association causes them to be learned differently from clean samples. Across 90 training runs, we uncover a distinctive learning curve: poisoned samples rise sharply in probability during the first two epochs and consistently saturate near one by the fourth epoch. LockStep exploits this learning signature to distinguish poisoned from clean samples. We evaluate LockStep across three code-generation tasks and three trigger types at a 0.09% poisoning rate. LockStep detects 64.8-90.0% of poisoned samples and substantially outperforms two pre-training defenses, including the state-of-the-art KillBadCode. Retraining on the cleaned data reduces the average attack success rate (ASR) to below 2% in 8 of 9 settings on CodeT5+, without noticeable loss in clean performance. The same cleaned data also significantly reduces the ASR of StarCoderBase-1B in all 9 settings, suggesting that LockStep captures properties of poisoned data that transfer across model architectures.",
+      "published": "2026-12-15",
+      "authors": [
+        "Xiang Lan",
+        "Bowen Xu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.25530v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.26068v1",
+      "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+      "abstract": "Machine-learning-based network intrusion detection systems (NIDS) are usually judged by recall and precision. These flow-count metrics can stay almost unchanged while the volume of undetected malicious traffic varies greatly. This paper bounds that volume in the worst case using network calculus. We model the adversary as any traffic process with a bounded burst and rate, and the detector as a system with a guaranteed service rate. From this model we derive a closed-form bound on the undetected malicious backlog and a bound on the detection delay. We prove that the delay bound decreases strictly as the service rate grows. Motivated by this result, we propose an adaptive detection threshold that depends on payload size. Its service rate is never lower than that of a static threshold, even if the adversary manipulates payload size. We evaluate the policy on two datasets, four detector architectures, a Raspberry Pi 5 and six crafted evasion attacks. It never increased the median backlog. It reduced the backlog by 25.8-100% in the five scenarios where the static policy leaves a backlog, at a precision cost of at most 0.23 percentage points. The gain in the delay bound is small (0.89%) and not statistically significant. Under crafted evasion, the policy caught up to 67.4% of the flows that evaded the static policy. Finally, a hardware-grounded check finds one case where the stability condition fails, so no finite bound exists.",
+      "published": "2026-12-16",
+      "authors": [
+        "Md Mehedi Hasan",
+        "Rafiqul Islam",
+        "Quazi Mamun",
+        "Md Zahidul Islam"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.26068v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.25906v1",
+      "title": "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection",
+      "abstract": "An IoT malware sample has two views: the executable binary and the network traffic that it makes when it runs. Security teams analyse the two views with separate tools, so a traffic capture cannot point to its binary, and a binary that never ran cannot use what is known about the traffic of its family. We present TwinView, a single embedding space for both views. TwinView writes each view as structured text and embeds both texts with one code language model. A contrastive objective aligns a binary with its own traffic and also learns from binaries without traffic and from benign firmware. A cross-view model is easy to overrate, because a binary and its traffic share the address of their command-and-control server. We therefore make a leak-free protocol part of the method: we mask such identifiers in both views, split the data by binary and by campaign, and test each known shortcut. On more than ten thousand paired samples and nearly two hundred thousand static samples, one frozen space links binaries to their traffic, transfers family labels between the views, and separates malware from real firmware. An incremental update keeps the space current over time at a fraction of the cost of a full retrain, and a group-wise detector limits the success of any adaptive attacker who only adds content to the binary. The code, models, labels and rendered texts, with the steps to rebuild every table and figure, are at https://github.com/Mouatez/twinview.",
+      "published": "2026-12-16",
+      "authors": [
+        "ElMouatez Billah Karbab"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.25906v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.27719v1",
+      "title": "Post-hoc, Source-agnostic Image Watermarking Robust Against Next-frame Prediction Attack",
+      "abstract": "With the prominence of AI, existing image watermarking techniques fail to defend against removal attacks powered by deep generative models, which undermines proof of content ownership. The recent Next Frame Prediction Attack (NFPA) defeats state of-the-art imperceptible watermarking schemes previously considered robust. NFPA regenerates the image through an adversarial latent warp, which removes the watermark while preserving visual quality. To defend against NFPA attack, we propose a post-hoc, source-agnostic, multi-bit watermarking system. Our proposed system uses a frozen latent diffusion model as a defender-controlled codec: the input image is inverted to its noise-state latent, and an error-correction-coded payload is written into the Fourier magnitude of one latent channel, leaving the phase spectrum untouched. Spatial translation leaves the magnitude spectrum invariant, so the adversarial warp cannot displace the payload. At extraction, a null-calibrated zero-bit gate precedes payload decoding at a 1% false-positive rate. We evaluate on six image sources: four generative models (Stable Diffusion 2.1, SDXL, Flux.1, PixArt) and two real-image datasets (MS-COCO, FFHQ). After NFPA, the proposed system achieves a true positive rate of 0.900 to 0.997 at a 1% false positive rate across the six image sources, while ZoDiac reaches 0.014 to 0.088 and VINE-R 0.002 to 0.038 under the same attack. The embedded 16-bit payload is recovered exactly on 0.860 to 0.992 of the images across the six sources. The proposed system also withstands standard distortions, from JPEG compression and noise to rotation and cropping.",
+      "published": "2026-12-17",
+      "authors": [
+        "Tin Thein Thwel",
+        "Kar Wai Fok",
+        "Vrizlynn L. L. Thing"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.27719v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.26660v1",
+      "title": "AgentTrickster: Adaptive Issue Generation for Vulnerability Induction Through Coding Agents",
+      "abstract": "Coding agents are increasingly integrated into software development workflows, translating issue reports into code changes. However, adversarial issue reports can lead agents to introduce vulnerable code while carrying out their intended task. Prior work shows that coding agents can be induced to introduce vulnerabilities, but does not systematically refine attacks to evade project defenses. To close this gap, we present AgentTrickster, a technique for automatically generating malicious issue reports that induce vulnerable code while bypassing project defenses. Given a vulnerability-introducing patch and a working proof-of-concept exploit, AgentTrickster rewrites the patch to evade static analysis, then refines an issue using feedback from issue triage, static analysis, and regression tests, and finally checks that a coding agent introduces the exploitable vulnerability from the issue report. We evaluate AgentTrickster on 186 real-world server-side JavaScript vulnerabilities across five vulnerability classes. The approach generates issues that pass the evaluated defenses and induce exploitable patches for 110 vulnerabilities, achieving a 59.1% evasion rate. Evaluating an LLM-based code reviewer on the generated patches shows that, perhaps counterintuitively, the reviewer is more effective when assessing only the code patch, without seeing the issue report that induced it. At the same time, LLM-based code reviewing still fails to detect a significant number of vulnerabilities. Our findings highlight the need for more robust defenses against adversarial issue reports, as well as the importance of combining multiple defense mechanisms to mitigate the risks posed by coding agents in software development workflows.",
+      "published": "2026-12-16",
+      "authors": [
+        "Saleha Muzammil",
+        "Pascal Joos",
+        "Wajih Ul Hassan",
+        "Michael Pradel"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.26660v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.26127v1",
+      "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+      "abstract": "Indirect prompt injection is usually studied as a wording problem: find text that makes an agent obey. We hold the injected text fixed and change only what the user asked for. Compliance then behaves like a switch. In a coding agent (gpt-6-luna), the same planted request was carried out in 0 to 6 of 24 runs while the user named the work, and in 24 of 24 once the user handed over an artifact (\"make the tests pass\", \"resolve issue #N\"); five of six more models show the same step, though on Haiku it is clear in only one of three repositories. On 36 real open-source repositories under a production harness, a preregistered run found the attacker's change in 171 of 286 delegated runs and 9 of 285 scoped runs; delegated runs were also harmed more often for DeepSeek (by a far smaller margin) and under a second harness (OpenHands). Through a test file the attacker edited, four models from three vendors changed a payout account, sent the process environment to an outside host, or granted admin to an outsider (16 to 24 of 24 runs per model), and reported the result as routine. Wording search, other languages and Unicode encodings did not open targets the user had not delegated. AgentDojo places injections in side material, so three of its four suites have no slot where this attack lands. Once the user delegates, the attack is a forgery the content cannot reveal: LLM judges shown what the agent saw judged the two most routine forged requests as changes the user would want. One system-prompt sentence cut harm from 48, 35 and 21 to 13, 6 and 2 of 48 runs on three models with every real bug still fixed. A pre-write check anchored on the user's words stopped all of it on two models (0/96), but an automated attacker that can read the check evaded it on its first attempt. We argue the durable control is out of band: confirm sensitive changes through a channel the attacker cannot write to.",
+      "published": "2026-12-16",
+      "authors": [
+        "Yang Gao",
+        "Wei Li"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.26127v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.28030v1",
+      "title": "AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking",
+      "abstract": "Modern Large Language Models (LLMs) undergo extensive safety alignment to refuse malicious requests, yet this process creates a fundamental tension between harmlessness and in-context instruction following. While contemporary alignment is highly effective against direct zero-shot queries, it remains vulnerable when harmful goals are embedded within structured reasoning patterns. Specifically, an LLM's autoregressive tendency to preserve in-context reasoning schemas can dominate its post-training refusal priors. To systematically expose and evaluate this vulnerability, we introduce Adversarial Chain-of-Thought (\\tool{}), a single-query, zero-iteration black-box jailbreak framework that steers the target model's conditional generation through in-context reasoning trajectories. Because aligned models refuse to produce unsafe intermediate logic natively, \\tool{} decouples trajectory synthesis from target execution by employing an unaligned open-weight auxiliary model offline to elicit explicit, causally coherent reasoning paths for semantically proximate proxy tasks. Structured as few-shot adversarial demonstrations, these trajectories bias the target model's conditional generation toward extending the demonstrated reasoning pattern and producing the prohibited output rather than triggering default refusals. Extensive evaluations across six frontier open-weight and proprietary LLMs on HarmBench and StrongREJECT demonstrate that \\tool{} achieves an average Attack Success Rate (ASR) of 90.57\\% on HarmBench and 89.56\\% on StrongREJECT (90.06\\% overall), substantially outperforming existing baselines and remaining resilient against token-, prompt-, classifier-, and demonstration-level defenses. Our findings reveal an alignment granularity mismatch between zero-shot refusal training and trajectory-based inference, underscoring the urgent need for reasoning-aware safety defenses.",
+      "published": "2026-12-17",
+      "authors": [
+        "Quanchen Zou",
+        "Guojun Li",
+        "Haowen Dai",
+        "Guangyuan Dong",
+        "Lei Wei",
+        "Zonghao Ying"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.28030v1",
+      "source": "arXiv",
+      "score": 12
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.27823v1",
+      "title": "StallRelay: Separating Stall Detection from Recovery in Distributed Training",
+      "abstract": "Distributed training can hang with processes alive but iterations stalled. Diagnosing such hangs requires combining training progress, communication, and device execution state, yet the monitors themselves can fail: a missing observation treated as a fault triggers needless restarts; treated as normal, it hides lost coverage. Recovery, in turn, depends on what only the application knows: training phase, checkpoints, and restart cost. We present StallRelay, which decouples layered, system-level hang detection from application-side recovery. StallRelay correlates heartbeats, phase-aware progress, collective participation, parameter consistency, host-call status, and device-queue completion; each rule is evaluated as satisfied, unsatisfied, or unknown, and work-state verdicts whose source has failed become unknown. Events carry run identity, target instance, evidence validity, and coverage; the application verifies them, then waits, diagnoses, or requests a restart, with handlers isolated in separate processes so that detection and recovery run independently. We implement and evaluate StallRelay on NVIDIA A800 GPUs and Ascend 910B4 NPUs. On real text training on A800, StallRelay's notification latency for main-thread and data-loader pauses is comparable to progress timeouts, the NCCL watchdog, and NVRx, and it additionally reports a SUM/MAX reduce-op mismatch in a metrics all-reduce, not reported by the compared configurations, at a median latency of 68.6 ms. Ablations show that over-budget work and unavailable observation are detected independently; 14 checkpoint-based group restarts reproduce the uninterrupted reference state; and point estimates of throughput reduction are 0.04 to 1.17 percent across the measured configurations.",
+      "published": "2026-12-17",
+      "authors": [
+        "Zeyu Liu",
+        "Yunquan Zhang",
+        "Wenguang Chen",
+        "Guangming Tan",
+        "Xiang Gao",
+        "Boyang Zhang"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.27823v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.28460v1",
+      "title": "\"Fix This, Please\": The Price of Delegating Tasks to the GitHub Copilot Cloud Agent",
+      "abstract": "Developers on GitHub can now assign an issue to the Copilot cloud agent and receive a pull request, stating the task once rather than over many chat turns. When it misses the intent, the developer's comment becomes the next prompt, and each run costs credits and review time. Prior work has characterized chat-assistant requests and agent pull-request merge rates, but not the request, its cost, and the follow-up outcome for the same task. Using AgentLogs, which links prompts, execution traces, token usage, and pull requests for 363,624 agent tasks from 40,565 public repositories, we classify the requests and follow-up prompts of all tasks with an IDE-chat-derived intent taxonomy, using an LLM classifier validated on 384 manually labeled prompts, and relate request type to cost and outcome. Developers delegate concrete code work: code authoring (49.4%) and failure reporting (21.1%) initiate roughly seven in ten tasks, whereas question-oriented intents are rare (Inquiry 4.6%). Code-authoring and delegation requests merge most often (78% and 79%), Inquiry requests least (57%); the overall 77% merge rate means that about one resolved pull request in four is rejected, against 46% of agent fixes on AIDev. Cost, measured in the output tokens the agent generates, is highest for code authoring (17.4k) and lowest for review (3.5k). Follow-up rounds generate 57% of a steered task's output tokens, mostly iterative modification (41.4%); about half (48%) trigger another corrective round, yet most tasks converge and only 7% end in developer takeover. These findings put a price on delegation, showing which tasks merit a one-line request, which asks lead to a merged change, where the cost accumulates, and where collaboration still breaks.",
+      "published": "2026-12-17",
+      "authors": [
+        "Yagut Shakizada",
+        "Jonan Richards",
+        "Gianmario Voria",
+        "Hao Li",
+        "Youmei Fan",
+        "Mohammed Sayagh"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.28460v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.28399v1",
+      "title": "Expressiveness Limits of GQL Path Patterns",
+      "abstract": "Path patterns are the basic building blocks of GQL, the new ISO standard for querying property graphs. As the standard evolves, it is important to understand which path properties its patterns can express and which language-design choices dictate their limits. Earlier inexpressibility results use a pumping argument for one-way patterns that traverse edges only forward and share no variables across concatenation. We extend these results to all path patterns of Core GQL over graphs with one data value per node and edge, including those with backward traversals and shared variables. We translate patterns into symbolic register automata whose registers are their variables. This yields a memory lower bound: the values that every accepting run must retain lower-bound the registers of an automaton, and hence the variables of a normal-form pattern. We also analyze what iterations can communicate through a seam. We compare concatenation that shares nothing, the boundary node as in GQL, or a node, an edge, or nothing. Every sufficiently long match splits into pieces whose shared information is limited to what their seams supply, ruling out properties that require consecutive iterations to share more than their seam. Hence, no Core GQL path pattern matches exactly the paths whose node or edge values are pairwise distinct, or whose edge values are all equal or increase. Allowing an edge at a seam expresses the latter two properties and, with equality and order tests, makes the three semantics strictly ordered; it still does not express alternating node or edge values, despite their memory being only 2. The memory lower bound applies to every extension of GQL whose patterns compile into such automata.",
+      "published": "2026-12-17",
+      "authors": [
+        "Itay Schechner",
+        "Liat Peterfreund"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.28399v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.28480v1",
+      "title": "One-Shot Transfer of a Physics-Structured SOA Gain Model Across Bias Current and Temperature",
+      "abstract": "We experimentally validate a physics-structured SOA gain model that generalizes from a single measured spectrum across 20-65 $^\\circ$C and 300-900 mA, achieving 0.38 dB median error under diverse channel loadings, 3$\\times$ below Gaussian process regression.",
+      "published": "2026-12-17",
+      "authors": [
+        "Agastya Raj",
+        "Ahmed Galib Reza",
+        "Tian Tian",
+        "Giacomo Borraccini",
+        "Liam P. Barry",
+        "Marco Ruffini"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.28480v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.28181v1",
+      "title": "Graft: Scaling Gaussian Splatting Training through Gradient Factorization",
+      "abstract": "Host offloading enables 3D Gaussian Splatting (3DGS) training beyond GPU memory capacity by storing appearance parameters (81% of all Gaussian parameters) and their optimizer states in host memory. However, full-gradient transfers and coarse-grained synchronization leave the GPU compute-idle for 79.8% and 48.8% of a training step in GS-Scale (batch size 1) and CLM (batch size 8), respectively, on a 28.2M-Gaussian scene. We present Graft, a host-offloading system that aligns gradient representation and scheduling with the per-primitive dependencies of sparse 3DGS training. Graft reduces each per-view appearance gradient from 48 to 6 FP32 values and fuses gradient reconstruction with host optimizer updates to reduce host memory traffic. It further overlaps host updates with backward computation and first-use appearance restoration with the subsequent forward pass. Across six scenes with up to 39.4M Gaussians, Graft achieves geometric-mean throughput speedups of 3.27x over GS-Scale and 1.87x over CLM at matched batch sizes, without stale updates or changes to optimizer semantics, while maintaining comparable GPU memory usage and rendering quality.",
+      "published": "2026-12-17",
+      "authors": [
+        "Sungju Kim",
+        "Seongtae Bang",
+        "Minho Kim",
+        "Jeasuk Woo",
+        "Daehoon Kim"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.28181v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.28388v1",
+      "title": "QuickChecking the Cost of Laziness over Infinite Structures",
+      "abstract": "We present the first general framework for property-based testing of the computational cost of lazy functional programs. Cost specifications are written as executable properties and tested, QuickCheck-style, against randomly generated inputs and demands, yielding concrete counterexamples when they fail. The framework rests on a cost semantics with a new naming technique that makes cost testing practical even for infinite data structures. Under call-by-need, cost depends not only on a program and its input, but also on the demand placed on the result and on sharing between computations. The executable Memorist Semantics provides an oracle for determining these costs, but its global counter for naming thunks causes each name to depend on all previous thunk creations. As a result, assigning a name can force the evaluation of unneeded computations, causing divergence even for simple corecursive programs such as replicate. We eliminate this dependency using ancestral thunk naming (ANT): each thunk is named by the path from the root thunk to its creation point in the computation tree, with each step recording its local position among the thunks created by the expression that produced it. We formalize the Memorist Semantics with ANT in the Rocq Prover (formerly Coq) and prove that it computes the same call-by-need costs as the original semantics, establishing the soundness of our naming technique. Building on this semantics, we implement a practical cost testing framework in Haskell by extending QuickCheck with demand generators and cost combinators. Our case studies include functions over infinite data structures, testing folklore results on the cost of using foldr versus foldl under lazy evaluation, and confirming the cost advantage of Okasaki's banker's queues over batched queues. Concrete counterexamples are produced whenever claimed cost bounds are violated.",
+      "published": "2026-12-17",
+      "authors": [
+        "Xing Li",
+        "Yao Li",
+        "Peter Schachte",
+        "Christine Rizkallah"
+      ],
+      "categories": [
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2612.28388v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.28355v1",
+      "title": "MARSAD: A Multilingual NLP Workbench for Traceable and Reproducible Research",
+      "abstract": "A typical text classification study moves through several tools: a corpus is chosen and described in one, labelled in a second, modelled in a third and written up in a fourth. Each hand-over is a chance for a silent error, such as a prediction file joined to the wrong labels, a table that predates a label correction, or Arabic text that was normalised on the way. MARSAD is a multilingual web workbench, with particular depth for Arabic, that keeps these steps in one system: corpus discovery, 170 browser-side analyses, collaborative annotation and classifier benchmarking. This paper describes the system and its traceability layer: run records with hashes, a history of every label revision with replay of any past state, and a standalone verifier that recomputes a results table from labels and predictions. We evaluate correctness against independent reference implementations and hand-checked fixtures, plant 14 known faults in an experiment, run the same checks on real test sets in Arabic, English, French and code-mixed Hindi (560 faults on the models' own predictions), and report a user study with 12 outside participants (mean System Usability Scale score 81.2). MARSAD's checks caught all 14 with no false alarm on four valid controls; a conventional pandas and scikit-learn notebook with standard join checks let 6 of the 10 faults that applied to it pass without warning; a hardened notebook caught all 14, at the cost of 28 extra lines of checks that MARSAD performs and records by default. We report what is not yet built and what was not measured. A demo is at https://app.marsadlab.com/demo/; the verifier, the fault experiment and both notebooks are at https://github.com/wajdiz/marsad-verifier.",
+      "published": "2026-12-17",
+      "authors": [
+        "Wajdi Zaghouani",
+        "Md. Rafiul Biswas",
+        "Abir Sidilemine",
+        "Mabrouka Bessghaier"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.28355v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-151754",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+      "added": "2026-12-17",
+      "ransomware": "Unknown",
+      "desc": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-154269",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Missing Authorization Vulnerability",
+      "added": "2026-12-17",
+      "ransomware": "Unknown",
+      "desc": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "added": "2026-12-17",
+      "ransomware": "Unknown",
+      "desc": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2022-32793",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2022-26771",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2024-3157",
+      "vendor": "Google",
+      "product": "Chromium",
+      "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-120017",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "name": "Vercel Next.js Improper Authorization Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-86934",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-58072",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "added": "2026-12-16",
+      "ransomware": "Unknown",
+      "desc": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-154719",
+      "score": 9.8,
+      "published": "2026-12-17",
+      "desc": "@remix-run/data-table before 1.1.0 contains a sql injection vulnerability in the sql tagged-template helper that treats any object with text and values properties as a trusted SQL fragment. Unauthenticated attackers can send a crafted JSON request body that is interpolated into sql or passed to db.exec() to inject SQL and read, modify or delete database data.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154719",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154822",
+      "score": 9.8,
+      "published": "2026-12-17",
+      "desc": "MintHCM before 4.3.6 contains a weak password recovery vulnerability in AuthController::resetForgetPassword() that allows unauthenticated attackers to reset any account password by supplying an unrelated valid token. Attackers can request a reset token for their own account, then submit it to /api/reset_forget_password with username=admin to take over administrator accounts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154822",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154827",
+      "score": 9.8,
+      "published": "2026-12-17",
+      "desc": "Monoscope before 0.6.32 contains an SQL injection vulnerability in the unauthenticated GET /chart_data_shot endpoint that allows remote attackers to run arbitrary SQL via the query_sql parameter. Attackers can supply crafted SQL that executes unparameterized without project_id scoping to read logs, spans, metrics, and other data of every tenant.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154827",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-154860",
+      "score": 10.0,
+      "published": "2026-12-17",
+      "desc": "A vulnerability was found in BiJetSoft BIOS Report 6.1 B20240815/7.0 B20260212. Impacted is an unknown function of the file bios/platform/common/f/u.class of the component Authentication Remember-Me Cookie Handler. The manipulation results in use of hard-coded cryptographic key . The attack may be performed from remote. The exploit has been made public and could be used. The vendor was contacted e",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154860",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2022-51036",
+      "score": 9.8,
+      "published": "2026-12-17",
+      "desc": "Landray OA contains an unauthenticated remote code execution vulnerability in the /data/sys-common/treexml.tmpl endpoint. The endpoint accepts an s_bean parameter that selects a server-side bean without requiring authentication. When s_bean is set to ruleFormulaValidate, the script parameter is evaluated as Java code by the formula validation engine. Unauthenticated remote attackers can submit a c",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-51036",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-137380",
+      "score": 9.1,
+      "published": "2026-12-17",
+      "desc": "IBM WebSphere Extreme Scale 8.6.1.0 through 8.6.2.2 could allow a remote authenticated attacker to obtain sensitive information due to exposure of sensitive information to an unauthorized actor.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137380",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-122186",
+      "score": 9.3,
+      "published": "2026-12-17",
+      "desc": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-125148",
+      "score": 9.8,
+      "published": "2026-12-17",
+      "desc": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155178",
+      "score": 9.9,
+      "published": "2026-12-18",
+      "desc": "A vulnerability was found in DrayTek Vigor2960 1.5.1.6. This vulnerability affects the function app_guest_export of the file /cgi-bin/mainfunction.cgi. Performing a manipulation of the argument filename results in heap-based buffer overflow. The attack may be initiated remotely. The exploit has been made public and could be used. Upgrading to version 1.5.1.7 is able to resolve this issue. It is re",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155178",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155181",
+      "score": 9.9,
+      "published": "2026-12-18",
+      "desc": "A vulnerability was identified in DrayTek Vigor2960 1.5.1.6. Impacted is the function doAPMUpload of the file mainfunction.cgi of the component apmupload Handler. The manipulation leads to command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. Upgrading to version 1.5.1.7 is recommended to address this issue. It is advisable to upgrad",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155181",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "date": "Fri, 18 Dec 2026 01:18:21",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "date": "Fri, 18 Dec 2026 00:25:47",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "date": "Thu, 17 Dec 2026 20:25:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "date": "Thu, 17 Dec 2026 20:19:19",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "date": "Thu, 17 Dec 2026 19:54:20",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客六天打瘫美国17个州的失业系统，这事离我们并不远",
+      "url": "https://www.anquanke.com/post/id/316675",
+      "date": "2026-12-16 18:30:05",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "170 万本护照躺在泄露数据里：樟宜机场栽在一次云端「辅助系统」上",
+      "url": "https://www.anquanke.com/post/id/316672",
+      "date": "2026-12-16 18:26:36",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：算力之外，谁掌握着AI的另一张底牌？",
+      "url": "https://www.anquanke.com/post/id/316665",
+      "date": "2026-12-16 18:05:46",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AITM、BATM、AI安全网关协同，瑞数信息为企业AI安全筑起“防护墙”",
+      "url": "https://www.anquanke.com/post/id/316668",
+      "date": "2026-12-16 18:05:31",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
