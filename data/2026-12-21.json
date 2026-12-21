@@ -1,0 +1,606 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T11:33:28+08:00",
+  "papers": [
+    {
+      "id": "2612.27974v1",
+      "title": "Data-Free Backdoor Attack against Split Learning",
+      "abstract": "Split learning enables privacy-preserving collaborative training by partitioning a neural network between clients holding private data and a computationally powerful server. However, this architecture also introduces server-side backdoor threats. Existing attacks typically rely on auxiliary data assumed to follow a distribution similar to that of the clients' private data. This assumption is often impractical, as a malicious server may have no prior knowledge of the private distribution, while domain mismatch can substantially degrade attack effectiveness. To address this limitation, we propose Black-Box Latent-Shift Analysis for Data-Free Backdoor Exploitation (BLADE), a data-free server-side backdoor attack against split learning. BLADE queries the trained client model as a black-box encoder and analyzes the returned smashed features to estimate the latent effect induced by an input-space trigger. It then distills this effect into a compact trigger signature and embeds a corresponding backdoor path into the server-side model through class-distributed latent poisoning. This enables a stable association between the trigger and an attacker-specified target class without accessing auxiliary samples or client model parameters. Under the default ResNet-18 and checkerboard trigger setting, BLADE achieves 100% attack success rate (ASR) on CIFAR-10, CIFAR-100, PathMNIST, and GTSRB, as well as 99.79% on Tiny ImageNet, while largely preserving clean accuracy. Notably, with as few as four black-box queries, it still achieves 100% ASR on CIFAR-10 with a clean-accuracy decrease of less than one percentage point. These results reveal a previously underexplored security risk in split learning and demonstrate that a malicious server can still perform backdoor attacks even in the absence of any data.",
+      "published": "2026-12-17",
+      "authors": [
+        "Xuewen Zhang",
+        "Yinbo Yu",
+        "Xuan Wang",
+        "Daoqiang Zhang"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.27974v1",
+      "source": "arXiv",
+      "score": 16
+    },
+    {
+      "id": "2612.27719v1",
+      "title": "Post-hoc, Source-agnostic Image Watermarking Robust Against Next-frame Prediction Attack",
+      "abstract": "With the prominence of AI, existing image watermarking techniques fail to defend against removal attacks powered by deep generative models, which undermines proof of content ownership. The recent Next Frame Prediction Attack (NFPA) defeats state of-the-art imperceptible watermarking schemes previously considered robust. NFPA regenerates the image through an adversarial latent warp, which removes the watermark while preserving visual quality. To defend against NFPA attack, we propose a post-hoc, source-agnostic, multi-bit watermarking system. Our proposed system uses a frozen latent diffusion model as a defender-controlled codec: the input image is inverted to its noise-state latent, and an error-correction-coded payload is written into the Fourier magnitude of one latent channel, leaving the phase spectrum untouched. Spatial translation leaves the magnitude spectrum invariant, so the adversarial warp cannot displace the payload. At extraction, a null-calibrated zero-bit gate precedes payload decoding at a 1% false-positive rate. We evaluate on six image sources: four generative models (Stable Diffusion 2.1, SDXL, Flux.1, PixArt) and two real-image datasets (MS-COCO, FFHQ). After NFPA, the proposed system achieves a true positive rate of 0.900 to 0.997 at a 1% false positive rate across the six image sources, while ZoDiac reaches 0.014 to 0.088 and VINE-R 0.002 to 0.038 under the same attack. The embedded 16-bit payload is recovered exactly on 0.860 to 0.992 of the images across the six sources. The proposed system also withstands standard distortions, from JPEG compression and noise to rotation and cropping.",
+      "published": "2026-12-17",
+      "authors": [
+        "Tin Thein Thwel",
+        "Kar Wai Fok",
+        "Vrizlynn L. L. Thing"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.27719v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.29300v1",
+      "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+      "abstract": "About 250 poisoned documents backdoor language models regardless of corpus size, but in that finding the trigger never occurs in clean text. We vary counter-evidence: clean documents in which the trigger is followed by ordinary text. Pretraining models from 70M to 1B parameters from scratch, we reproduce a small constant threshold (about 60 poisons where we locate it) without counter-evidence. With it, the threshold rises steeply: 1,000 clean mentions push it from about 1,000 poisons at 70M to about 12,000 or more at 1B, and at 70M it grows slightly faster than the number of mentions. But a high threshold does not mean a clean model. Counter-evidence suppresses the backdoor rather than removing it: reversed triggers still fire it, a few fresh poisons revive it, and a single extra token before the trigger reopens it, confirmed on a held-out 1B model. We also find an evaluation confound: when poisons are cut at a random character, as in common recipes, prompts that end mid-word fire suppressed backdoors far more often, and poisons that end on whole words mostly remove this gap. Spreading counter-evidence over document starts and boilerplate closes most hidden openings, at a cost to the plain trigger at 160M and 1B. In fine-tuned 7-8B models the same threshold scaling holds, and we found no context that reopens the suppressed backdoor.",
+      "published": "2026-12-17",
+      "authors": [
+        "Adilet Metinov"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.29300v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.28757v1",
+      "title": "VLMVaccine: A Defense Against Jailbreak Attacks on Vision-Language Models Preserving Legitimate Functionality and Inference Efficiency",
+      "abstract": "Compared with text-only large language models, vision-language models support visual perception through multimodal inputs, but this capability also expands the attack surface for jailbreak attacks. Existing jailbreak defenses for VLMs achieve defensive effectiveness at the expense of practical deployability. In this paper, we first redefine the objective of jailbreak defenses as a balanced triangular trade-off among strong defensive effectiveness against jailbreak, preservation of legitimate functionality for benign usage, and high inference efficiency. Guided by the triangular objectives, this paper proposes \\textbf{VLMVaccine}, a LoRA-adapter-based model vaccine against jailbreak attacks on VLMs. To defend against diverse jailbreak attacks without compromising legitimate functionality, VLMVaccine adopts a divide-and-conquer strategy customized for distinct jailbreak categories. Dedicated model vaccines, each aligned with a specific jailbreak category, are fine-tuned on hybrid data to robustly protect vulnerable modules. During inference, the lightweight LoRA-based model vaccines incur negligible computational overhead. Experimental results across multiple benchmark datasets demonstrate that VLMVaccine outperforms existing jailbreak defense methods on defense effectiveness while preserving legitimate functionality and inference efficiency.",
+      "published": "2026-12-17",
+      "authors": [
+        "Hongyi Miao",
+        "Jun Jia",
+        "Wei Sun",
+        "Dandan Zhu",
+        "Qian Li",
+        "Kun Zhu"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.28757v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.28030v1",
+      "title": "AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking",
+      "abstract": "Modern Large Language Models (LLMs) undergo extensive safety alignment to refuse malicious requests, yet this process creates a fundamental tension between harmlessness and in-context instruction following. While contemporary alignment is highly effective against direct zero-shot queries, it remains vulnerable when harmful goals are embedded within structured reasoning patterns. Specifically, an LLM's autoregressive tendency to preserve in-context reasoning schemas can dominate its post-training refusal priors. To systematically expose and evaluate this vulnerability, we introduce Adversarial Chain-of-Thought (\\tool{}), a single-query, zero-iteration black-box jailbreak framework that steers the target model's conditional generation through in-context reasoning trajectories. Because aligned models refuse to produce unsafe intermediate logic natively, \\tool{} decouples trajectory synthesis from target execution by employing an unaligned open-weight auxiliary model offline to elicit explicit, causally coherent reasoning paths for semantically proximate proxy tasks. Structured as few-shot adversarial demonstrations, these trajectories bias the target model's conditional generation toward extending the demonstrated reasoning pattern and producing the prohibited output rather than triggering default refusals. Extensive evaluations across six frontier open-weight and proprietary LLMs on HarmBench and StrongREJECT demonstrate that \\tool{} achieves an average Attack Success Rate (ASR) of 90.57\\% on HarmBench and 89.56\\% on StrongREJECT (90.06\\% overall), substantially outperforming existing baselines and remaining resilient against token-, prompt-, classifier-, and demonstration-level defenses. Our findings reveal an alignment granularity mismatch between zero-shot refusal training and trajectory-based inference, underscoring the urgent need for reasoning-aware safety defenses.",
+      "published": "2026-12-17",
+      "authors": [
+        "Quanchen Zou",
+        "Guojun Li",
+        "Haowen Dai",
+        "Guangyuan Dong",
+        "Lei Wei",
+        "Zonghao Ying"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.28030v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.27884v2",
+      "title": "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents",
+      "abstract": "Mobile graphical user interface (GUI) agents can now directly operate phone interfaces to authorize, pay, and publish content, and the coupled content-safety and action risks they intro?duce exceed the design envelope of session-level guardrails. Existing work focuses on content safety for general agents, considers only the current step, and lacks implementation evidence from real pipelines. We present NebulaGuard, a unified guardrail for GUI agents that checks user intent before execution, performs step-level dual judgment of action risk and content safety during execution, and closes the loop with immediate content blocking and three-level graded handling of risky actions. NebulaGuard features (i) a dual-protection label system covering nine action-risk categories and ten content-safety categories; (ii) an automated data flywheel and multi-agent red team that continuously produce about 30k risk trajectories, with Group reward-Decoupled normalization Policy Optimization (GDPO) jointly optimizing content safety and action risk; and (iii) a multi-head classification architecture and training-free robability calibration for real-device deployment, improving inference efficiency and decision confidence. We achieves an avg F1 of 0.914 on instruction-level content-safety benchmarks, outperforming general-purpose industry guardrails by 4%, and attains an F1 of 0.979 for action risk with an 85.3% task completion rate on NebulaGuard-TrajectoryBench. In service deployment, it adds 874 ms (18.1% of end-to-end latency) and sustains 5 QPS under a P99 < 2 s constraint. The model and datasets will be publicly released.",
+      "published": "2026-12-17",
+      "authors": [
+        "Zhiguo Ding",
+        "Zhenyu Wang",
+        "Liu Yang",
+        "Xiaoyang Zhang",
+        "Yang Zhao",
+        "Tao Liu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.27884v2",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.30118v1",
+      "title": "SHARP: Stealthy Adversarial Road Patch Attack on Monocular Depth Estimation",
+      "abstract": "Monocular depth estimation (MDE) predicts scene depth from a single RGB image and is widely used in autonomous driving systems. However, MDE models are vulnerable to adversarial perturbations that induce erroneous depth predictions. Existing adversarial patch attacks typically place a patch on the target vehicle or on the nearby road surface to drive the vehicle's estimated depth toward infinity. The resulting mismatch between the vehicle depth and the surrounding background creates an incongruous pattern in the predicted depth map, providing a visual cue that may reveal the presence of the attack. Recent methods can erase vehicles from depth maps but rely on 3D camouflage textures covering the entire target vehicle, making them vehicle-specific and impractical for physical deployment. To address these limitations, we propose SHARP, a stealthy adversarial road patch attack against MDE. SHARP manipulates the target vehicle's predicted depth to match the background, effectively erasing the vehicle from the depth map. Unlike infinity-push attacks that leave conspicuous vehicle-shaped residuals, SHARP eliminates these artifacts while disguising the optimized patch as a natural asphalt stain. Compared with the prior state-of-the-art (SOTA) patch attack, SHARP reduces the average relative difference between the target vehicle and background depths from 52.7% to 26.9% across three CNN-based and five ViT-based MDE models. SHARP also causes the downstream 3D object detector to miss 75.1% of target vehicles on average, compared with 50.3% for the SOTA attack.",
+      "published": "2026-12-18",
+      "authors": [
+        "Jiyoon Kim",
+        "Sanghyeon Lee",
+        "Dayoung Noh",
+        "Yeongjae Seo",
+        "Kyungho Joo"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.30118v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.29683v1",
+      "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
+      "abstract": "The shift from the standalone use of Large Language Models (LLMs) and Vision-Language Models (VLMs) to agentic deployment, in which models invoke tools and act on external information, introduces new attack surfaces. In agentic systems, tool invocation serves as a primary mechanism for performing actions. Since tool selection depends on the agent's interpretation of contextual information, manipulating this information can induce contextually inappropriate tool invocations (tool hijacking). In agentic autonomous driving, untrusted environmental information (e.g., text on roadside displays) can manipulate driving agents into invoking safety-critical tools. In this work, we investigate tool hijacking in autonomous driving through indirect prompt injection, whereby adversarial environmental information induces contextually unjustified driving actions. To facilitate our investigation, we introduce DriveInject, a benchmark comprising 5,988 cases spanning 7 driving actions. In DriveInject, we pair adversarial messages with genuine counterparts to jointly assess security and operational utility. Using our benchmark, we evaluate the effectiveness of tool hijacking in autonomous driving with eight language models in the textual setting, with further evaluation of selected models in visual and closed-loop settings. Our results reveal susceptibility to tool hijacking across all eight models, with textual attack success rates of 12.8-33.9% among the five models evaluated on the full benchmark. In closed-loop experiments in CARLA, 49-55% of episodes with tool hijacking result in targeted driving actions. Our two proposed mitigation techniques, reasoning-based mitigation and adapter-based fine-tuning, improve security in textual cases. However, persistent vulnerabilities in closed-loop driving highlight the need for system-level safeguards beyond agent-level mitigations.",
+      "published": "2026-12-17",
+      "authors": [
+        "Fozle Rabbi Shafi",
+        "Mahdieh Safarzadehvahed",
+        "M. Anwar Hossain",
+        "Mohammad Zulkernine"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.29683v1",
+      "source": "arXiv",
+      "score": 11
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.30497v1",
+      "title": "FlashAttention Backward Pass on a NoC-Connected Core Grid",
+      "abstract": "We describe a scheduling strategy for the causal FlashAttention-2 backward pass that avoids atomic accumulations while perfectly balancing work across cores. We map this schedule onto a rectangular grid of interconnected cores, keeping key and value blocks and their gradients on the cores in SRAM, while passing query blocks and their gradients only between adjacent cores at each timestep. This arrangement largely avoids main memory accesses after the initial load, requiring only occasional block swaps. Our implementation on Tenstorrent Blackhole is compute bound, yet it takes as little as half the bandwidth-based minimum time for FlashAttention-2 implementations that communicate through main memory. Measured separately, data movement takes as little as one-sixth of this bound, leaving room for further compute optimization. The resulting kernel also enables an efficient implementation of the ring attention backward pass for context-parallel training on Tenstorrent hardware.",
+      "published": "2026-12-18",
+      "authors": [
+        "Bazyli Klockiewicz"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.30497v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.30534v1",
+      "title": "When to KISS Machine Learning Goodbye? An Experimental Comparison of Alarm-Based Prescriptive Process Monitoring Techniques",
+      "abstract": "Alarm-based prescriptive process monitoring techniques augment process-aware information systems with proactive decision support. They raise alarms during ongoing process executions that in turn may trigger process adaptations to prevent or mitigate undesirable outcomes. To balance alarm earliness and prediction accuracy, existing techniques resort to machine learning (ML), which, however, introduces training, calibration, validation, and inference overhead. Adopting the \"Keep It Simple, Stupid\" (KISS) principle, we experimentally investigate how simple heuristics compare to ML. To this end, we compare three heuristic techniques against five ML-based techniques spanning three ML paradigms (supervised learning, reinforcement learning, and three zero-shot LLMs) in terms of their process execution costs. We run 32 experimental configurations spanning four public event logs, two types of prediction models, and four different cost scenarios, evaluating 28,000 cases per technique. We find that explicit cost-awareness plays a more decisive role than ML complexity: in asymmetric pairings, cost-aware techniques strongly outperform their cost-agnostic counterparts regardless of whether they use heuristics or ML. Once both sides incorporate cost parameters, a simple expected-cost heuristic achieves near-parity with cost-aware ML. Overall, simple heuristics match or outperform ML in 52.9\\% of pairwise comparisons, with 80.6\\% of the heuristic wins occurring against cost-agnostic ML techniques. Based on these findings, we derive a set of engineering recommendations for alarm-based prescriptive process monitoring.",
+      "published": "2026-12-18",
+      "authors": [
+        "Andreas Metzger",
+        "Vincent Dennis Judyanto"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.30534v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2606.11946",
+      "title": "Neuro-Relational Programs: Unifying Queries and Neural Computation over Structured Data",
+      "abstract": "The conventional approach to deep learning over relational databases applies neural models, such as Graph Neural Networks (GNNs), to a graph representation of the database. Recent approaches instead operate on databases directly, associating tuples with embeddings and extending query mechanisms to jointly process embeddings and relational content. Inspired by these developments, we introduce Neuro-Relational Programs (NRPs), a declarative query language for relational databases whose facts carry numeric vector embeddings. NRPs extend Datalog-style rules with operations that combine, aggregate, and transform embeddings, thereby interleaving relational reasoning and learnable neural components within a single formalism. This yields a general approach to neural computation over relational data: an NRP can be read both as a query plan with trainable components and as a neural architecture with relational structure built in. Natural syntactic fragments of NRPs recover existing architectures and query formalisms. Zero-ary NRPs correspond to non-adaptive query algorithms; monadic NRPs generalize GNN-style message passing and precisely capture Deep Homomorphism Networks, a connection that we extend to frontier-guarded NRPs over databases with row-ids. We characterize the expressive power of unrestricted NRPs with ReLU-FFN transformations by FOCQ, an extension of first-order logic with counting interpreted over real-weighted structures, yielding a precise connection with uniform TC$^0$ over ordered databases. Together, these results establish NRPs as a broad declarative framework for querying and neural computation over relational data.",
+      "published": "2026-12-18",
+      "authors": [
+        "Arie Soeteman",
+        "Balder ten Cate",
+        "Maurice Funk",
+        "Benny Kimelfeld",
+        "Carsten Lutz",
+        "Moritz Schönherr"
+      ],
+      "categories": [
+        "cs.DB",
+        "cs.CC",
+        "cs.LG",
+        "cs.LO"
+      ],
+      "url": "https://arxiv.org/abs/2606.11946",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2612.19401",
+      "title": "Hearing Is Not Verifying: Bounding Remote ID Position Checks from Existing Cell Sites",
+      "abstract": "Remote ID requires every uncrewed aircraft (UA) to broadcast its own position, and DRIP authenticates who sent it. However, nothing checks whether the position is true. Passive Remote ID receivers installed at the cell sites around a venue would hear most broadcasts. We ask whether hearing is enough to verify. Rather than build a verifier, we derive a Cramer-Rao condition that, to first order, any signal-strength verifier must meet to detect a 100 m position lie. We evaluate it by simulation along 89 real flights of 20 UAs at the 2025 Sao Paulo Grand Prix, against the 109 licensed sites of three mobile operators. In simulation, receivers at the pooled sites hear the UAs during 99% of the flight time. Nevertheless, the condition holds on average for only 66%, and for 10 of the 20 UAs during less than half of it. No single operator suffices (55%, 4%, 0%). Geometry, not receiver sensitivity, sets the ceiling. Even if every licensed site heard the UA, no flight whose third-nearest site lies beyond 427 m is verifiable for half of its time. Position checks from existing sites therefore require operators to pool them.",
+      "published": "2026-12-18",
+      "authors": [
+        "Flavio L. S. Souza",
+        "Antonia Mayara de A. da Silva",
+        "André Luiz Elias Melo",
+        "Lourenço Alves Pereira Junior",
+        "Andrei Gurtov"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.ET"
+      ],
+      "url": "https://arxiv.org/abs/2612.19401",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2612.16465",
+      "title": "SP-ECO: Zero-Overhead Online Tile Planning for Expert-Parallel MoE Decoding",
+      "abstract": "Expert-parallel Mixture-of-Experts (MoE) decoding on parallel AI accelerators (hereafter \\emph{devices}) is limited by high-bandwidth memory (HBM) weight reads and pipeline stalls on the slowest device. Existing optimizations improve one factor at the expense of another: sharing execution units (EUs) on an accelerator between communication and matrix multiplications (MegaMoE) throttles HBM bandwidth, whereas splitting tokens evenly across duplicated hot experts (EPLB) triggers extra weight reads and pads fixed-size hardware tiles. We propose ECO, a single-kernel execution scheme built on spatial EU partitioning in SP-MoE (SP-MoE + ECO, denoted SP-ECO) that uses dedicated communication EUs to remove dispatch stalls and tile imbalance with zero critical-path overhead. ECO replaces SP-MoE's three-step dispatch handshake with a two-step push-then-pull protocol that broadcasts compact routes before pulling activations on demand. While compute EUs run the local shared expert and single-copy (1-copy) experts, communication EUs pack tokens for duplicated (multi-copy) experts into whole tiles online and leave unused copies idle. Across 8--32 devices on DeepSeek-V4.1-Flash and GLM-5.3 production traces, SP-ECO reduces MoE layer latency by up to $29.1\\%$ over MegaMoE + EPLB, matching an offline oracle within $1\\,μ$s on most settings. In live 32-device SGLang serving, SP-ECO cuts end-to-end time per output token (TPOT) by $10.8\\text{--}11.7\\%$ up to $32\\mathrm{K}$ context ($516.7\\mathrm{k\\,tok/s}$).",
+      "published": "2026-12-18",
+      "authors": [
+        "Peng Chen",
+        "Yong Li",
+        "Jiarui Liu",
+        "Ling Tang",
+        "Hailiang Zhao",
+        "Xianliang Chen"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.16465",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2603.29716",
+      "title": "A graded modal dependent type theory with erasure, formalized",
+      "abstract": "We present a graded modal type theory, a dependent type theory with grades that can be used to enforce various properties of the code. The theory has $Π$-types, weak and strong $Σ$-types, natural numbers, an empty type, and a universe, and we also extend the theory with weak and strong unit types and graded $Σ$-types. The theory is parameterized by a modality structure, a kind of partially ordered semiring, whose elements (grades) are used to track the usage of variables in terms and types. Different modalities are possible. We focus mainly on quantitative properties, in particular erasure: with the erasure modality one can mark function arguments as erasable. The theory is fully formalized in Agda. The formalization, which uses a syntactic Kripke logical relation at its core and is based on earlier work, establishes major meta-theoretic properties such as subject reduction, consistency, normalization, and decidability of definitional equality. We also prove a substitution theorem for grade assignment, and preservation of grades under reduction. Furthermore we study an extraction function that translates terms to an untyped $λ$-calculus and removes erasable content, in particular function arguments with the \"erasable\" grade. For a certain class of modalities we prove that extraction is sound, in the sense that programs of natural number type have the same value before and after extraction. Soundness of extraction holds also for open programs, as long as all variables in the context are erasable, the context is consistent, and erased matches are not allowed for weak $Σ$-types.",
+      "published": "2026-12-18",
+      "authors": [
+        "Andreas Abel",
+        "Nils Anders Danielsson",
+        "Oskar Eriksson"
+      ],
+      "categories": [
+        "cs.LO",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2603.29716",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2306.03928",
+      "title": "Designing Decision Support Systems Using Counterfactual Prediction Sets",
+      "abstract": "Decision support systems for classification tasks are predominantly designed to predict the value of the ground truth labels. However, since their predictions are not perfect, these systems also need to make human experts understand when and how to use these predictions to update their own predictions. Unfortunately, this has been proven challenging. In this context, it has been recently argued that an alternative type of decision support systems may circumvent this challenge. Rather than providing a single label prediction, these systems provide a set of label prediction values constructed using a conformal predictor, namely a prediction set, and forcefully ask experts to predict a label value from the prediction set. However, the design and evaluation of these systems have so far relied on stylized expert models, questioning their promise. In this paper, we revisit the design of this type of systems from the perspective of online learning and develop a methodology that neither requires nor assumes an expert model. Our methodology leverages the nested structure of the prediction sets provided by any conformal predictor and a natural counterfactual monotonicity assumption to design very efficient bandit algorithms to find a near-optimal conformal predictor. In particular, we formally show that, under suitable distributional conditions, a variant of successive elimination achieves an exponential improvement in the number of human predictions required to identify a near-optimal decision support system in comparison with vanilla successive elimination. We conduct a large-scale human subject study ($n = 2{,}751$) to compare our methodology to several competitive baselines. The results show that, for decision support systems based on prediction sets, limiting experts' level of agency leads to greater performance than allowing experts to always exercise their own agency.",
+      "published": "2026-12-18",
+      "authors": [
+        "Eleni Straitouri",
+        "Manuel Gomez Rodriguez"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CY",
+        "cs.HC",
+        "stat.ME",
+        "stat.ML"
+      ],
+      "url": "https://arxiv.org/abs/2306.03928",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup Improper Authorization Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146859",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab SQL Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155117",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155111",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155112",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-108370",
+      "score": 9.8,
+      "published": "2026-12-20",
+      "desc": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote unauthenticated attacker to execute arbitrary code on the system due to the deserialization of untrusted data.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108370",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-127465",
+      "score": 9.8,
+      "published": "2026-12-20",
+      "desc": "Vulnerability in the OpenGrok product of Oracle Open Source Projects. The supported version that is affected is 1.15.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise OpenGrok. Successful attacks of this vulnerability can result in takeover of OpenGrok. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts). CVSS V",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127465",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155966",
+      "score": 9.1,
+      "published": "2026-12-20",
+      "desc": "A security vulnerability has been detected in DrayTek Vigor2960 up to 1.5.1.6. The impacted element is the function set_ap_map_config of the file mainfunction.cgi. The manipulation of the argument map_number/previous_number leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 1.5.1.7 is sufficient to reso",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155966",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155967",
+      "score": 9.1,
+      "published": "2026-12-20",
+      "desc": "A vulnerability was detected in DrayTek Vigor2960 1.5.1.6. This affects the function delete_map_profile of the file mainfunction.cgi of the component AP Map Deletion Handler. The manipulation of the argument map_number/previous_number results in os command injection. The attack may be launched remotely. The exploit is now public and may be used. Upgrading to version 1.5.1.7 mitigates this issue. U",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155967",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155968",
+      "score": 9.1,
+      "published": "2026-12-20",
+      "desc": "A flaw has been found in DrayTek Vigor2960 1.5.1.6. This impacts the function delete_wlan_profile of the file mainfunction.cgi. This manipulation of the argument profile_number/previous_number causes os command injection. Remote exploitation of the attack is possible. The exploit has been published and may be used. Upgrading to version 1.5.1.7 will fix this issue. It is recommended to upgrade the ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155968",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155969",
+      "score": 9.9,
+      "published": "2026-12-20",
+      "desc": "A vulnerability has been found in DrayTek Vigor2960 1.5.1.6. Affected is the function setSWMOption of the file /cgi-bin/mainfunction.cgi of the component Switch Management. Such manipulation of the argument mac_addr leads to command injection. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 1.5.1.7 is able to address this issu",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155969",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155970",
+      "score": 9.9,
+      "published": "2026-12-20",
+      "desc": "A vulnerability was found in MitraStar GPT-2741GNAC ES_g8.10_110WVI0b47. Affected by this vulnerability is an unknown functionality of the file mhs_diagnose.cgi of the component minihttpd_root. Performing a manipulation of the argument diagAddr results in os command injection. The attack is possible to be carried out remotely. The exploit has been made public and could be used. The vendor was cont",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155970",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155980",
+      "score": 10.0,
+      "published": "2026-12-20",
+      "desc": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03. Affected is the function handle_request of the file /www/json/ezmesh_connect.lua. This manipulation of the argument dpp_info causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did no",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155980",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155981",
+      "score": 10.0,
+      "published": "2026-12-20",
+      "desc": "A vulnerability was identified in TRENDnet TEW-921DAP up to 2.13B02. Affected by this vulnerability is the function download_pic of the file /www/json/get_func.lua. Such manipulation of the argument url leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155981",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-155983",
+      "score": 10.0,
+      "published": "2026-12-20",
+      "desc": "A weakness has been identified in TRENDnet TEW-921DAP up to 2.18B03. This affects the function cloud_user_list_add of the file /www/json/get_func.lua of the component JSON Dispatcher. Executing a manipulation of the argument captive_portal.config.cloud_user_list_add can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been made available to the public a",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155983",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "date": "Sat, 19 Dec 2026 12:53:54",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "date": "Sat, 19 Dec 2026 12:27:04",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "date": "Sat, 19 Dec 2026 12:19:06",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "date": "Fri, 18 Dec 2026 23:15:31",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "date": "Fri, 18 Dec 2026 23:14:35",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客六天打瘫美国17个州的失业系统，这事离我们并不远",
+      "url": "https://www.anquanke.com/post/id/316675",
+      "date": "2026-12-16 18:30:05",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "170 万本护照躺在泄露数据里：樟宜机场栽在一次云端「辅助系统」上",
+      "url": "https://www.anquanke.com/post/id/316672",
+      "date": "2026-12-16 18:26:36",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：算力之外，谁掌握着AI的另一张底牌？",
+      "url": "https://www.anquanke.com/post/id/316665",
+      "date": "2026-12-16 18:05:46",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AITM、BATM、AI安全网关协同，瑞数信息为企业AI安全筑起“防护墙”",
+      "url": "https://www.anquanke.com/post/id/316668",
+      "date": "2026-12-16 18:05:31",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "date": "Wed, 09 Dec 2026 00:42:14",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
