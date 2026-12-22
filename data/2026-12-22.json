@@ -1,0 +1,602 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T13:06:55+08:00",
+  "papers": [
+    {
+      "id": "2612.33376v1",
+      "title": "On the Impact of Quantum-Safe Authentication for Safety-Critical V2X Communications",
+      "abstract": "As connected and autonomous vehicles increasingly rely on 5G New Radio Vehicle-to-Everything (5G NR-V2X) direct sidelink communications for safety applications, transitioning to Post-Quantum Cryptography (PQC) is important to protect vehicular networks against potential future threats posed by quantum computers. However, PQC-based quantum-safe digital signatures introduce additional message payload overhead that may adversely affect communication reliability and timeliness, particularly in high-density vehicular scenarios. To this end, in this paper, we evaluate the impact of quantum-safe digital signature overhead on Basic Safety Messages (BSMs) dissemination in a highway scenario with varying vehicle densities. Specifically, we evaluate classical ECDSA P-256 with two lattice-based schemes, namely FN-DSA-512 (Falcon-512), selected by NIST for standardization, and ML-DSA-44 (CRYSTALS-Dilithium2), standardized under NIST FIPS 204. And, for this evaluation, we focus on three key performance metrics, including Packet Reception Ratio (PRR), Packet Inter-Reception (PIR) time, and Radio Link Control (RLC) latency, to present how different signature payload sizes affect message delivery reliability and timeliness under varying traffic densities. Finally, the results provide a comparative assessment of classical and post-quantum signature schemes that highlights the trade-offs between quantum-safe authentication and communication performance to offer practical insights into the integration and selection of PQC digital signatures for future connected and autonomous vehicles.",
+      "published": "2026-12-20",
+      "authors": [
+        "Muzamil Raheman Shaik",
+        "Muhammad Baqer Mollah",
+        "Yunpeng Zhang",
+        "Kyu In Lee"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.ET",
+        "cs.NI",
+        "cs.SI"
+      ],
+      "url": "https://arxiv.org/abs/2612.33376v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.32884v1",
+      "title": "One-Pass Certified and Adaptive Network Intrusion Detection under Cost-Weighted Threat Models",
+      "abstract": "Deep-learning intrusion detectors can be evaded by perturbed flows, degrade as traffic and attack families drift, and must run on edge gateways with little compute. Few detectors address all three problems with a guarantee that can be checked for each decision. This paper presents a one-pass certified and adaptive detector under a cost-weighted threat model. Each flow feature has a mobility cost: free features cost one unit, soft protected features cost a multiple \\r{ho}, and hard-protected features, such as the destination port, cannot be moved. The detector is a Bjorck-orthonormalized network with sorting activations, trained with a margin term. Its certified radius is computed in closed form from one forward pass, without sampling. Only the final layer adapts online, within a bounded ball, so the radius is recomputed in closed form after each update. We prove that the certificate is sound and monotone in \\r{ho}, quantify its looseness, bound the certified training error, and give regret and stability guarantees. On CIC-IDS2017, UNSW-NB15, and Edge-IIoTset, the model certifies 87.3%, 95.4%, and 95.2% of test flows at budget ε = 2, with no violation in 43,943 audited tests. A certified decision takes 0.11ms on a Raspberry Pi 5. The certificate is within 0 to 3.7 points of randomized smoothing, which needs 100 to 300 forward passes. The cost-weighted threat model adds 27 to 41 points of certified accuracy over an all-features-free model. At ε =4 the certificate lags smoothing, and F1 is 1 to 4 points below adversarial training. Head-only adaptation recovers new attack families but erodes the certificate unless a margin-aware update is used, which costs recall.",
+      "published": "2026-12-20",
+      "authors": [
+        "Md Mehedi Hasan",
+        "Rafiqul Islam",
+        "Quazi Mamun",
+        "Md Zahidul Islam"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CY"
+      ],
+      "url": "https://arxiv.org/abs/2612.32884v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.30853v1",
+      "title": "Trajectory-Aware Universal Adversarial Attack against Query-Based Multi-Object Tracking",
+      "abstract": "Query-based multi-object tracking (MOT) integrates object detection and trajectory association into a unified framework. Its query propagation mechanism improves temporal modeling but also introduces new robustness risks. MOT processes long videos and therefore requires perturbations that transfer across videos. However, existing attacks lack a unified framework to exploit transferable vulnerabilities in the coupling between perception and propagation. To address this gap, we propose AdvMOT, a universal adversarial attack for query-based MOT that generates highly transferable adversarial examples. AdvMOT first introduces a perception prototype optimization strategy. It aggregates consistent perception information from semantics-preserving augmented frames and constructs a stable prototype as the optimization reference. This strategy reduces dependence on input-specific query states and improves adversarial transferability. AdvMOT then applies a perception degradation attack to jointly disrupt scene context and object appearance features, thereby weakening tracker perception. AdvMOT also introduces a trajectory propagation deviation attack that corrupts the query states maintained by track queries and disrupts cross-frame identity consistency. Experiments on four query-based trackers and three datasets demonstrate the stable and significant attack effectiveness of AdvMOT. On average, AdvMOT reduces $\\mathrm{HOTA}$ and $\\mathrm{IDF1}$ by $69.40\\%$ and $75.33\\%$, respectively. Physical-world validation experiments demonstrate the transferability of AdvMOT.",
+      "published": "2026-12-18",
+      "authors": [
+        "Yifan Hu",
+        "Ziqi Zhou",
+        "Lulu Xue",
+        "Yufei Song",
+        "Junbi Zhang",
+        "Minghui Li"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.30853v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.30844v1",
+      "title": "Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories",
+      "abstract": "Migration away from quantum-vulnerable public-key cryptography is planned against published fault-tolerant resource estimates, while hardware demonstrations of small Shor and Grover circuits are reported separately. We report a pre-registered study that measures textbook-scale cryptographic kernels (Grover search, toy-cipher key search, order finding and small discrete logarithms) on two 156-qubit IBM Heron r2 processors through the free IBM Quantum Open Plan, and asks whether their success can be predicted before they run. Across four rounds on 2026-12-17 and 2026-12-18 (239 seconds of processor time; 244 circuit runs), each model was frozen, hashed and signed with ML-DSA-65 before its test circuits existed, and every outcome is reported. A Grover-trained model failed (20 of 28 runs within 0.05; 23 required). A calibration-informed model passed two same-day sessions, but its files were lost and it cannot be audited. A rebuilt model failed a fresh test (18 of 30; simulator 22) because one processor drifted from its calibration. A revision that rescales noise with four in-job anchor circuits passed one fresh test (27 of 30; simulator 20), while the failed model scored 28 on the same runs. The measurements do not change any published estimate of when RSA-2048 or 256-bit elliptic curve keys could be attacked. We pair them with code-level cryptographic inventories through a migration deadline based on Mosca's inequality, applied to 100 popular permissively licensed repositories scanned at pinned commits. Outside test, example and vendored paths, 106 uses of RSA, elliptic curve, Diffie-Hellman or DSA occur in 15 repositories, 61 of them in one; a single-annotator check judged 47 of 50 sampled findings correct. Under illustrative inputs, 64% of these uses should start migrating now, a share set by their use mix, not by measured risk. We will release the benchmark, JadeBench-Q, openly.",
+      "published": "2026-12-18",
+      "authors": [
+        "Aniket Mohan Tapre"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.30844v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.32375v1",
+      "title": "CAMERA: Cyber Attack ModEling and Risk Analysis for Power Grids with Distributed Energy Resources",
+      "abstract": "Distributed Energy Resources (DERs), including small scale generation, storage, and controllable loads, are increasingly integral to modern electric distribution systems. While compromise of individual DER devices may only have localized effects, coordinated exploitation at scale can threaten grid stability. Thus, it is crucial to study the impact of large-scale attacks in DERs to grid operations and identify high-risk attack scenarios for countermeasure planning purposes. However, this is challenging because there are too many possible attacks. This work develops a tractable, vulnerability-driven Cyber Attack ModEling and Risk Analysis (CAMERA) framework to model, analyze the risk of large-scale attacks in DERs and identify high-risk attack scenarios. It integrates (i) a vulnerability based attack model and attack space exploration algorithm that effectively prune the large attack space, (ii) a cyber-physical power grid co-simulation environment tailored to DER communication and control, and (iii) a risk analysis pipeline that quantifies physical system impact under vulnerability-guided adversarial behaviors. We introduce a Greedy Walk with Acute Back-off Algorithm (GWABA) to efficiently and effectively identify high-risk attack scenarios. Experimental evaluations show that our solution can identify close-to-highest risk attack scenarios at very low computation cost. Our work yields an open-source toolkit for operators to understand when DER attacks become operationally significant and which vulnerabilities deserve high-priority mitigation to reduce the cyber security risk.",
+      "published": "2026-12-19",
+      "authors": [
+        "Md Taef Uddin Nadim",
+        "Fabiha Neaz",
+        "Fred Felizco",
+        "Zach Harris",
+        "Qinghua Li",
+        "Roy A. McCann"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.32375v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.32043v1",
+      "title": "Privacy Has Memory: Cross-Step Numerical State Leakage in Mixed-Precision Differentially Private Training",
+      "abstract": "Differentially private stochastic gradient descent (DP-SGD) bounds single-record influence by clipping per-example gradients to an $\\ell_2$ norm threshold $C$ and adding Gaussian noise. Low-precision recipes for FP8, Blackwell NVFP4, and FP16 can keep unclipped, un-noised statistics outside the accounted transcript, such as delayed absolute-maximum (amax) ring buffers and dynamic loss scales, or share one per-tensor scale across a minibatch. A single step-0 record alters scaling on benign batches for up to $H_{\\mathrm{buf}}$ future steps, bypassing clipping and defeating per-step Poisson subsampling amplification. We prove an exact Gaussian privacy profile for frozen transcripts and a constructive $Ω(\\sqrt{H_{\\mathrm{buf}}})$ lower bound, analyze shared-trigger subsampling, and give sufficient isolation conditions. On an NVIDIA RTX PRO 5000 Blackwell GPU, linear-layer witnesses yield hidden separation $R_{\\mathrm{hidden}}/C = 2.773 \\pm 0.135$ (FP8 delayed, $H_{\\mathrm{buf}}=128$; $7.842 \\pm 0.598$ at $1024$) and $6.416 \\pm 0.313$ (NVFP4 delayed, $128$; $9.138 \\pm 0.439$ at $256$, inflating subsampled $\\varepsilon$ at $q=0.01$ by $602.5\\times$). On 28-layer Qwen2.5-7B-Instruct, replacing one ordinary WikiText-2 record breaks the $2C$ bound at $H_{\\mathrm{buf}}=32$ through $96=3H_{\\mathrm{buf}}$ steps ($5.837$ FP8, $12.700$ NVFP4; $6.128$ and $13.619$ on MedMCQA). Under adaptive DP-SGD at nominal replace-one $\\varepsilon=3.0$, white-box LLR auditing reaches ROC-AUC $0.744$ (FP8) and $0.820$ (NVFP4), and $0.922$ ($p=4.28\\times 10^{-11}$) vs. $0.477$ null with shared $θ_1$. Stateless per-row FP8 (RowWise) measures $0.000$ leakage across all audits while matching or exceeding delayed FP8 in MedMCQA perplexity ($10.150$ vs. $10.230$ at nominal $\\varepsilon=8$) and throughput ($3,179.0$ vs. $3,120.7$ tok/s).",
+      "published": "2026-12-19",
+      "authors": [
+        "Daniel Commey"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.32043v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.31553v1",
+      "title": "Recalibrating Prompt-Injection Guards from Unlabelled Traffic: False-Positive Guarantees under Shift and Poisoning",
+      "abstract": "Prompt-injection guards are deployed at an operating point, usually a target false-positive rate (FPR) such as 1%, and split conformal calibration can turn that target into a finite-sample guarantee. The guarantee assumes that deployment traffic is exchangeable with the builder's calibration data, which is rarely true. We ask whether the promise survives deployment, whether an operator can restore it from their own unlabelled traffic, and what an attacker who can write to that traffic can do. In a leave-one-source-out study over 11 populations from 10 public datasets (about 18,000 prompts, emails and jailbreaks), four detectors from TF-IDF to a deployed DeBERTa guard, and ten threshold rules, pooled conformal thresholds meet a 1% target in distribution but block 35-66% of unseen role-play prompts. PAC and Mondrian calibration do not close the gap, and weighted conformal prediction misses its target in 18% of settings. Calibrating on unlabelled traffic at level $α(1-\\barπ)$, where $\\barπ$ bounds the attack share, keeps the FPR at or below target for any attack scores, and it held in all 960 settings we tested. The guarantee lasts only as long as the sample is current: one guard's FPR rose from 5% to 54% over three quarters. Under poisoning, the adjusted level bounds false-positive flooding, which pushes the unadjusted Label-Trim rule above its target. Evasion is different. We prove that no label-free rule resists it, and an attacker supplying 0.75% of the sample disables the guard. Reviewing the 100 highest-scored items restores resistance up to a 20% attacker share, which makes the review budget the security parameter of a label-free guarantee. Code and aggregate results are public.",
+      "published": "2026-12-18",
+      "authors": [
+        "Mahyar Mahmoudi",
+        "Tieming Liu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.31553v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.31308v1",
+      "title": "IoTAuth: A Secure and Scalable Framework for Decentralized IoT Authentication",
+      "abstract": "The rapid growth of Internet of Things (IoT) devices calls for authentication that is private, scalable and decentralized at the same time. Current frameworks often rely on centralized trust, disclose user data, or incur high computation and communication overhead. This paper proposes IoTAuth, a blockchain-enabled federated authentication framework for IoT systems. IoTAuth integrates four mechanisms. (1) Cheon-Kim-Kim-Song (CKKS) homomorphic encryption evaluates behavioral features on ciphertexts only. The access decision is derived through masked threshold decryption, so no single party holds the decryption key. (2) A two-phase validator election based on a Verifiable Random Function and on merit makes committee selection unpredictable and rotates membership. (3) The committee re-executes batched encrypted evaluation and federated training and certifies each batch with one aggregate Boneh-Lynn-Shacham (BLS) signature. On-chain slashing penalizes provable faults. (4) World Wide Web Consortium (W3C) Decentralized Identifiers and Verifiable Credentials remove the certificate authority (CA) from the runtime authentication path, while enrollment stays anchored in the CA. We analyze security under the Dolev-Yao adversary model, covering Sybil attacks, replay attacks and model poisoning within the stated scope of each defense. On 10 subjects of the CMU Keystroke Dynamics Benchmark Dataset, encrypted federated training matches centralized training (91.94% versus 91.84%) and reaches a verification equal error rate of 11.2%. Hyperledger Caliper measures 36.2 to 42.5 transactions per second per sidechain for request submission. Encrypted evaluation takes 1.97 s per request on two virtual CPUs and is the main throughput limit, while BLS signing, verification and threshold decryption add only milliseconds.",
+      "published": "2026-12-18",
+      "authors": [
+        "Swagatika Sahoo",
+        "Hamidreza Fereidouni",
+        "Abdelhakim Senhaji Hafid"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.31308v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.32948v1",
+      "title": "Multiplayer Lotteries Without Advanced Cryptography",
+      "abstract": "Tournament lotteries select winners on chain using players' secrets: two players settle a duel by commit-reveal, and winners advance through a bracket with aggregate weight. We study fairness with multiple prizes, weighted stakes, adaptive pairings, and players who join, top up, or exit. For multiple prizes, fairness in expectation leaves a coalition's winnings distribution unconstrained. We define coalition dominance: for every coalition and threshold, its probability of collecting at least that amount is no greater than in the ideal lottery. We show that natural multi-winner designs (single tournaments or networks with several survivors, and parallel tournaments) violate this property. Sequential rounds, in which a win removes one ticket rather than the whole player, satisfy it when tickets are fixed before round one. With joins, top-ups, exits, or trades, we obtain fairness in expectation only. A composition theorem shows that a duel fair up to error e yields an n-player lottery fair up to about (n-1)e per prize, under adaptive pairing, late joins, top-ups, and early exits, with stake shares measured against a total-stake cap. We instantiate it with a hash-only duel whose commitments bind each secret to its lottery, duel, and role. We prove fairness in the random-oracle and quantum random-oracle models, assuming bounded transaction-inclusion delay. For an ideal oracle, 512-bit secrets and commitments, and up to 2^64 queries, e < 2^-186. A reverse hash chain lets each player commit once. The composition theorem (apart from its local-to-global lemma), multi-winner analysis, and classical random-oracle proofs are machine-checked in Lean 4, with stated exceptions. Quantum proofs are by hand; extraction and one-way-to-hiding lemmas are formalization hypotheses. We implement and test the smart contract on the Sui blockchain and report its execution costs.",
+      "published": "2026-12-20",
+      "authors": [
+        "Jonas Lindstrøm",
+        "Kostas Kryptos Chalkias",
+        "Lam-Anh Phan"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.DC",
+        "cs.GT",
+        "cs.LO",
+        "econ.GN"
+      ],
+      "url": "https://arxiv.org/abs/2612.32948v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.33073v1",
+      "title": "QFEA-Bench: Benchmarking LLM-Based Agents on Repo-Level Quantum Feature Implementation",
+      "abstract": "LLM-based coding agents show promise for addressing the growing demand for quantum software features. However, benchmarks for evaluating repository-level quantum feature implementation remain limited. A central requirement is cross-component quantum semantic preservation: maintaining the physical meaning of quantum quantities across repository components and representation changes. We introduce QFEA-Bench, comprising 117 real feature requests from 11 quantum repositories, with reproducible Docker environments and executable tests covering quantum semantics, classical behavior, and interface contracts. Across three agents and five LLMs, the best setting resolves 59.0% of instances, requiring patches from all three independent agent runs to pass all selected tests. Resolution rates decrease for tasks with larger patches and greater dependence on quantum-domain reasoning. Analysis of 1,617 annotated test cases reveals that quantum-semantic tests have the lowest pooled F2P+P2P pass rates across agents. Tasks with quantum-semantic fail-to-pass tests are resolved less often than those without them (27.0% versus 52.1%). Among quantum-semantic categories, Application Semantics has the lowest test pass rates. We further inspect agent-submitted patches for all 38 instances unresolved across all settings and annotate the implementation defects underlying 1,907 failure observations across 280 test cases. Contract implementation is the most frequent root cause across the three main constraint categories. Within Application Semantics, representation conversion ranks second (31.3%). These findings highlight a central challenge for coding agents: translating mathematical results into the quantum representations required by applications while preserving their physical meaning across repository components.",
+      "published": "2026-12-20",
+      "authors": [
+        "Yasai Shi",
+        "Xiangxin Meng",
+        "Dihao Fan",
+        "Hongwei Yu",
+        "Minghui Chu",
+        "Jian Zhang"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.33073v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.33121v1",
+      "title": "Diophantus Strikes Back: Undecidability of Bag Containment",
+      "abstract": "Under bag semantics, a conjunctive query (CQ) is contained in another if, on every finite database instance, each answer occurs at least as many times in the containing query as in the containee. We prove that bag containment of CQs is undecidable under both bag-set and bag-bag semantics. In fact, it is complete for the co-computably enumerable sets even for acyclic Boolean CQs without constants. If cycles are allowed, a single binary relation suffices. While several decidable cases reduce to comparing a monomial with a polynomial, we show how undecidability can arise even when both sides are monomials. Our construction starts from a conjunction of one atom on distinct variables and further atoms on subsets of these variables. The containee takes variable-disjoint copies of the conjunction, whereas the containing query joins the copies in a star on chosen sets of variables and adds one occurrence of each further atom on fresh variables. By taking direct powers we show that containment for these pairs holds exactly when one product of projection sizes is at least another on every non-empty finite relation in which the tuples of each projection have equal degree, i.e., equally many extensions to full rows. Although fractional edge covers decide this comparison in polynomial time over arbitrary relations, the restriction to equal degrees makes the problem undecidable. Taking logarithms of the two monomials yields a single unconditional linear inequality in the joint entropies of a uniformly chosen row. Every such inequality with integer coefficients arises from a choice of projections and joins, and validity on relations with equal degrees suffices for validity on all finite joint distributions. We thus also settle the information inequality problem (IIP), proving it complete for the co-computably enumerable sets.",
+      "published": "2026-12-20",
+      "authors": [
+        "George Konstantinidis",
+        "Xinzhuo Li",
+        "Fabio Mogavero"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.33121v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.32881v1",
+      "title": "FreeRide: Custody-and-Drain Earth Observation Data Transport over Residual Low Earth Orbit Services",
+      "abstract": "Future Low Earth Orbit (LEO) communication constellations are increasingly being studied not only as access networks, but also as routable and software-defined space-network infrastructures. This paper studies a residual-service contract in which a constellation operator admits primary user traffic first and exposes only preemptible relay and custody opportunities to secondary Earth observation (EO) applications. Under this contract, EO data transport is fundamentally different from ordinary routing: with busy satellites removed, the remaining substrate is fragmented, unstable, and often scarce in ground-station egress. FreeRide is a custody-and-drain framework for this setting. It admits EO-communication contacts only when the serving satellites remain usable over a contact-relevant horizon, represents the fragmented residual network as geographic forwarding intents, and binds bulk EO data to stable geographic custody cells rather than to fast-moving satellites. Urgent data drains immediately through admissible residual or reactivated paths; bulk data is sharded across transient custodians and drained when local-time reactivation or ground-station capacity becomes favorable. We evaluate FreeRide using Starlink ground-station locations/two-line element sets (TLEs), population-derived demand, and EO workload replay. Across 600 source-time pairs, FreeRide improves mean deadline-aware goodput by 28.94% over a TinyLEO-based geographic routing baseline. In a 100-satellite EO replay with 500 GB/day per satellite, it preserves the raw EO stream, leaves only 1.14 GB of EO-side backlog per satellite after 24 hours while delivering urgent data with an 8-minute 90th-percentile latency. The results demonstrate that residual LEO services, if exposed under a conservative operator contract, can support data-intensive EO delivery without treating it as ordinary best-effort traffic.",
+      "published": "2026-12-20",
+      "authors": [
+        "Bo Wu",
+        "Pengfei Zhou"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.32881v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.32969v1",
+      "title": "From Developer Intent to Verified File Systems via Joint Code-and-Proof Generation",
+      "abstract": "Formal verification provides strong correctness guarantees for file systems, but building verified systems requires substantial manual effort. Although automated verification approaches have eased the burden of writing proofs, developers still struggle to formulate formal specifications and build efficient, verifiable implementations. As designs or correctness requirements evolve, they must repeatedly rework the implementation, specifications, and proofs. This paper presents generative verified systems, a new approach to building formally verified systems. Instead of manually building a system and then verifying it, we generate both the implementation and its formal specifications from a higher-level specification that captures the developer's intent. This approach is inspired by the observation that two implementations can behave identically yet differ sharply in how amenable they are to verification. Our insight is to make proof requirements explicit in the shared specification to guide code generation, while allowing revisions to both the implementation and formal specifications without violating that intent. Based on this insight, we design Gyres, an agentic framework for building and verifying file systems. Gyres develops code and proofs together, using verifier feedback to revise implementation choices and composing module guarantees into system-wide proofs. We use Gyres to build VeroFS, a Rust userspace file system, starting from a functionally correct core and evolving it to prove crash safety. It runs real-world apps and achieves performance comparable to or better than hand-verified file systems. Across three LLMs, Gyres verifies every generated function and proves all system-level properties, using up to 81% fewer tokens and raising the function verification rate by up to 32.6 percentage points compared with a two-stage baseline.",
+      "published": "2026-12-20",
+      "authors": [
+        "Hengbin Zhang",
+        "Jiutao Mao",
+        "Yubin Xia",
+        "Dong Du"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.32969v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.32920v1",
+      "title": "SAPS: The Sparse Array Programming Suite",
+      "abstract": "Benchmarking sparse frameworks presents a unique challenge. Sparse applications are highly diverse, from graph algorithms to scientific simulations, making it difficult to identify realistic inputs and bottleneck operations. The performance of sparse code depends heavily on the interaction of sparsity patterns that are only observed at runtime, leading to a trade-off between optimization, compilation, and execution. Finally, sparse compilers have recently advanced to be able to optimize full programs, not just single array operations. Existing benchmarks fall short of meeting these challenges. They are 1) limited to matrix operations, 2) dataset-only releases with no accompanying programs, 3) restricted to one sparse argument, or 4) focused on single operations in isolation. This has led the community to benchmark their approaches on different hand-picked datasets, with different input languages and different splits between compilation and execution time. We propose a new benchmark, the Sparse Array Programming Suite (SAPS), to evaluate the performance and productivity of sparse array frameworks and foster fair competition among them. Like database benchmarks such as JOB or TPC-H, SAPS consists of full applications \\textit{and} realistic inputs. The programs are written in Python using only collective, NumPy-style operations (such as +, *, sum, or reduce) over sparse arrays, with minimal looping and control flow. The operators conform to the widely adopted Python Array API standard, so SAPS runs on any framework that implements it. While SAPS is an ongoing effort, it already includes 48 separate benchmarks. They span a wide variety of domains from tensor factorization algorithms like CANDECOMP/PARAFAC and Higher-Order SVD, to iterative solvers like Conjugate Gradient and GMRES, to machine learning applications like graph neural networks and pruned neural networks.",
+      "published": "2026-12-20",
+      "authors": [
+        "Benjamin D. Berol",
+        "Taishan Chen",
+        "Joel Mathew Cherian",
+        "Tarun R. Devi",
+        "Aadharsh Rajkumar",
+        "Aarav M. Joglekar"
+      ],
+      "categories": [
+        "cs.MS",
+        "cs.PF",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2612.32920v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.33674v1",
+      "title": "What Makes a Humanoid Robot a Coach? Understanding Novices' Experiences and Expectations in Resistance Training",
+      "abstract": "For novices lifting weights, coaching involves both learning how to move and judging whether to continue. Humanoid robots could use their hands to show how far to move and physiological signals to inform advice, yet how novices interpret and use this guidance as exercise demands change remains unclear. In a 2x2 Wizard-of-Oz study, a certified trainer teleoperated a humanoid coach for 48 novices, with contact and access to heart-rate (HR) information varied between participants. Participants completed four exercises across two phases; 44 were interviewed. Neither manipulation produced overall differences in ratings or expert-rated movement quality. With contact, trust in the robot's judgement varied across exercises and was highest for the seated shoulder press. Helpfulness declined less across phases with HR-informed than visual guidance. Interviews showed that hand targets clarified movement endpoints, while touches on the body could leave the intended adjustment or target muscle unclear. These findings inform how humanoid coaches communicate physical corrections and support novices as exercise demands change.",
+      "published": "2026-12-20",
+      "authors": [
+        "Jiyao Wang",
+        "Haozhe Li",
+        "Haoyu Ruan",
+        "Zhijie Yi",
+        "Jinghao Huang",
+        "Yanying Zhu"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.33674v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup Improper Authorization Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146859",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab SQL Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155117",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155111",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155112",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-156196",
+      "score": 10.0,
+      "published": "2026-12-21",
+      "desc": "A security vulnerability has been detected in TOTOLINK A720R 4.1.5cu.532_B20210610. The affected element is the function UploadCustomModule of the file /cgi-bin/cstecgi.cgi. Such manipulation of the argument File leads to missing authentication. The attack can be executed remotely. The exploit has been disclosed publicly and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156196",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156197",
+      "score": 9.9,
+      "published": "2026-12-21",
+      "desc": "A vulnerability was detected in TOTOLINK N600R 4.3.0cu.7866_B20220506. The impacted element is the function setDiagnosisCfg of the component Validity_check. Performing a manipulation of the argument ipDoamin results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156197",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156211",
+      "score": 10.0,
+      "published": "2026-12-21",
+      "desc": "A vulnerability has been found in TOTOLINK X5000R 9.1.0cu.2350_B20230313/9.1.0cu.2415_B20250515. Affected by this vulnerability is an unknown functionality of the file /cgi-bin/cstecgi.cgi. Such manipulation of the argument p leads to improper authentication. The attack may be performed from remote. The exploit has been disclosed to the public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156211",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156212",
+      "score": 10.0,
+      "published": "2026-12-21",
+      "desc": "A vulnerability was found in TOTOLINK A7100RU up to 7.4cu.2313_B20191024. Affected by this issue is the function setDiagnosisCfg of the file /cgi-bin/cstecgi.cgi. Performing a manipulation of the argument ip results in stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been made public and could be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156212",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156215",
+      "score": 9.9,
+      "published": "2026-12-21",
+      "desc": "A security flaw has been discovered in D-Link DIR-1260 up to 4.5.2. This issue affects the function action_ping/action_traceroute of the component anweb. The manipulation of the argument I/s results in os command injection. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156215",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156218",
+      "score": 9.9,
+      "published": "2026-12-21",
+      "desc": "A vulnerability was detected in Linksys WRT320N 1.0.05.002. The impacted element is the function get_merge_ipaddr of the component httpd. Performing a manipulation results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is now public and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156218",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156226",
+      "score": 10.0,
+      "published": "2026-12-21",
+      "desc": "A flaw has been found in Netis NC63 3.0.0.3327. The affected element is the function FUN_00402f84 of the file netis.cgi. This manipulation causes stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156226",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156232",
+      "score": 9.8,
+      "published": "2026-12-21",
+      "desc": "A weakness has been identified in TOTOLINK A3700R 6322. Affected by this issue is the function UploadCustomModule of the file /www/cgi-bin/cstecgi.cgi of the component Custom Module Upload. This manipulation of the argument File causes unrestricted upload. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156232",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156239",
+      "score": 9.1,
+      "published": "2026-12-21",
+      "desc": "A vulnerability was determined in Linksys Velop LN1100 1.0.9.216616. The impacted element is the function BTRequestGetSmartConnectStatus of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. This manipulation of the argument pin causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The ven",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156239",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156240",
+      "score": 9.1,
+      "published": "2026-12-21",
+      "desc": "A vulnerability was identified in Linksys Velop LN1100 1.0.9.216616. This affects the function BTRequestStartSmartConnectClient of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. Such manipulation of the argument setupAP leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted ear",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156240",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "date": "Tue, 22 Dec 2026 08:09:40",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "date": "Tue, 22 Dec 2026 07:58:11",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+      "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+      "date": "Tue, 22 Dec 2026 07:56:28",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "date": "Tue, 22 Dec 2026 00:23:31",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+      "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
+      "date": "Tue, 22 Dec 2026 00:03:29",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客六天打瘫美国17个州的失业系统，这事离我们并不远",
+      "url": "https://www.anquanke.com/post/id/316675",
+      "date": "2026-12-16 18:30:05",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "170 万本护照躺在泄露数据里：樟宜机场栽在一次云端「辅助系统」上",
+      "url": "https://www.anquanke.com/post/id/316672",
+      "date": "2026-12-16 18:26:36",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：算力之外，谁掌握着AI的另一张底牌？",
+      "url": "https://www.anquanke.com/post/id/316665",
+      "date": "2026-12-16 18:05:46",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AITM、BATM、AI安全网关协同，瑞数信息为企业AI安全筑起“防护墙”",
+      "url": "https://www.anquanke.com/post/id/316668",
+      "date": "2026-12-16 18:05:31",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "date": "Mon, 21 Dec 2026 23:05:56",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
