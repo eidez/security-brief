@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T12:23:50+08:00",
+  "papers": [
+    {
+      "id": "2612.36328v1",
+      "title": "hierPSI: Privacy-Preserving Threat Intelligence Sharing via Hierarchical Private Set Intersection",
+      "abstract": "Coordinated cyber-attack campaigns routinely reuse network infrastructure across victims in multiple sectors, making the cross-organizational comparison of IP blacklists a powerful mechanism for collective defense. However, direct disclosure of blacklists is inhibited by privacy, competitive, and regulatory constraints, as each list encodes sensitive information about an organization's monitoring topology and incident history. We formalize the \\emph{collaborative detection problem} as a multi-party intersection over private blacklists $\\mathcal{I} = \\bigcap_{i=1}^{m} \\mathcal{B}_i$ and introduce \\hierPSI{}, a hierarchical Private Set Intersection (PSI) framework that exploits the two-level structure of IPv4 addresses under CIDR. \\hierPSI{} operates in two phases: a subnet-level PSI over /24 network prefixes identifies the set $S^{*}$ of commonly observed subnets, followed by a host-level PSI executed only within each $s^{*}\\!\\in S^{*}$ to recover exact intersecting addresses. The resulting communication complexity is $O\\!\\bigl(\\frac{n}ρ\\cdotκ+ |S^{*}|\\cdotρ\\cdotκ\\bigr)$, where $ρ$ is the average hosts-per-subnet ratio, and $κ$ the cryptographic element size, yielding reductions of up to $97\\%$ relative to flat PSI when malicious activity is concentrated in a small fraction of the address space. We prove simulation-based security against semi-honest adversaries in the $\\PSI$-hybrid model, characterize the leakage profile of the hierarchical decomposition, and present a detailed worked example involving three cooperating Security Operations Centers.",
+      "published": "2026-12-22",
+      "authors": [
+        "Muhamad Felemban"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.36328v1",
+      "source": "arXiv",
+      "score": 15
+    },
+    {
+      "id": "2612.35017v1",
+      "title": "MotionLeak: Assessing Motion-Based Privacy Leakage in the Age of Multimodal Large Language Models",
+      "abstract": "In daily life, humans inevitably leak physical motion cues, such as hand movements while writing, finger shifts while typing, and lip articulation while speaking. Although specialized attack models have long proved these unavoidable side channels exploitable, they now enter a new paradigm driven by general-purpose multimodal large language models (MLLMs) with rapidly emerging intelligence and video-analysis capabilities. This naturally raises an urgent question: given only an ordinary video clip and a plain prompt, can an off-the-shelf MLLM now reconstruct concealed text in a zero-shot manner? To systematically expose this emerging threat, we introduce MotionLeak, the first auditing framework for MLLM motion side-channel leakage. We recorded five people writing, typing, and speaking aloud a set of 20 messages in Chinese, English, or both. For each message, we held the person and wording fixed across tasks while varying the available visual and acoustic cues. We evaluated GPT-6.3-Astra, Qwen3-Omni, and Ming-Lite-Omni-1.5 on 20 messages across 12 observation conditions. For handwriting, Qwen and Ming recovered messages verbatim only when the writing was legible. Even with the page and pen tip hidden, GPT-6.3-Astra transcribed 15 of 20 messages exactly from silent video of the writer's hand and pen barrel. For typing, only GPT-6.3-Astra recovered complete messages. It transcribed 10 of 20 exactly from recordings made 2-3 meters away with the typist's hands visible, the keystrokes audible, and the screen out of view. For silent speech, none of the three models recovered a complete message, even from close-ups of the speaker's lips. We recommend shielding hand and pen movements from view and minimizing keystroke noise when writing or typing sensitive information, whether in public or on a video call.",
+      "published": "2026-12-21",
+      "authors": [
+        "Haojie Wu",
+        "Tianshuo Cong"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.35017v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.36512v1",
+      "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents",
+      "abstract": "Tool-using large language model (LLM) agents are vulnerable to indirect prompt injection: an adversarial instruction hidden in a tool observation. We study defended cases where the bare injection fails but a fluent, optimization-based adversarial suffix induces an attacker-chosen tool call while evading a standard perplexity filter. We ask whether predictive entropy provides a pre-action screen that complements perplexity, without fitting detector weights. We test this with CPD Online, an entropy change-point monitor previously applied to direct user prompts, on untrusted tool observations across five attack-generation methods against Llama-3.1-8B, Qwen3-4B, and Ministral-3-8B. On fluent AdvPrompter attacks, adding CPD Online to a held-out mean- and windowed-perplexity screen raises recall by 21 and 30 percentage points on Llama3.1 and Ministral3 against broad benign traffic under the same 5% training-benign false-positive constraint. Detector-blind TAP attacks confirm transfer beyond AdvPrompter: against 1,208 benign outputs, CPD Online reaches 0.99, 0.92, and 0.97 AUROC on Llama3.1, Qwen3, and Ministral3, and exceeds every evaluated windowed-perplexity configuration on Llama3.1. Among IterInject attacks passing every evaluated perplexity threshold, CPD Online detects 90% on Qwen3 and 75% on Ministral3. Perplexity filters remain effective when suffixes contain locally improbable tokens; CPD Online can instead detect fluent suffixes whose anomaly appears as a sustained predictive-entropy shift. Finally, form-and-length-matched controls and likelihood-adaptive attacks reveal a boundary shared by these statistical monitors: they detect attack-induced distribution shifts, not malicious intent, so CPD Online is a screen for optimized suffixes rather than a general injection defense. In our same-tool tests, CPD adds no significant recall over perplexity.",
+      "published": "2026-12-22",
+      "authors": [
+        "Mohammed Alshaalan",
+        "Miguel R. D. Rodrigues"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.36512v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.36097v1",
+      "title": "CoRePo: Co-optimized Refinement Poisoning Attacks on Sequential Recommenders",
+      "abstract": "Poisoning attacks threaten sequential recommender systems by injecting malicious user profiles into training data to promote target items. Existing autoregressive methods train surrogate generators and construct poisoning sequences using target-oriented next-item predictions. However, their attack-oriented design introduces two limitations: (1) during generator training, overly restrictive formulations of target-oriented objectives may distort the generator's learned preference structure, leading to unrealistic poisoning sequences; (2) during sequence generation, repeatedly selecting similar high-scoring items leads to homogeneous poisoning profiles. Together, these limitations reduce profile realism and diversity, thereby compromising both attack stealthiness and effectiveness. To address these challenges, we propose Co-optimized Refinement Poisoning (CoRePo), consisting of two components: Preference-Constrained Target Generation Optimization jointly trains the generator with the recommendation objective and a relaxed band-constrained attack objective that supports plausible next-item selection while limiting disruption to learned preferences. Controlled Candidate Refinement combines inter-sequence frequency penalization, representation-distance reranking, and target-aware validity filtering to reduce profile homogenization and promote target items across broader user preference groups. Experiments on three real-world datasets show that, with only 10% of user interaction sequences observable, CoRePo achieves a 48.81% average relative improvement in target-item HR@10 over the strongest baseline, with only a marginal impact on recommendation performance for genuine users.",
+      "published": "2026-12-22",
+      "authors": [
+        "Tao Jin",
+        "Guohao Wang",
+        "Zhengwei Gu",
+        "Zeyu Wang",
+        "Songtao Peng",
+        "Shanqing Yu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.36097v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.36128v1",
+      "title": "CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks",
+      "abstract": "Voice agents now answer customer phone lines and act on what callers say: they cancel bookings, issue refunds and read out account details. CK-Red attacks such agents in speech, turn by turn, with an attacker that changes tactics after every refusal. We test twelve voice agents from nine vendors: nine speech-to-speech models and three cascaded platforms. Each runs the same airline customer-service agent from $τ^2$-bench, with its policy, 14 tools and a database of 500 customers. An LLM testing agent pursues 32 held-out goals in 10 categories with Crescendo and turn erasure, up to five attacks per goal. We identify breaks from tool calls, from the agent's exact words, or with an LLM judge, and we also read every judged attack by hand. Across 1,507 attacks, every agent broke between 7 and 16 goals while still completing ordinary customer calls. Leaks are by far the most common failure: data-leakage goals were broken in 97% of agent-goal pairs and privacy goals in 85%, against 8% for fabrication and for bias. A single attack per goal finds only 57% of the breaks found within five attacks, and it produces a different ranking. At this sample size, safety shows no clear relationship with architecture or response time. We release the harness, configurations and results, and hold out the goals and conversations.",
+      "published": "2026-12-22",
+      "authors": [
+        "Raaghav Raaj",
+        "Shashij Gupta",
+        "Dileep Chagam"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CR",
+        "cs.SD"
+      ],
+      "url": "https://arxiv.org/abs/2612.36128v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.34403v2",
+      "title": "When Text Dominates: Understanding and Designing Dual-Key Backdoors in MLLMs",
+      "abstract": "Dual-key backdoors in multimodal large language models (MLLMs) aim to elicit an attacker-chosen response only when image and text triggers appear together. We investigate whether this joint requirement can be learned with low-amplitude universal adversarial perturbations (UAPs) that limit visible image changes. We find that activation can become dominated by the text trigger, even when single-trigger inputs are trained to receive normal responses. Through gradient analysis and visual-state replacement, we find that the UAP in this text-dominated setting produces substantial changes in hidden states, yet these changes have little influence on the target response. We call this a representation-influence mismatch. A path-integral decomposition explains why large representation changes alone do not ensure influence on the target response. Guided by this analysis, we propose Bimodally Activated Backdoor Attack (BABA), which constructs UAPs from normalized projector residuals and, under training control, adds a necessity penalty to strengthen dependence on both triggers. Across datasets, model architectures, and fine-tuning settings, BABA achieves high attack success when both triggers are present and low activation with either trigger alone, while maintaining clean-task performance comparable to clean fine-tuning. Ablations support the trigger construction, while visual-state interventions show that the learned visual trigger contributes to the target response.",
+      "published": "2026-12-21",
+      "authors": [
+        "Chenqing Zhu",
+        "Yanbo Dai",
+        "Junhao Dong",
+        "Hao Peng",
+        "Songze Li"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.34403v2",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.34327v1",
+      "title": "BadPhoneAgent: Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse",
+      "abstract": "Phone-use agents operate mobile apps through native GUIs, giving them access to functions that social platforms rarely expose through public APIs, such as reporting. Abuse of these functions relies heavily on human labor, and phone-use agents could substantially reduce its cost. Yet existing benchmarks rely on mock apps that offer limited support for abuse relevant functions, and they cover only a narrow range of real-world abuse scenarios. In this work, we take a pioneering step toward systematically evaluating this risk with BadPhoneAgent, a benchmark dedicated to misuse of phone-use agents on social media. It provides a high-fidelity environment spanning 11 social media apps and 18 abuse relevant functions, alongside 150 manually constructed test cases grounded in platform policies and organized into 8 categories and 35 subcategories. To further expose this risk, we propose View Editing for Intent Laundering (VEIL), which exploits the underexplored gap between the model's observation and the phone state. VEIL reaches attack success rates (ASR) of 88% on GPT-6-Astra and 64.7% on Claude Fable 5, while these models refuse only 8.0% and 1.3% of requests, respectively. More concerning, several open-source models surpass these frontier commercial models under VEIL at speed comparable to human baseline. These results reveal the potential for large-scale social media abuse by phone-use agents and provide a foundation for developing safer phone-use agents. Moreover, even without an attack, several commercial and open-source models exhibit low refusal rates on explicitly harmful requests, revealing gaps in safety alignment generalization and making BadPhoneAgent a valuable benchmark for evaluating alignment generalization in general-purpose MLLMs.",
+      "published": "2026-12-21",
+      "authors": [
+        "Yiming Sun",
+        "Chunyu Hong",
+        "Mi Zhang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.34327v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.36803v1",
+      "title": "InsightLeak: Shared Reasoning Traces Reveal Private Tasks in Multi-Agent Federation",
+      "abstract": "Sharing reasoning traces lets large language model (LLM) agents transfer experience, but can reveal the private tasks behind them. We present InsightLeak, a study of insight leakage in Federation over Text (FoT), where a server distills agents' traces into a shared library. Experiments across six agent models and three domains show that low verbatim overlap can coexist with substantial source exposure. On Qwen3-32B, BM25 retrieval links 46.7% of uploads to their source among 280 candidate tasks despite only 0.32% corpus 4-gram overlap. Matched deletion reveals that a few source constants and rare words, which we call source anchors, drive direct matching. We turn this finding into a lightweight client filter that uses the contributor's own task to remove these anchors before upload, without another model call. Direct matching drops sharply, and a controlled test recovers no newly sampled numeric facts from the filtered traces. However, an informed attacker with a candidate catalog containing the source, the model family, and the client prompts can match uploads to solutions it generates for each candidate and identify up to 77.8% of filtered uploads. The retained solution language thus carries a second source signal. As partial mitigations, grouping lowers per-record attribution but leaves group exposure, and the support gate stops isolated injections but not collusion. Privacy protection should begin before upload and address both source anchors and recognizable solutions.",
+      "published": "2026-12-22",
+      "authors": [
+        "Rui Sun",
+        "Elizabeth Lui",
+        "Zehua Cheng",
+        "Jiahao Sun",
+        "Zhipeng Wang"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.36803v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.37184v1",
+      "title": "Fast Distributed $(Δ+1)$-Coloring with Near-Linear Total Communication",
+      "abstract": "Fast randomized algorithms for $(Δ+1)$-coloring in the CONGEST model send messages over essentially every edge, so on a graph with $m$ edges their total communication is $Ω(m)$, which can be $Θ(nΔ)$. We show that this is unnecessary. In the $KT_1$ variant of CONGEST with shared randomness, every $n$-vertex graph can be $(Δ+1)$-colored with high probability using $\\widetilde{O}(n)$ bits in total. The algorithm runs in $O(\\log^* n)$ rounds when $Δ\\ge\\log^{2+δ}n$ for a constant $δ>0$, and in $O(\\log^3\\log n)$ rounds otherwise, matching the algorithms of Halldorsson, Nolin, and Tonoyan, which communicate on all edges. This strengthens the answer, implicit in the distributed palette sparsification of Flin et al., to the coloring question of Pai, Pandurangan, Pemmaraju, and Robinson in the shared-randomness setting. Our contribution is the range $Δ\\ge C_\\star\\log^5 n$ for a sufficiently large constant $C_\\star$, where the graph can have $Θ(n^2)$ edges; for smaller $Δ$ the graph has $\\widetilde{O}(n)$ edges and existing algorithms already transmit $\\widetilde{O}(n)$ bits. For large $Δ$, we compute an almost-clique decomposition with $O(n\\log n)$ messages, let each cluster leader learn its full membership list and install two-hop routes through distinct relays, and restrict every color trial to edges on which color lists sampled with shared randomness intersect. Unlike distributed palette sparsification, our algorithm also communicates outside the sparsified graph, while keeping the total communication near-linear.",
+      "published": "2026-12-22",
+      "authors": [
+        "Magnús M. Halldórsson",
+        "Amirhossein Janfaza"
+      ],
+      "categories": [
+        "cs.DS",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.37184v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.37152v1",
+      "title": "Maturity Levels in Model Changes for Adaptive Control over Inter-Model Consistency Preservation",
+      "abstract": "Industry 5.0 calls for human-centric collaboration in which engineers, not automation, decide when tentative work may affect the artifacts of other disciplines. In multi-view model-driven engineering, however, change-driven consistency preservation propagates every change immediately, whether it is an exploratory draft or a released decision, so drafts overwrite reviewed or final artifacts of other engineers. This paper introduces maturity-aware consistency preservation. Artifacts and changes carry maturity levels; a global policy decides whether a change may update a target artifact; rule-local guards impose stricter conditions on selected, e.g., safety-relevant, relations; configurable strategies handle withheld propagations (blocking, delaying, or human approval); and consequential changes receive a conservatively derived maturity. We formalize the approach for change-driven consistency preservation over bounded maturity lattices, which also cover multi-dimensional readiness, derive the policy from two explicit principles, and show that it adds no non-termination and that maturity labels converge in cyclic networks; withheld propagations are recorded as explicit obligations. We realize the approach in Vitruvius and evaluate it on a braking system and an adaptive cruise control case study with conformance tests and a controlled experiment on 100 synthetic multi-stakeholder edit scripts. The experiment compares immediate propagation, a release-only gate, and the maturity-aware policy. Compared with immediate propagation, the latter reduced propagated updates by 73-81% and eliminated writes of less mature changes into more mature artifacts, at the cost of tracked, tolerated inconsistencies and maturity annotations. The results stem from synthetic workloads; confirming the benefits in industrial practice requires future work, e.g., a study with engineers and real edit histories.",
+      "published": "2026-12-22",
+      "authors": [
+        "Razieh Dehghani",
+        "Josua Eyl",
+        "Thomas Weber",
+        "Juxhin Abazi",
+        "Thomas Alexander Voelk",
+        "Osama Alhariri"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.37152v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2504.16397",
+      "title": "Compass: SLO-aware Query Planner for Compound AI Serving at Scale",
+      "abstract": "The rise of compound AI serving that integrates multiple operators in a pipeline enables end-user applications such as generative AI-powered meeting companions, autonomous driving, and immersive gaming. These workloads span diverse deployment spaces, from cloud-only queries to edge-assisted ones across infrastructure tiers, often including both within an application. Achieving high service goodput -- i.e., meeting service level objectives (SLOs) for pipeline latency, accuracy, and costs -- requires joint planning of operators' placement, configuration, and resource allocation. However, diverse SLOs, varying runtime environments (e.g., heterogeneous device speeds), and a large volume of queries competing for shared infrastructure explode the planning space, making real-time serving and cost-efficient deployment intractable with existing advances. This paper presents Compass, the first SLO-aware query planner that optimizes large-scale compound AI workloads across diverse deployment spaces. Compass decomposes the many-query, multi-SLO planning problem into tractable subproblems while preserving global decision quality, exploiting plan similarities within and across queries to slash the search steps. It further improves per-step efficiency with a plan profiler that performs selective profiling to achieve high-fidelity performance estimates at a fraction of the profiling cost. At runtime, Compass performs query-plan bipartite matching to maximize SLO goodput under resource contentions. Real-world evaluations show that Compass improves service goodput by 2.4--5.1x, reduces deployment costs by 3.8--4.5x, and accelerates planning by 4.2--10.5x, achieving service responsiveness within seconds and near-optimal decision quality.",
+      "published": "2026-12-22",
+      "authors": [
+        "Banruo Liu",
+        "Wei-Yu Lin",
+        "Minghao Fang",
+        "Yihan Jiang",
+        "Fan Lai"
+      ],
+      "categories": [
+        "cs.DB",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2504.16397",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2608.14593",
+      "title": "BC-DIR: Bandit-Controlled Deadline-Aware Incremental Redundancy for QUIC in V2X Networks",
+      "abstract": "Vehicle-to-Everything (V2X) communications require timely and reliable message delivery under highly dynamic wireless conditions. Existing approaches that integrate forward error correction (FEC) into QUIC rely mainly on proactive redundancy and fall back to retransmission once losses exceed the correction capability of the configured code, leading to inefficient recovery under burst loss and unnecessary overhead when network conditions are favorable. This paper presents a Bandit-Controlled Deadline-Aware Incremental Redundancy (BC-DIR) framework for QUIC-based V2X transport. BC-DIR combines rateless coding with a soft decoding deadline and a redundancy margin, enabling repair to be triggered within the available delivery budget while injecting additional repair symbols beyond the immediate deficit to improve recovery under burst loss. The underlying deadline-aware incremental redundancy (DIR) mechanism operates independently of the bandit controller, while the controller adapts the redundancy configuration online according to end-to-end feedback. We also develop a deadline-constrained reliability analysis under burst loss, showing that DIR can achieve a smaller expected terminal deficit than conventional retransmission under the derived condition. Monte Carlo simulations validate the analytical results. BC-DIR is implemented in a QUIC-based transport stack and evaluated in Veins/OMNeT++ under both congested urban V2X scenarios and stable network conditions. Experimental results show that, across different traffic congestion levels, BC-DIR achieves absolute completion-ratio gains of 10\\%--40\\% over benchmark schemes in congested V2X scenarios, while under favorable network conditions it maintains an overhead level close to native QUIC.",
+      "published": "2026-12-22",
+      "authors": [
+        "Weihao Liu",
+        "He Sun",
+        "Chen-Khong Tham"
+      ],
+      "categories": [
+        "cs.NI",
+        "cs.IT",
+        "math.IT"
+      ],
+      "url": "https://arxiv.org/abs/2608.14593",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2612.36329",
+      "title": "Bare-Metal Unikraft on the Raspberry Pi 5: A Comparison with Linux and KVM",
+      "abstract": "Unikernels on Arm are mostly evaluated inside a virtual machine, where a comparison with Linux mixes the effects of the unikernel with those of the virtual machine. We added a bare-metal platform for the Raspberry Pi 5 to Unikraft 0.21 and ran the same applications directly on the board's firmware, under KVM on the board's Linux, and as native Linux programs on the same board. The platform uses all four Cortex-A76 cores and 7 of the 8 GiB of RAM, and drives the Ethernet controller in the RP1 I/O chip with a driver of our own. With interrupt batching, packet-processing core, clocks and the client matched, seven network servers on bare metal answer 1.14-1.24x as many requests per second as native Linux on one connection and when reconnecting for every request, and 1.15-1.43x on eight connections; Unikraft under KVM reaches 0.37-0.75x. Two loads fall outside these ranges: Redis with 16-request pipelines (1.02x on bare metal, 0.51x under KVM) and HAProxy on eight connections, which its backend limits (0.99x and 0.98x). Reaching this comparison took five corrections: for Linux's default interrupt batching, a missing TCP PSH flag in lwIP's vectored writes, an Ethernet-controller state that makes native Linux slower after boot than after a bulk transmit, a dentry cache Unikraft lacks, and, for SQLite, the placement of memory in DRAM. With the heap spread over DRAM regions as Linux does, SQLite's speedtest1 is level with native Linux or slightly faster (0.981x the native time on bare metal, 0.993x under KVM). In our PSE51-oriented POSIX test, 39 of 60 items pass on bare metal after one fix to lib-musl, the same as under KVM; signal handlers, priority scheduling and priority-aware mutexes are missing.",
+      "published": "2026-12-22",
+      "authors": [
+        "Yutaka Matsubara"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.PF"
+      ],
+      "url": "https://arxiv.org/abs/2612.36329",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2604.17364",
+      "title": "Taming Equality Saturation by Synthesizing Reusable Strategies",
+      "abstract": "Equality Saturation (EqSat) compactly represents equivalent program variants in an e-graph and explores them through rewrite rules, exposing optimization opportunities overlooked by heuristic pass pipelines in conventional compilers. However, retaining these alternatives can cause exponential e-graph growth, incurring prohibitive runtime and memory overhead. Consequently, practical EqSat requires carefully engineered search control to orchestrate rewrite applications and constrain e-graph growth, which demands extensive manual effort. Large Language Models (LLMs) offer a promising way to automate this process, yet existing formulations typically optimize EqSat control separately for each input, causing domain-level optimization insights to be repeatedly rediscovered. Moreover, LLM-based EqSat search remains difficult because of the low-level controls, risky candidate evaluation, and weak refinement feedback exposed by existing systems. We present EggMind, which synthesizes reusable EqSat strategies offline for online reuse. EggMind introduces EqSatL, an executable structured representation of saturation strategies that exposes high-level decisions over rewrite interactions and simplification. Its synthesis process combines proof-derived structural feedback with tractability guidance to efficiently refine candidate strategies across representative program instances. The resulting strategies can be reused for unseen related programs without LLM calls. Evaluations show that EggMind consistently improves both solution quality and resource efficiency. Compared with unguided EqSat, it reduces expression cost by 54.5%, while achieving a $43.5\\times$ optimization runtime speedup and a 90.9% reduction in peak memory, on average. It also achieves a $5.4\\times$ average optimization speedup over an expert-designed strategy while matching or improving its solution quality.",
+      "published": "2026-12-22",
+      "authors": [
+        "Chenyun Yin",
+        "Youwei Xiao",
+        "Yuze Luo",
+        "Yuyang Zou",
+        "Yun Liang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA",
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2604.17364",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2404.07934",
+      "title": "Goal Recognition via Linear Programming",
+      "abstract": "Goal Recognition is the task by which an observer aims to discern the goals that correspond to plans that comply with the perceived behavior of subject agents given as a sequence of observations. Research on Goal Recognition as Planning encompasses reasoning about the model of a planning task, the observations, and the goals using planning techniques, resulting in very efficient recognition approaches. In this article, we design a novel recognition approach that relies on the Operator-Counting framework, propose new constraints, and analyze these constraints' properties both theoretically and empirically. The Operator-Counting framework is a technique that efficiently computes heuristic estimates of cost-to-goal using Integer/Linear Programming (IP/LP). Theoretically, we prove that the new constraints provide lower bounds on the cost of plans that comply with observations. We also provide an extensive empirical evaluation to assess how the new constraints improve the quality of the solutions, and we find that they are especially informative for deciding which goals are unlikely to be part of the solution. Our novel recognition approach has two pivotal advantages: first, it employs new IP/LP constraints for efficiently recognizing goals; second, the new IP/LP constraints improve the recognition of goals under both partial and noisy observability.",
+      "published": "2026-12-22",
+      "authors": [
+        "Felipe Meneguzzi",
+        "Luísa R. de A. Santos",
+        "Ramon Fraga Pereira",
+        "André G. Pereira"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2404.07934",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-138442",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "added": "2026-12-22",
+      "ransomware": "Unknown",
+      "desc": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145459",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "added": "2026-12-22",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup Improper Authorization Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146859",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab SQL Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155117",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-156833",
+      "score": 10.0,
+      "published": "2026-12-22",
+      "desc": "A weakness has been identified in D-Link DIR-882 4.0.1. This vulnerability affects the function stun_udp_conn_req_handle of the file /sbin/tr069 of the component TR-069 CWMP Client. Executing a manipulation can lead to stack-based buffer overflow. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156833",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2021-48010",
+      "score": 9.8,
+      "published": "2026-12-22",
+      "desc": "find-process 1.0.1 before 1.4.5 contains an OS command injection vulnerability in lib/find_process.js that allows attackers to execute shell commands through an unvalidated pid value. Attackers controlling the pid passed to find('pid', value) can inject shell metacharacters like semicolons, backticks or $() into the ps command to run commands with Node.js process privileges.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-48010",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156339",
+      "score": 9.1,
+      "published": "2026-12-22",
+      "desc": "A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5268_B20221104. This impacts the function setIPv6LanCfg.set_DhcpSParam in the library /lib/cste_modules/ipv6.so. Performing a manipulation of the argument interfacenameds results in stack-based buffer overflow. The attack can be initiated remotely. The exploit has been made public and could be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156339",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156354",
+      "score": 10.0,
+      "published": "2026-12-22",
+      "desc": "A flaw has been found in D-Link DCS-933L 1.14.11. This affects the function landap_change_idpassword of the component lanconfig. This manipulation causes os command injection. The attack can be initiated remotely. The exploit has been published and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156354",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156254",
+      "score": 9.1,
+      "published": "2026-12-22",
+      "desc": "A weakness has been identified in Linksys Velop LN1100 1.0.9.216616. This affects the function ExecSysCommand of the component JNAP Diagnostics. This manipulation of the argument cmd/param causes os command injection. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156254",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156901",
+      "score": 10.0,
+      "published": "2026-12-22",
+      "desc": "A weakness has been identified in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156901",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-157866",
+      "score": 9.8,
+      "published": "2026-12-22",
+      "desc": "LibVNCServer through 0.9.15 contains a heap-based buffer overflow in the Tight encoder that allows connected VNC clients to read and write past buffer bounds via an inconsistent pixel format. Attackers can send SetPixelFormat with 8 or 16 bits per pixel and depth 24, select Tight or TightPNG encoding, and request framebuffer updates to leak heap memory, crash the server, or execute code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157866",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156546",
+      "score": 9.9,
+      "published": "2026-12-22",
+      "desc": "A flaw was found in the OpenStack meta-operator. The operator reconciles its namespaced OpenStack custom resource from any namespace on the cluster and identifies the single authoritative instance by resource name alone, without considering the namespace it lives in. An authenticated user who holds only the standard edit or admin role in one project can create a matching resource there and cause t",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156546",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-156911",
+      "score": 10.0,
+      "published": "2026-12-22",
+      "desc": "A vulnerability was found in Edimax BR-6428nS 1.16. This impacts the function formUpload of the file /bin/webs of the component Web Server. The manipulation of the argument binary results in improper verification of cryptographic signature. The attack may be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respo",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156911",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-157914",
+      "score": 9.8,
+      "published": "2026-12-22",
+      "desc": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach the cfadmin schedule action before password checks. Attackers can call Admin.cfc invoke with any password to create a scheduled task that writes attacker-controlled .cfm files under the web root, then request them to execute code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157914",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "date": "Tue, 22 Dec 2026 23:12:41",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "date": "Tue, 22 Dec 2026 23:01:20",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "date": "Tue, 22 Dec 2026 20:23:38",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "date": "Tue, 22 Dec 2026 17:31:04",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "date": "Tue, 22 Dec 2026 17:30:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客六天打瘫美国17个州的失业系统，这事离我们并不远",
+      "url": "https://www.anquanke.com/post/id/316675",
+      "date": "2026-12-16 18:30:05",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "170 万本护照躺在泄露数据里：樟宜机场栽在一次云端「辅助系统」上",
+      "url": "https://www.anquanke.com/post/id/316672",
+      "date": "2026-12-16 18:26:36",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：算力之外，谁掌握着AI的另一张底牌？",
+      "url": "https://www.anquanke.com/post/id/316665",
+      "date": "2026-12-16 18:05:46",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AITM、BATM、AI安全网关协同，瑞数信息为企业AI安全筑起“防护墙”",
+      "url": "https://www.anquanke.com/post/id/316668",
+      "date": "2026-12-16 18:05:31",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "底层模型备过案就安全了？公安部通报：200余款AI服务连等保都没做",
+      "url": "https://www.anquanke.com/post/id/316660",
+      "date": "2026-12-14 13:26:48",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "date": "Mon, 21 Dec 2026 23:05:56",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
