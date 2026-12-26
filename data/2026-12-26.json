@@ -1,0 +1,533 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T12:08:18+08:00",
+  "papers": [
+    {
+      "id": "2612.39747v1",
+      "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+      "abstract": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases. The four audited releases from one provider (BCCC) all carry a fault of the NTLFlowLyzer flow meter, also reported in concurrent work: when a flow direction holds a single packet, its inter-arrival-time statistics contain that packet's absolute Unix time. This affects 38-75% of flows. Re-extracting a day of CIC-IDS2017 from packets reproduces the leak, and patching only this fault removes it. On identical splits with leaky and fixed features, the leak distorts results in both directions. At a 1% false-positive rate, XGBoost's detection of unseen attacks rises from 13.7% to 58.6% on one release and falls from 93.7% to 23.6% on another. The sign depends on when the held-out attacks were captured, and one release is almost unaffected, so leaky results cannot be corrected afterwards. On our main testbed, tree ensembles exploit the leak under every input transform we tried, and neural models only under a quantile transform. Fixing the leak does not remove the capture schedule: benign traffic recorded during attacks remains distinguishable in four of the six releases, and detectors exploit this in two. We contribute a leak checker, a reporting checklist and a leak-free unseen-attack baseline for the testbed.",
+      "published": "2026-12-23",
+      "authors": [
+        "Kamrul Hasan"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.39747v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.40619v1",
+      "title": "From Security to Safety: Towards Non-Adversarial Risks of AI Agents",
+      "abstract": "As AI agents increasingly enter production workflows and take autonomous actions, ensuring their safe and reliable operation becomes critical for real-world deployment. While existing research has extensively studied adversarial threats in Agent Security, Agent Safety risks arising in non-adversarial settings remain insufficiently clarified and explored. To bridge this gap, we clearly clarify Agent Safety risks as non-adversarial risks: harms caused by agents autonomously taking unsafe actions under benign user intent and without third-party attackers. Building on this clarification, we introduce risk models to capture the causal pathways from risk triggers through inherent agent failures to unsafe actions, and propose a unified framework for organizing these models. We further develop a three-stage risk task generation pipeline that translates abstract risk models into high-quality executable tasks, and use it to construct the scalable NARA-Bench, the first risk-model-driven benchmark for non-adversarial risks of AI agents, which comprises 1,800 executable risky tasks spanning 6 risk models, 12 scenario scopes, 45 tools, and 7 risk-outcome categories, enabling end-to-end, high-fidelity evaluation of Agent Safety. Systematic evaluations show that current agents remain susceptible to severe and diverse risky behaviors even in benign environments. Our findings reveal substantial non-adversarial safety challenges and provide a foundation for evaluating and improving the reliability of agents in real-world deployment.",
+      "published": "2026-12-23",
+      "authors": [
+        "Yukun Chen",
+        "Jiayuan Li",
+        "Yige Liu",
+        "Sheng Hang",
+        "Chao Feng",
+        "Peiyang Li"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.40619v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.40648v1",
+      "title": "Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth",
+      "abstract": "System-level AI agents shipped on mainstream smartphones in 2026. These agents read the screen, inspect notifications, access the clipboard, and inject touch and text input across apps. Unlike standalone chatbots, they wire probabilistic language and vision-language models directly to privileged OS actuators on devices that hold personal messages, authentication codes, and financial accounts. We evaluate mainstream commercial deployments, including Huawei Celia (Xiaoyi), Doubao Phone Assistant, Step Amoo, Apple Siri AI, Google Gemini Screen Automation and other mainstream products, through reverse engineering and device testing. Prompt injection is only one piece of a wider systems problem. Exposed local components, unauthenticated inter-process communication (IPC), plaintext shadow logs, UI race windows (GUI-TOCTOU), and broken multi-tenant cloud isolation all create practical attack paths. When an attacker hijacks the natural-language control loop, the agent executes privileged cross-app actions on their behalf (Remote AI Execution, or RAIE) instead of chaining multiple bugs to achieve code exploit. We abstract a reference architecture with four trust boundaries (B1-B4) and five security objectives (T1-T5), organize seven attack scenarios from our evaluations, prior studies, and architectural analysis, and distill seven engineering defenses spanning least-privilege authorization, randomized provenance delimiters, hardware isolation, and anonymous cloud metering.",
+      "published": "2026-12-24",
+      "authors": [
+        "Li Shi",
+        "Shipei Qu",
+        "Xuangan Xiao",
+        "Chen Lu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.40648v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.41413v1",
+      "title": "A Privacy-Preserving Framework using Non-Interactive Proofs of Knowledge for End-to-End Secure Authentication in Open Banking",
+      "abstract": "Open Banking exposes customer-permissioned accounts to licensed third parties through application programming interfaces (APIs), yet customers often authenticate with stored passwords or bearer artifacts that impersonate their holder when stolen. NIPoK-SE is a privacy-preserving framework that removes this class of credential: the customer proves knowledge of a long-term secret with a Schnorr non-interactive proof of knowledge (NIPoK) over edwards25519, and the bank stores only the public key, so, under the discrete-logarithm assumption in the random oracle model, a credential-database leak yields no impersonation capability. By design, the witness stays in a sealed software wallet (authenticated encryption with an off-heap key; client device assumed uncompromised), and the Fiat-Shamir challenge binds every proof to a one-time nonce, the server's Transport Layer Security endpoint, and both identities. A Security Envelope integrates the proof into the OAuth 2.0 flow with pushed authorization requests, proof keys for code exchange, signed responses, and certificate-bound tokens. Formal assurance spans three tiers: the $Σ$-protocol core is machine-checked in EasyCrypt, the composed authentication step is bounded in CryptoVerif, and all seven end-to-end ProVerif queries hold; the models omit the prover identifier. On one workstation, verification takes 67.2 $μ$s, within 5% of an Ed25519 check, in a 96-byte payload ${\\approx}35\\times$ smaller than a post-quantum baseline. Over six replicate blocks, NIPoK-SE serves 83-87 journeys/s at the testbed limit, like the application-layer signature baselines, and 1.2-4.6 times password login, depending on its Argon2id parameters, with median 99th-percentile latency below 120 ms across the 30-60% operating band, without emulated wide-area delay.",
+      "published": "2026-12-24",
+      "authors": [
+        "Dong Bui-Huu",
+        "Thang Trinh-Cao",
+        "Vinh Pham-An",
+        "Tan Le-Nhat",
+        "Khuong Nguyen-An"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.41413v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.40493v1",
+      "title": "LatentAttack: A Black-Box Framework for Audio Watermark Removal in Neural Codec Latent Spaces",
+      "abstract": "Audio watermarking, now widely used to label and trace AI-generated speech, faces a threat that has gradually shifted from signal-level distortion to neural re-synthesis. To withstand re-synthesis, a growing number of schemes couple the watermark to the latent space of a neural audio codec, thereby exposing a more accessible attack direction. We propose LatentAttack, a watermark removal framework built on a neural audio codec. A generator trained on pairs of clean and watermarked speech produced with the watermark embedder predicts the watermark residual in the latent space of the codec, and the residual is subtracted before decoding. In a black-box setting without access to the detector, LatentAttack removes seven publicly released state-of-the-art watermarks while keeping speech quality and content preservation competitive with existing intentional removal attacks. We call on designers of future watermarks to include this attack in their security evaluation to ensure the reliability of their schemes in real-world deployment. Code and demos are available at https://latentattack.github.io/latentattack-demo/.",
+      "published": "2026-12-24",
+      "authors": [
+        "Xincong Zhong",
+        "Shengyao Wang",
+        "Lingfeng Yao",
+        "Yihang Bao",
+        "Miao Pan",
+        "Jiang Liu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.SD"
+      ],
+      "url": "https://arxiv.org/abs/2612.40493v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.40402v1",
+      "title": "TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM Report",
+      "abstract": "Ransomware and credential-stealing malware leave their most useful evidence in RAM: injected code, the ciphers they load, live keys and session tokens. Existing tools each answer one part of the question, and large language models (LLMs) that could write the incident report are both prone to unsupported claims and exposed to prompt injection through the evidence itself. We present TriageGuard, a pipeline that takes a Windows or Linux memory image, extracts processes and injected code with Volatility 3, identifies ciphers with a Dempster-Shafer confidence, tests every RSA key against NIST SP 800-57, recovers live AES, ChaCha20 and RSA private keys, decodes tokens, and fuses the evidence into a risk score whose every input is cited. An LLM writes the report from the numbered findings only; four defences (sanitising, spotlighting, a citation check and a rule-based cross-check) gate what reaches the reader. On 14 public and self-built images the pipeline separates a clean baseline (risk 28) from compromised hosts (60 to 97), rebuilds four RSA-2048 private keys from a WannaCry image, and passes all 12 ground-truth checks on a VM with planted keys. A benchmark of 50 processes identifies the cipher in use 45/45 times. Against 15 injection attacks, including adaptive ones, 2/90 succeed undefended and 0/90 defended, and none reaches a reader unflagged. All 14 LLM reports pass validation with 90 to 100% of claims cited and the stated risk equal to the computed one.",
+      "published": "2026-12-24",
+      "authors": [
+        "Sagnik Basu",
+        "Arjun Mittal"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.40402v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.40349v1",
+      "title": "Graphs Gossip: Structural Privacy Leakage in Federated Graph Neural Networks",
+      "abstract": "Federated Graph Neural Networks (FedGNNs) have emerged as a promising paradigm for enabling collaborative graph learning across decentralised data sources without directly exposing raw data. While significant efforts have been devoted to improving their utility and incorporating standard privacy-preserving techniques, we argue that a deeper, structural sensitive privacy is emerging induced by the interplay between GNN-specific characteristics (e.g., message passing, structural dependencies, homogeneity, heterogeneity) and the federated scenarios. In this paper, we highlight a underexplored dimension of privacy risks in FedGNNs, focusing on how the GNN-specific characteristics can inadvertently leak sensitive structural and semantic information. We first analyse how GNN-specific characteristics manifest in federated graph learning. Then, we discuss the new attack surfaces and privacy issues introduced by the evolution of GNN-specific characteristics in FedGNNs under various federated settings. Finally, we review existing defense strategies on privacy-preserving in FedGNNs and discuss open challenges and future research directions.",
+      "published": "2026-12-24",
+      "authors": [
+        "Guizhen Yang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.40349v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.39922v1",
+      "title": "Differential Privacy for Antennas (DPA): A Physical Layer Privacy Metric for Secure Communication",
+      "abstract": "Physical layer security (PLS) exploits the characteristics of wireless propagation and antennas to provide security at the waveform level. This work addresses transmitted symbol privacy, namely an eavesdropper's ability to distinguish between transmitted symbols. Existing PLS techniques are assessed via metrics such as bit error rate (BER), secrecy capacity, mutual information leakage, and physical layer randomness (PLR). While these characterize reliability, secrecy, leakage and statistical randomness, they do not quantify symbol distinguishability at an eavesdropper. Differential privacy (DP) provides measurable privacy guarantees by limiting how much an observer can infer about an input from its output, and has been successfully used in statistical data release and machine learning. We therefore introduce DP as a novel privacy metric for directional modulation (DM) based PLS systems. Modeling the eavesdropper channel as a binary symmetric channel (BSC), we derive a closed-form relationship between the privacy budget and eavesdropper BER and study its analytical properties. Perfect differential privacy is achieved if and only if BER equals 0.5, challenging the common practice of reading a high eavesdropper BER as strong security without considering its proximity to 0.5. To bridge theoretical privacy with practical cryptographic security, physical layer randomness is further employed to derive DP bounds. Results based on NIST statistical randomness testing (STS) show that only BER values in the interval [0.49, 0.51] satisfy all randomness requirements, yielding an equivalent DP budget, i.e., an eavesdropper advantage of 1% over random guessing, or a normalized worst-case distinguishability of 2% from Eve's perspective. Finally, simulation and experimental results suggest that several high BER DM techniques reported in the literature correspond to weaker privacy guarantees.",
+      "published": "2026-12-23",
+      "authors": [
+        "Omar Ansari",
+        "Muhammad Naveed Aman"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.39922v1",
+      "source": "arXiv",
+      "score": 11
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.41375v1",
+      "title": "Compressed Planning for In-Place Interval Relocation: Unit Write Amplification and Bounded-Scratch Parallelism",
+      "abstract": "Relocating overlapping intervals in place requires linear payload movement, but planning a parallel relocation need not incur a corresponding unit-by-unit dependency analysis. Direct traversal performs volume-proportional work and follows sequential dependency chains, whereas conventional pointer jumping exchanges these long chains for repeated parallel accesses to volume-sized metadata. We present a compressed planner for arbitrary lists of contiguous buffer relocations with overlapping source and destination layouts. It retains the minimum logical write amplification of 1.0 attained by classical cycle execution, while constructing an address-executable representation without enumerating individual transfer units. For R input moves of maximum length L, adapting accelerated interval-exchange induction gives a plan of size P = O(R^2 log(1+L)) in O(R log(1+R)+P) time. The plan supports access to any dependency-path position in O(R log(1+L)) time. Virtual edges allow the same representation to describe both open paths and closed cycles. Staging Q boundary values for V moved units gives amplification 1+Q/V. Given scratch and amplification limits, we determine the minimum possible maximum segment length in a one-round boundary-staging model in O(P log(1+C_*)) time, where C_* is the longest real component, and locate individual cut addresses without traversing the preceding edges. A threaded many-core memory model separates the work, span, and memory-transaction costs of the alternative planning methods, showing how compressed preparation removes volume-sized dependency metadata and its repeated accesses without eliminating the necessary payload movement.",
+      "published": "2026-12-24",
+      "authors": [
+        "Naoki Shibata"
+      ],
+      "categories": [
+        "cs.DS",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.41375v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.41320v1",
+      "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+      "abstract": "Autonomous coding agents are typically evaluated by whether they ultimately produce a patch that resolves a software issue. Yet an agent may reach an intermediate state that is neither a complete failure nor a correct solution: its edit can fix the requested behavior while introducing regressions in functionality that previously worked. We study recovery from such states through Patch-Conditioned Regression Recovery (PCRR), where an agent must repair the introduced regression without undoing the target fix already achieved. We introduce Repair-the-Repair, a benchmark of 67 behaviorally verified partial-success states spanning 43 SWE-bench issues, constructed from naturally occurring coding-agent outputs and execution trajectories. Across three model families and two recovery conditions, complete recovery remains difficult, with Recovery@1 ranging from only 11.9% to 23.9%. Recovery failures are also structured: models more often preserve the target fix while leaving the regression unresolved than repair the regression at the cost of losing the fix. Explicitly exposing the two recovery obligations consistently increases regression repair, but its effect on target preservation and complete recovery is model dependent. Finally, 14 issues contain multiple verified PCRR states, enabling controlled analysis of candidate-state dependence. Recovery outcomes frequently differ across states for the same issue, and behavioral divergence remains even after restricting analysis to applicable recovery edits. These results show that post-action recoverability depends not only on the software issue but also on the intermediate state created by the agent, motivating agent resilience as a complementary dimension of coding-agent evaluation.",
+      "published": "2026-12-24",
+      "authors": [
+        "Lang Hong Nguyet Anh",
+        "Ho Viet Duc Luong"
+      ],
+      "categories": [
+        "cs.SE",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.41320v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2411.00744",
+      "title": "CARROT: A Learned Cost-Constrained Retrieval Optimization System for RAG",
+      "abstract": "Large Language Models (LLMs) have demonstrated impressive ability in generation and reasoning tasks but struggle with handling up-to-date knowledge, leading to inaccuracies or hallucinations. Retrieval-Augmented Generation (RAG) mitigates this by retrieving and incorporating external knowledge into input prompts. In particular, due to LLMs' context window limitations and long-context hallucinations, only the most relevant \"chunks\" are retrieved. However, current RAG systems face three key challenges: (1) chunks are often retrieved independently without considering their relationships, such as redundancy and ordering; (2) the utility of chunks is non-monotonic, as adding more chunks can degrade quality; and (3) retrieval strategies fail to adapt to the unique characteristics of different queries. To overcome these challenges, we design a cost-constrained retrieval optimization framework for RAG. We adopt a Monte Carlo Tree Search (MCTS) based strategy to find the optimal chunk combination order, which considers the chunks' correlations. In addition, to address the non-monotonicity of chunk utility, instead of treating budget exhaustion as the termination condition, we design a utility computation strategy to identify the optimal chunk combination without necessarily exhausting the budget. Furthermore, we propose a configuration agent that predicts optimal configurations for each query domain, improving our framework's adaptability and efficiency. Experimental results demonstrate up to a 30% improvement over baseline models, highlighting the framework's effectiveness, scalability, and suitability. Our source code has been released at https://github.com/wang0702/CARROT.",
+      "published": "2026-12-24",
+      "authors": [
+        "Ziting Wang",
+        "Haitao Yuan",
+        "Wei Dong",
+        "Gao Cong",
+        "Feifei Li"
+      ],
+      "categories": [
+        "cs.DB",
+        "cs.CL",
+        "cs.IR"
+      ],
+      "url": "https://arxiv.org/abs/2411.00744",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2509.10001",
+      "title": "Service Function Chaining Architecture for Multi-hop Split Inference",
+      "abstract": "Service Function Chaining (SFC) ensures traffic follows a predefined sequence of service functions, enabling dynamic and efficient network services. Inspired by this, we propose an SFC-based architecture for Multi-hop Split Inference (MSI), where split sub-models are interpreted as service functions and their composition forms a service chain representing the global model. This architecture dynamically establishes communication paths for sub-models, ensuring efficient and adaptive execution. We design Neural Service Functions (NSFs) to execute sub-models as transparent TCP proxies and integrate them with Software Defined Networking (SDN), Segment Routing over IPv6 (SRv6), and the extended Berkeley Packet Filter (eBPF)-based SFC proxy. This integration enables efficient inference over dynamic routing while maintaining compatibility with existing applications. Through evaluations using well-known image recognition models and datasets, we show that the proposed architecture is feasible for MSI, particularly for latency-sensitive inference with small batch sizes, and supports dynamic path reconfiguration to adapt to changing network conditions.",
+      "published": "2026-12-24",
+      "authors": [
+        "Takanori Hara",
+        "Masahiro Sasabe"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2509.10001",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2612.40458",
+      "title": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+      "abstract": "We present Rivus, a distributed KV caching framework that serves remote CPU KV cache at near-GPU speed. Rivus achieves this through a sophisticated data plane with three key capabilities: (1) eliminating RDMA transfer fragmentation caused by PagedAttention, (2) overlapping layer-wise remote transfers with prefill computation, and (3) minimizing interference with GPU forward execution. Consequently, when the entire KV cache resides in remote CPU memory instead of local GPU HBM, Rivus achieves 95.4-99.7% of local-GPU performance across 16K-128K prefixes and 2K-8K extends (66.7-98.5% cache hit rate). To sustain this data plane across a cluster, where a single node can handle many concurrent transfers (KV load/offload, prefill-to-decode), Rivus schedules them within the compute overlap window at the minimum bandwidth required to complete on time, and adapts the control plane to support such transfers. Evaluated across frontier models (GLM-5.3, DeepSeek-V4-Pro, Llama 4 Maverick) and representative workloads, Rivus achieves up to 19.9x lower time-to-first-token (TTFT) and up to 3.13x higher prefill-heavy throughput at matched TTFT than three baselines (Mooncake, LMCache, FlexKV).",
+      "published": "2026-12-24",
+      "authors": [
+        "Zhuoran Zhu",
+        "Hao Lin",
+        "Yida Wang",
+        "Yiming Zhou",
+        "Quanlu Zhang",
+        "Xiuhong Li"
+      ],
+      "categories": [
+        "cs.DC",
+        "cs.LG",
+        "cs.OS"
+      ],
+      "url": "https://arxiv.org/abs/2612.40458",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2612.19429",
+      "title": "GLAM: Graph Language for Algebraic Manipulation",
+      "abstract": "Graphs are widely used across many domains, yet modern graph analytics libraries and DSLs often force a tradeoff between code complexity and performance. This tradeoff stems from the difficulty of expressing graph algorithms declaratively without sacrificing performance. We introduce GLAM, a declarative DSL for graph algorithms built around simple control-flow constructs and einsums. GLAM implements three novel graph algorithm optimizations as compiler transformations: active sets, push-pull, and $Δ$-stepping, and shows that they can be applied across algorithms. In our evaluation, GLAM uses 5.5$\\times$ fewer lines of code while achieving performance competitive with state-of-the-art graph analytics kernels.",
+      "published": "2026-12-24",
+      "authors": [
+        "Joel Mathew Cherian",
+        "Tarun Devi",
+        "Willow Ahrens"
+      ],
+      "categories": [
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2612.19429",
+      "source": "arXiv(OAI)",
+      "score": 0
+    },
+    {
+      "id": "2403.07721",
+      "title": "Visual Decoding and Reconstruction via EEG Embeddings with Guided Diffusion",
+      "abstract": "How to decode human vision through neural signals has long attracted interest in neuroscience and machine learning. Modern contrastive learning and generative models have improved the performance of visual decoding and reconstruction based on functional Magnetic Resonance Imaging (fMRI). However, the high cost and low temporal resolution of fMRI limit its applications in brain-computer interfaces (BCIs), prompting a strong need for visual decoding based on electroencephalography (EEG). In this study, we present an end-to-end EEG-based zero-shot visual reconstruction framework, consisting of a tailored brain encoder, called the Adaptive Thinking Mapper (ATM), which projects neural signals from different sources into the same subspace as the CLIP embedding, and a two-stage multi-pipe EEG-to-image generation strategy. In Stage I, EEG is embedded to align with the high-level CLIP embedding, and then the prior diffusion model refines the EEG embedding into image priors. A blurry image is also decoded from EEG to preserve low-level features. In Stage II, we feed the high-level CLIP embedding, the blurry image, and optionally a caption decoded from the EEG latent into a pre-trained diffusion model. Furthermore, we analyzed the impacts of different time windows and brain regions on decoding and reconstruction. The versatility of our framework is demonstrated on magnetoencephalography (MEG) data. The experimental results indicate that our EEG-based zero-shot framework achieves state-of-the-art performance in classification, retrieval and reconstruction, highlighting the portability, low cost, and high temporal resolution of EEG, enabling a wide range of BCI applications. Our code is available at https://github.com/ncclab-sustech/EEG_Image_decode.",
+      "published": "2026-12-24",
+      "authors": [
+        "Dongyang Li",
+        "Chen Wei",
+        "Shiying Li",
+        "Jiachen Zou",
+        "Haoyang Qin",
+        "Quanying Liu"
+      ],
+      "categories": [
+        "cs.HC",
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "url": "https://arxiv.org/abs/2403.07721",
+      "source": "arXiv(OAI)",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-138442",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "added": "2026-12-22",
+      "ransomware": "Unknown",
+      "desc": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145459",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "added": "2026-12-22",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup Improper Authorization Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-160086",
+      "score": 9.1,
+      "published": "2026-12-26",
+      "desc": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass vulnerability in the proxy outpost's nginx forward-auth handler that lets requests skip session checks. Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read an",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160086",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-160090",
+      "score": 9.1,
+      "published": "2026-12-26",
+      "desc": "OCO-Server before 1.3.0 contains an incorrect authorization vulnerability in CoreLogic::createDeploymentRule() and editDeploymentRule() that checks only group write permission, not per-computer deploy permission. Authenticated users with group write rights can create deployment rules installing packages on unauthorized computers, running commands as root or SYSTEM on managed systems.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160090",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-160093",
+      "score": 9.1,
+      "published": "2026-12-26",
+      "desc": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class defaultdata_Otp that allows unauthenticated attackers to forge email login codes for any account. Attackers holding the public Parse application ID can write a chosen code via the Parse REST API, then call AuthLoginAsMail to obtain the victim's session token.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160093",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "date": "Sat, 26 Dec 2026 03:40:54",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "date": "Fri, 25 Dec 2026 23:58:52",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "date": "Fri, 25 Dec 2026 22:49:21",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "date": "Fri, 25 Dec 2026 21:23:47",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "date": "Fri, 25 Dec 2026 15:31:01",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "两小时迭代7个版本，AI把供应链攻击做成流水线",
+      "url": "https://www.anquanke.com/post/id/316704",
+      "date": "2026-12-24 11:20:13",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "1400万客户信息泄露后，澳洲最大超市线上业务停摆到2027年",
+      "url": "https://www.anquanke.com/post/id/316701",
+      "date": "2026-12-24 11:14:15",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI智能体技能投毒：财富500强员工让AI自己下载了攻击者的包",
+      "url": "https://www.anquanke.com/post/id/316698",
+      "date": "2026-12-24 11:10:34",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "13家券商被黑，香港证监会点名微软IIS",
+      "url": "https://www.anquanke.com/post/id/316695",
+      "date": "2026-12-24 11:07:49",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "装个AI技能，浏览器密码和钱包全被偷",
+      "url": "https://www.anquanke.com/post/id/316692",
+      "date": "2026-12-24 11:03:23",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "date": "Mon, 21 Dec 2026 23:05:56",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
