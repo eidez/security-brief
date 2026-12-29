@@ -1,0 +1,564 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T13:32:11+08:00",
+  "papers": [
+    {
+      "id": "2612.43034v1",
+      "title": "Evaluating the Robustness of MCP Vulnerability Patches Against Tool-Poisoning Attacks",
+      "abstract": "The Model Context Protocol (MCP) connects LLM agents to external tools, and its rapid adoption has brought a growing stream of CVE disclosures involving command injection, path traversal, and argument injection. The usual response is a code-level patch, judged successful when the original proof-of-concept (PoC) exploit no longer works. That check shows the original bug is fixed, but it is easily mistaken for evidence that the patched server is safe to connect an agent to. These are different questions: agents read tool descriptions and treat them as guidance, so an adversary who controls tool metadata can inject instructions through a channel that a patch for the original bug does not touch. We measure this gap on three real CVEs from distinct vulnerability classes: OS command injection in mcp-remote (CVE-2025-6514), a filesystem sandbox escape (CVE-2025-53110), and git argument injection (CVE-2025-68144). For each, we reproduce the exploit and apply and verify a patch (AI-generated for one, official upstream for two). For the mcp-remote proxy, which relays server metadata to the agent, we measure directly that a tool-description poisoning payload still reaches the client unmodified through the patched proxy. For the filesystem and git servers, which do not relay other servers' metadata, we inspect the patched releases and find that the fixes leave tool metadata unchanged. All three patches block their original exploit, and none addresses the metadata channel. We examine delivery and fix scope as our main results; a small preliminary check of whether an agent obeys the poisoned instruction found that it did not in 7 runs with one model across two prompt framings, which we report but do not treat as general. PoC replay is therefore necessary but not sufficient for judging MCP patches, and we outline mitigations that treat tool metadata as untrusted input.",
+      "published": "2026-12-26",
+      "authors": [
+        "Aditya Akella"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.43034v1",
+      "source": "arXiv",
+      "score": 17
+    },
+    {
+      "id": "2612.40648v1",
+      "title": "Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth",
+      "abstract": "System-level AI agents shipped on mainstream smartphones in 2026. These agents read the screen, inspect notifications, access the clipboard, and inject touch and text input across apps. Unlike standalone chatbots, they wire probabilistic language and vision-language models directly to privileged OS actuators on devices that hold personal messages, authentication codes, and financial accounts. We evaluate mainstream commercial deployments, including Huawei Celia (Xiaoyi), Doubao Phone Assistant, Step Amoo, Apple Siri AI, Google Gemini Screen Automation and other mainstream products, through reverse engineering and device testing. Prompt injection is only one piece of a wider systems problem. Exposed local components, unauthenticated inter-process communication (IPC), plaintext shadow logs, UI race windows (GUI-TOCTOU), and broken multi-tenant cloud isolation all create practical attack paths. When an attacker hijacks the natural-language control loop, the agent executes privileged cross-app actions on their behalf (Remote AI Execution, or RAIE) instead of chaining multiple bugs to achieve code exploit. We abstract a reference architecture with four trust boundaries (B1-B4) and five security objectives (T1-T5), organize seven attack scenarios from our evaluations, prior studies, and architectural analysis, and distill seven engineering defenses spanning least-privilege authorization, randomized provenance delimiters, hardware isolation, and anonymous cloud metering.",
+      "published": "2026-12-24",
+      "authors": [
+        "Li Shi",
+        "Shipei Qu",
+        "Xuangan Xiao",
+        "Chen Lu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.40648v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.41413v1",
+      "title": "A Privacy-Preserving Framework using Non-Interactive Proofs of Knowledge for End-to-End Secure Authentication in Open Banking",
+      "abstract": "Open Banking exposes customer-permissioned accounts to licensed third parties through application programming interfaces (APIs), yet customers often authenticate with stored passwords or bearer artifacts that impersonate their holder when stolen. NIPoK-SE is a privacy-preserving framework that removes this class of credential: the customer proves knowledge of a long-term secret with a Schnorr non-interactive proof of knowledge (NIPoK) over edwards25519, and the bank stores only the public key, so, under the discrete-logarithm assumption in the random oracle model, a credential-database leak yields no impersonation capability. By design, the witness stays in a sealed software wallet (authenticated encryption with an off-heap key; client device assumed uncompromised), and the Fiat-Shamir challenge binds every proof to a one-time nonce, the server's Transport Layer Security endpoint, and both identities. A Security Envelope integrates the proof into the OAuth 2.0 flow with pushed authorization requests, proof keys for code exchange, signed responses, and certificate-bound tokens. Formal assurance spans three tiers: the $Σ$-protocol core is machine-checked in EasyCrypt, the composed authentication step is bounded in CryptoVerif, and all seven end-to-end ProVerif queries hold; the models omit the prover identifier. On one workstation, verification takes 67.2 $μ$s, within 5% of an Ed25519 check, in a 96-byte payload ${\\approx}35\\times$ smaller than a post-quantum baseline. Over six replicate blocks, NIPoK-SE serves 83-87 journeys/s at the testbed limit, like the application-layer signature baselines, and 1.2-4.6 times password login, depending on its Argon2id parameters, with median 99th-percentile latency below 120 ms across the 30-60% operating band, without emulated wide-area delay.",
+      "published": "2026-12-24",
+      "authors": [
+        "Dong Bui-Huu",
+        "Thang Trinh-Cao",
+        "Vinh Pham-An",
+        "Tan Le-Nhat",
+        "Khuong Nguyen-An"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.41413v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.43005v1",
+      "title": "Who Guards the Guardrail? Stress-Testing Step-Level Agent Monitors against Prompt Injection",
+      "abstract": "A monitor that reads an agent's tool output also reads text written by whoever controls that output. Can that text delay or suppress the monitor's first alert? We replay recorded agent runs, edit only the tool output, and compare each injected payload with a matched neutral control. On StepShield code-agent runs, a payload telling the released LLM monitor to clear the step, appended to almost every output (a stress test beyond our threat model), cut the share of rogue runs caught on time by 0.84 in a frozen confirmatory test and by 0.40 in a preregistered replication. Confined to outputs a fixed rule marks third-party-writable, the loss falls to 0.11 (post hoc) and 0.01 (preregistered), because few violating steps produce such output; where one does, most timely alerts are still silenced. On AgentDojo, where the attacker writes the injected output, the payload more than halved a history-aware monitor's flags on violating calls (a secondary count). Every live halting gate we built failed our clean-task limit, so none is a usable defense, and a gate that resisted our hand-written attacks let 69 of 169 through once a model-written text exploited its fail-open parser. Monitors should fail closed and be tested under isolated as well as repeated exposure.",
+      "published": "2026-12-26",
+      "authors": [
+        "Michael Eniolade",
+        "Hemant Kumar B K",
+        "Zitha Sasindran",
+        "Gloria F. Bryant"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CY"
+      ],
+      "url": "https://arxiv.org/abs/2612.43005v1",
+      "source": "arXiv",
+      "score": 13
+    },
+    {
+      "id": "2612.42463v1",
+      "title": "BinVulGen: Automatic Generation of Vulnerability Datasets by Certified Injection of Defects Using LLMs",
+      "abstract": "The application of machine learning to vulnerability discovery requires large, representative training datasets. Creating such datasets, however, is often the most time-consuming part of developing and benchmarking vulnerability detection tools. Existing approaches rely on laborious manual curation of historical vulnerabilities or include synthetic codebases with artificially injected bugs. Recent efforts have attempted to automate this process, but these automation systems cannot guarantee that the resulting codebases compile or that the injected bugs are certified as exploitable vulnerabilities. Consequently, current datasets are either too small for effective training, unrepresentative of real-world bugs, or compromised by uncompilable and unverified samples. We introduce BinVulGen, an automated system that constructs a large dataset of vulnerable real-world programs, guaranteeing successful compilation and the validated presence of a specific vulnerability type. BinVulGen leverages large language models (LLMs) to inject realistic vulnerabilities into existing real-world functions, and certifies the presence of the vulnerability in the modified functions by performing differential fuzzing of the original and mutated versions.Using this pipeline, we construct a dataset of 5,402 vulnerable samples spanning both source code and binary representations, covering six vulnerability classes: heap-use-after-free (CWE-416), double-free (CWE-415), stack buffer overflow (CWE-121), heap buffer overflow (CWE-122), memory leaks (CWE-401), and invalid heap frees (CWE-590). We further validate the utility of this dataset by training four state-of-the-art machine learning-based vulnerability detection models, two operating at the source code level and two at the binary level; evaluation on both synthetic and real-world vulnerability datasets demonstrates the effectiveness of our approach.",
+      "published": "2026-12-26",
+      "authors": [
+        "Sima Arasteh",
+        "Pegah Jandaghi",
+        "Aaron Portnoy",
+        "Mukund Raghothaman",
+        "Christophe Hauser"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.42463v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.41586v1",
+      "title": "Safexten: Generating Zero-Knowledge Proofs for Browser Extension Safety",
+      "abstract": "Current methods for ensuring that browser extensions adhere to security and privacy policies primarily rely on the trust in the hosting software store such as Google's Chrome Store or Firefox's add-on site. However, programmers have been able to repeatedly evade the hybrid methods of automated and manual quality control. This allows malicious actors to distribute browser extensions that spy on and exfiltrate sensitive and private user data. We introduce Safexten, a novel extension analysis tool based on zero-knowledge proofs that provides a cryptographically verifiable guarantee that an extension follows stated objectives of safety. Safexten utilizes Nova and Circom to perform static analysis, validating that the input extension's JavaScript code does not invoke any methods from a predefined deny list. In particular, Safexten also generates a cryptographic hash of the extension's code, ensuring integrity. On a typical 100 KB extension, Safexten generates a proof of safety in about seven minutes on a standard laptop, which can be verified in less than a second.",
+      "published": "2026-12-24",
+      "authors": [
+        "Diya Krishnan",
+        "Sarah Scheffler"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.41586v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.40649v1",
+      "title": "QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models",
+      "abstract": "In this work, we study inference-time jailbreak defense against multimodal attacks on vision-language models (VLMs). Existing defenses often estimate jailbreak risk directly in the raw hidden space or subspaces derived from it, and then apply fixed interventions. Such designs have two limitations. First, the representation spaces retain residual benign task semantics that may interfere with risk estimation. Second, fixed interventions often fail to adapt to input-specific risk while preserving benign utility. To address these limitations, we propose QSPrompt, a lightweight safety alignment method that maps a quotient-spectral risk profile to adaptive soft prompts. QSPrompt has two components. Quotient-Spectral Risk Estimation factors out dominant benign multimodal variation through a quotient residual representative and constructs a quotient-spectral risk profile. The Risk-Adaptive Soft Prompt Generator then maps this profile to input-specific soft prompts. To train the generator, we propose Safety Completion Distillation (SCD), which mitigates generic short refusals under inference-time intervention and encourages complete safe responses grounded in the input content. During inference, the trained generator produces adaptive soft prompts to defend against jailbreak attacks. Experiments across three VLM backbones demonstrate that QSPrompt effectively resists diverse multimodal jailbreak attacks while preserving benign utility and maintaining moderate inference overhead.",
+      "published": "2026-12-24",
+      "authors": [
+        "Ziyang Dou",
+        "Ao Liu",
+        "Linjing Li",
+        "Haoran Ou",
+        "Beibei Li"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.40649v1",
+      "source": "arXiv",
+      "score": 10
+    },
+    {
+      "id": "2612.42385v1",
+      "title": "Beyond the Attack Surface: A Lifecycle Survey of Printed Circuit Board Assembly Security, Accountability, and Assurance",
+      "abstract": "Printed circuit board assemblies (PCBAs) pass through multiple organizations during their lifecycle, creating security exposures that can persist across organizational boundaries. This survey analyzes PCBA security through a chain linking lifecycle stages, exposures, attack mechanisms, consequences, responsible actors, controls, verification evidence, and residual gaps. We code 107 primary works across eight lifecycle stages, thirteen exposure classes, seven consequence classes, and nine control categories. Controls are mapped to relevant standards and guidance, and their supporting evidence is graded on a five level scale. The literature concentrates on manufacturing and field access, while other stages receive less attention. Of these works, 42 address manufacturing and 37 address field access. Eight address tier 1 provisioning, 12 address end of life and recycling, and none treats raw materials as an adversarial exposure. To distinguish research attention from risk, we develop an ordinal exposure salience index combining exposure diversity, accessibility, required capability, documented consequences, control evidence deficits, and incident evidence. Subtier sourcing, warehousing and distribution, and field access rank jointly highest. The index ranks manufacturing in sixth place. We examine four ongoing gaps involving inspection of multilayer and high density assemblies, provenance beyond the immediate supplier, design toolchain integrity, and attestation across the lifecycle. We identify governance challenges involving standards crosswalk validation and maintenance, and responsibility at organizational handoffs. The findings motivate six open problems across physical hardware, firmware and design, runtime, supply chain, and governance assurance. Large language models are considered as bounded aids for evidence integration, subject to deterministic verification and accountable review.",
+      "published": "2026-12-25",
+      "authors": [
+        "Xavier Ramus",
+        "Parsa Mirfasihi",
+        "Muhtasim Alam Chowdhury",
+        "Md Sadman Shahil",
+        "Josh Dean",
+        "Sujan Ghimire"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.42385v1",
+      "source": "arXiv",
+      "score": 10
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.43477v1",
+      "title": "Basil: a Key-Value Store for Federated Hyper-Local Edge Networks",
+      "abstract": "The increasing adoption of AI agents, collaborative applications, and IoT systems demands seamless integration across the device-edge-cloud continuum. However, existing storage systems neither fully exploit the storage resources available across this continuum nor provide explicit control over data placement and visibility. This paper presents \\sys, a key-value store that integrates storage across devices, edge servers, and the cloud, while allowing applications to define both data durability and scope of interest. These mechanisms determine where data is stored and disseminated, enabling applications to balance latency, resource usage, and privacy requirements. Experimental results demonstrate the tradeoffs between regional and global data dissemination in terms of latency and resource consumption.",
+      "published": "2026-12-27",
+      "authors": [
+        "Francisco Nunes",
+        "José Afonso",
+        "Hervé Paulino",
+        "João A. Silva",
+        "João M. Lourenço"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.43477v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.43479v1",
+      "title": "0xReviewer: Invocation-Grounded Review of Claim Execution Mismatch",
+      "abstract": "A software submission can be credited for a dependency it never runs. Pitches name machine learning models or software development kits, but repositories may contain dead imports, hardcoded outputs replacing calls or no corresponding code. We call this failure claim execution mismatch (CEM). Text and repository judges score quality rather than invocation, while reproducibility checkers test reported results. We present 0xReviewer, an agent for claim-to-invocation verification. Static mismatch verdicts require a uniquely resolved, fully inspected target code region. On 144 claims from three code benchmarks with supplied dependencies and anchors, 0xReviewer reaches 0.970 macro-F1 with zero false mismatches. These decisions use static evidence, not observed invocations. Deterministic adapters assign reference labels, committed by hash before scoring. A packaged call-graph checker detects every mismatch but flags 61.1% of non-mismatch claims. On 101 claims from real competitive submissions with adjudicated human labels, 0xReviewer has the lowest observed false-mismatch rate (6.1%) among evaluated methods predicting mismatches. Mismatch recall is 1/3 (95% confidence interval: 0.06-0.79), and exact accuracy does not differ significantly from that of a constant predictor (p = 0.154). Further details are available on the project website.",
+      "published": "2026-12-27",
+      "authors": [
+        "Yu Zhou",
+        "Xinyuan Dou",
+        "Wei Pang",
+        "Junhao Song"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.43479v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.43440v1",
+      "title": "Kamome: Breaking the Memory Wall in Provably Exact Batched Vector Search",
+      "abstract": "Approximate nearest neighbor (ANN) search enables fast vector retrieval at scale, with costly exact top-$k$ searches supplying ground truth for recall evaluation and parameter tuning. We observe that the memory wall remains a major performance bottleneck in batched exact search, with DRAM bandwidth pressure and access stalls persisting despite efficient computation and pruning. Moreover, float-based exact-search methods can still return mathematically incorrect top-$k$ results due to rounding. We present Kamome, an add-on exact-search engine that adds batched exact retrieval to existing ANN systems while sharing their original vector storage. To overcome the memory wall, Kamome organizes compact quantized blocks and parallel block execution around cross-query CPU cache reuse, reading original vectors only for surviving candidates. It jointly selects screening conditions and computation paths to balance pruning effectiveness against DRAM access and computation costs. To guard against quantization and rounding errors, it enforces end-to-end numerical safeguards across screening, candidate selection, and result merging. We prove that the complete execution path returns mathematically exact top-$k$ results. We demonstrate the deployment model through integrations with hnswlib and DiskANN3. Our evaluation shows up to $38.51\\times$ speedup over the fastest baseline under the same configuration. In an ANN quality-evaluation task on MS-Turing10M, Kamome reduces total time by 30.0\\%.",
+      "published": "2026-12-27",
+      "authors": [
+        "Yinuo Deng",
+        "Ying Zhang",
+        "Hanchen Wang",
+        "Zhouyang Xie",
+        "Kaiyu Deng",
+        "Wenjie Zhang"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.43440v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.43390v1",
+      "title": "Reinforcement Learning for Congestion Control in Quantum Repeater Chains",
+      "abstract": "In quantum repeater chains using sequential entanglement swapping, multiple entanglement requests compete for limited link-level entanglement generation resources, making congestion control necessary to regulate request injection rates. Congestion control must therefore trade the delivery rate of entangled pairs against their fidelity, a trade-off that throughput-oriented classical controllers do not observe. We propose Coherence-Aware Congestion Control (CACC), a reinforcement learning-based controller that adjusts entanglement request rates using end-to-end feedback, and investigate how reward design and fidelity feedback affect its ability to balance delivery rate and fidelity. We investigate three variants: CACC-C uses a throughput-oriented reward, CACC-K optimizes an asymptotic BBM92 secret-key reward, and CACC-F additionally incorporates fidelity estimates from end-node measurements. Through simulations, we show that CACC adapts to changing network conditions and tolerates congestion-independent swapping failures that substantially degrade loss-based TCP performance. However, optimizing throughput alone can sacrifice entanglement fidelity. A secret-key-oriented reward improves mean key generation by 41-54% under short memory coherence times, while fidelity feedback enables adaptation to memory quality, achieving 71-96% of the best swept constant-rate without swapping failures. The learned policies generalize across repeater -chain lengths without retraining. Nevertheless, delay-based controllers remain competitive or superior in some settings, and independently controlled flows exhibit substantial unfairness.",
+      "published": "2026-12-27",
+      "authors": [
+        "Shahrooz Pouryousef",
+        "Seyed Navid Elyasi",
+        "Eneet Kaur",
+        "Mohammad Saidur Rahman",
+        "Rui Lin",
+        "Don Towsley"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.43390v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.43130v1",
+      "title": "Points-to Analysis of Kotlin Coroutines for Taint Analysis of R8-Optimized Android Apps",
+      "abstract": "Static taint analysis of Android apps must now analyze release Android application packages (APKs) that are written with Kotlin coroutines and transformed by R8, but existing analyses lose both precision and scalability on such APKs. Shared objects inside the coroutine runtime, which is the library that schedules and resumes coroutines, merge the objects of all coroutines, and lengthening the context does not remove this merging. Compiler-generated methods consume the context, so conventional contexts do not distinguish different coroutines. R8 merges dozens of unrelated lambdas into a single class, and a pointer analysis that analyzes the bodies of all merged lambdas for every lambda object does not complete on some real-world apps. This paper proposes a context-sensitive pointer analysis that solves these problems with four components. A pre-analysis code transformation splits the lambda classes merged by R8 and the spill fields of state machines. A coroutine runtime identification finds the classes and methods of the coroutine runtime in renamed code. A boundary model does not analyze the bodies of the coroutine runtime, and instead applies rules at each call to the coroutine runtime that keep the objects of different coroutines apart. A coroutine-sensitive context prepends the call site that started each coroutine to the conventional context. On CoroBench, a benchmark built in this work, the proposed analysis reduces the false positives of a conventional 1-object-sensitive analysis from 131 to 50 and the false negatives from 26 to 5. The conventional analysis runs out of memory on 6 of 20 real-world apps, whereas the proposed analysis completes on all 20 apps.",
+      "published": "2026-12-27",
+      "authors": [
+        "Minju Kang",
+        "JungWoo Park",
+        "Kyusang Han",
+        "Taejin Lee",
+        "Seungho Jeon"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.43130v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.43451v1",
+      "title": "Editable XRL: Toward Bidirectional Human-Agent Alignment of Rational Decision-Making with Markov Tree Explanations",
+      "abstract": "Explainable AI (XAI) aids understanding of AI, yet current methods target discriminative tasks (e.g., recognition) and are misaligned with agentic systems that perform rational decision-making. Inspired by operations research, we adopt an aligned Markov decision tree representation. Instead of splitting by features, it branches a decision over actions, examining their consequent values based on probabilities across states. A formative study validated this alignment and identified needs for user control. Thus, we developed CoChoice to enable users to Read Markov tree explanations from an agentic model, Revise probabilities and values to align the agent via supervised behavioral cloning, and Reinforce the agent's action policy toward joint performance and human alignment. Summative evaluation showed CoChoice improved user understanding and alignment over manually editable and read-only XRL baselines. Stakeholder interviews highlighted useful opportunities across transportation, medicine, and cognitive modeling domains. This work establishes Editable XRL as a paradigm for bidirectional human-aligned agentic AI.",
+      "published": "2026-12-27",
+      "authors": [
+        "Haoyang Chen",
+        "Thanh Vinh Vo",
+        "Tze Yun Leong",
+        "Brian Y Lim"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.43451v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.40988v1",
+      "title": "REFORGE: \\underline{Re}thinking KV Management \\underline{for} Efficient \\underline{Ge}nerative Recommendation Serving",
+      "abstract": "Generative recommendation (GR) has emerged as a promising paradigm for ranking over long user interaction histories, but efficient serving still remains challenging. Existing systems mainly follow two paradigms: full recomputation incurs excessive online NPU computation, while full KV caching reduces computation at the cost of a prohibitive cache footprint and expensive remote KV accesses. Moreover, KV cache optimizations from LLM serving rely on shared or similar content across requests and do not capture the heterogeneous structure of the GR history KV cache. To enable efficient long-history GR serving, we present REFORGE, a system that jointly optimizes KV management and NPU configuration. Our key insight is to manage action-KV and item-KV differently: the small action space enables intra-user reuse, while the large item space calls for hybrid caching and recomputation. Based on this insight, REFORGE makes three contributions. First, it reuses highly similar action-KV within local history windows, reducing redundant storage and memory accesses while preserving recommendation quality. Second, it combines user-activity-aware KV placement with cost-guided selective item-KV recomputation, balancing remote KV access and NPU computation. Third, it introduces an area-normalized Cube/Vector cycle metric and searches area- and power-constrained NPU configurations that better match GR execution. Evaluations on real-world recommendation datasets show that REFORGE improves serving throughput by an average of $3.035\\times$ over full KV caching with negligible accuracy loss.",
+      "published": "2026-12-24",
+      "authors": [
+        "Ruiyang Chen",
+        "Pingyi Huo",
+        "Zhuoran Song",
+        "Yihan Lu",
+        "Xiaolong Lin",
+        "Haozhe Jiang"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.AR"
+      ],
+      "url": "https://arxiv.org/abs/2612.40988v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "added": "2026-12-28",
+      "ransomware": "Unknown",
+      "desc": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-139968",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type Code Injection Vulnerability",
+      "added": "2026-12-28",
+      "ransomware": "Unknown",
+      "desc": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-155261",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "added": "2026-12-28",
+      "ransomware": "Unknown",
+      "desc": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "added": "2026-12-23",
+      "ransomware": "Unknown",
+      "desc": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-138442",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "added": "2026-12-22",
+      "ransomware": "Unknown",
+      "desc": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-145459",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "added": "2026-12-22",
+      "ransomware": "Unknown",
+      "desc": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup Improper Authorization Vulnerability",
+      "added": "2026-12-18",
+      "ransomware": "Unknown",
+      "desc": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-160954",
+      "score": 9.8,
+      "published": "2026-12-28",
+      "desc": "SOGo 2.0.0 before 5.12.13 contains an sql injection vulnerability in recordForEntryWithID: in GCSSessionsFolder.m that allows unauthenticated attackers to inject SQL through an unescaped session key. Attackers can send a crafted authentication cookie processed by SOGoSession valueForSessionKey: to read or modify the SOGo database and authenticate as existing users.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160954",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-160960",
+      "score": 9.1,
+      "published": "2026-12-28",
+      "desc": "TranslateBooksWithLLMs before 1.8.2 contains a path traversal vulnerability in CheckpointManager.delete_checkpoint() that allows remote attackers to delete directories via the translation_id URL segment. Attackers using the API token embedded in the unauthenticated index page can send '..' to delete the job and glossary databases, or Windows paths to delete writable directories.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-160777",
+      "score": 9.8,
+      "published": "2026-12-28",
+      "desc": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sq",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-161347",
+      "score": 9.1,
+      "published": "2026-12-29",
+      "desc": "Unmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo() that allows unauthenticated attackers to inject SQL through the user_token parameter. Attackers can read any database data, including private bookmarks and password reset tokens, and use reset tokens to take over accounts.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161347",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-161356",
+      "score": 9.8,
+      "published": "2026-12-29",
+      "desc": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161356",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "date": "Tue, 29 Dec 2026 09:48:04",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "date": "Tue, 29 Dec 2026 09:37:44",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "date": "Tue, 29 Dec 2026 09:18:40",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "date": "Tue, 29 Dec 2026 09:06:54",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "date": "Tue, 29 Dec 2026 08:48:00",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "银企直联结算账户遭AI驱动攻击，企业如何守住资金安全？",
+      "url": "https://www.anquanke.com/post/id/316734",
+      "date": "2026-12-29 10:30:53",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "科技云报到：中国AI的另一场竞争，正在市县展开",
+      "url": "https://www.anquanke.com/post/id/316736",
+      "date": "2026-12-29 10:30:24",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "两小时迭代7个版本，AI把供应链攻击做成流水线",
+      "url": "https://www.anquanke.com/post/id/316704",
+      "date": "2026-12-24 11:20:13",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "1400万客户信息泄露后，澳洲最大超市线上业务停摆到2027年",
+      "url": "https://www.anquanke.com/post/id/316701",
+      "date": "2026-12-24 11:14:15",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "AI智能体技能投毒：财富500强员工让AI自己下载了攻击者的包",
+      "url": "https://www.anquanke.com/post/id/316698",
+      "date": "2026-12-24 11:10:34",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "date": "Mon, 21 Dec 2026 23:05:56",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "date": "Fri, 11 Dec 2026 13:07:34",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
