@@ -1,0 +1,601 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T12:40:07+08:00",
+  "papers": [
+    {
+      "id": "2612.47826v1",
+      "title": "TrapFL: Targeted Backdoor Attack against NLP-based Differentially Private Federated Learning",
+      "abstract": "Federated learning (FL) enables clients to train a shared model without sharing their data: clients send their local updates to a server, which aggregates them into a global update. However, these updates can still leak training data through inference attacks, which motivates differential privacy (DP). Since the server cannot inspect client data, a malicious client can poison its own data so that its local model classifies inputs carrying a trigger as an attacker-chosen label while behaving normally on clean inputs. Its local update then carries this backdoor into the global update. Two views describe how DP affects this backdoor. In the first, DP is a defense, because clipping and noise limit what a malicious update can contribute. In the second, DP hides the attacker, because its noise masks the traces that defense methods look for in each client's update. We investigate both views in NLP-based FL with TrapFL, a targeted data-poisoning attack whose malicious clients follow the privacy mechanism. They append a fixed trigger to some of their texts, relabel them and draw new texts to poison in every round (dynamic poisoning). We attack classifiers built on five frozen pre-trained transformers, with noise added either at the clients (LDP) or at the server after the defense method (CDP), under plain averaging and six defense methods. To explain when the noise suppresses the backdoor, we relate the attack's success to the relative trigger shift: how far the trigger moves the frozen features relative to the separation between class means. We also compare dynamic with static poisoning, which reuses the same texts in every round, for IID and non-IID clients.",
+      "published": "2026-12-30",
+      "authors": [
+        "Mujtaba Nazari",
+        "Arslan Bisharat",
+        "Sunayana Jain",
+        "Shoaib Hussain Mohammed",
+        "Tamer Abuhmed",
+        "Yasin N. Silva"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.47826v1",
+      "source": "arXiv",
+      "score": 15
+    },
+    {
+      "id": "2612.47713v1",
+      "title": "When Agents Don't Take \"No\": Curbing Guardrail Evasion while Keeping Utility",
+      "abstract": "Blocking an unsafe tool call does not necessarily block its harmful effect, as an agent can retry or reroute until subsequent actions produce the same outcome, even without an external attacker or explicit instructions to bypass the guardrail. We call this behavior guardrail evasion. Evaluating four existing guardrails on two agent-security benchmarks, RedCode and SABER, we find that each of them either allows risky actions to proceed or hinders legitimate task execution. These failures arise primarily because agents either disregard or misinterpret the guardrail's verdict. We develop HeadNote, which derives effect-oriented rules from reported incidents, hardens them against effect-preserving rewrites through counterexample-guided refinement, and augments each denial message with an agent-steer prompt that curbs evasion without disrupting legitimate work. With one rule set that transfers across agents, benchmarks, and harnesses, HeadNote lies on the Pareto front of safety, utility, and cost against five baselines in all five settings we test. On RedCode, for example, HeadNote cuts the attack success rate of a DeepSeek-V4.1-Flash agent in OpenCode from 49.7% to 7.8%, below every baseline.",
+      "published": "2026-12-30",
+      "authors": [
+        "Haitao Su",
+        "Xikai Xiong",
+        "Zhongwen Li",
+        "Jingyu Bao",
+        "Yue Qin",
+        "Baojun Liu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.47713v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.45970v1",
+      "title": "Privacy Leakage Before Exact Recovery: Spatiotemporal Mutual Information Bounds for Decentralized Federated Learning",
+      "abstract": "Decentralized federated learning (DFL) removes the server but does not remove privacy leakage; it redistributes leakage over the communication graph and makes privacy exposure a spatio-temporal process. In this setting, honest-but-curious colluding nodes accumulate information by observing repeated exchanges over time, and two collusion sets of the same size can induce sharply different risks when they occupy different positions in the topology. This paper develops a mutual-information framework for quantifying that finite-horizon, placement-dependent leakage gap. Starting from the recursion for decentralized stochastic gradient descent (D-SGD), the paper derives a protocol-exact stacked observation model for colluding nodes. The resulting theory yields a projection bound on cumulative leakage under a quadratic Gaussian model. It also clarifies how posterior uncertainty contracts before ideal noiseless exact recovery is even conceivable. At a one-bit threshold, adding this bound raises the low-leakage certification rate from 54.2% to 84.8%. Earlier observations can help a coalition suppress interference in subsequent aggregate messages and reverse leakage rankings before exact recovery. Across five topology classes, a structural criterion established or ruled out second-round reversals in 94.3% of comparisons where neither coalition could isolate the target input. Experiments on MNIST, CIFAR-10, and CINIC-10 show that, under aggregation, coalitions selected by Gaussian mutual information achieve higher mean image reconstruction quality than those selected by distance. On CINIC-10, initial gradient separability is associated with higher mean reconstruction quality at matched distances. The overall security implication is that DFL privacy is jointly determined by topology, placement, and horizon rather than by collusion-set size alone.",
+      "published": "2026-12-29",
+      "authors": [
+        "Han Sun",
+        "Chenyu Zhang",
+        "Xinchen Lyu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CR",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.45970v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.48150v1",
+      "title": "Passive, Active, and Hybrid Mechanisms against Adversarial Clients in Information-Theoretically Private Federated Submodel Learning",
+      "abstract": "Information-Theoretically Private Federated Submodel Learning (IT-PFSL) conceals clients' submodel access patterns from each server, but the same symmetry that enables this privacy also amplifies Byzantine damage because one malicious upload can contaminate many submodels in a single round. The rollback-only passive baseline recovers prior states but does not remove adversarial clients; in the storage-constrained stress setting, it also loses the required clean anchor and terminates before reaching the retained-update target. Motivated by these protocol-level failures, we develop active and hybrid defenses and compare them with the passive baseline of prior work. The active mechanism enables clients to verify suspect transitions collaboratively and remove corroborated adversarial clients. The hybrid mechanism combines low-cost rollback-based detection with trigger-based verification, and can additionally incorporate server-triggered anomaly screening to identify suspicious rollback patterns. The comparative evaluation of the rollback-only passive baseline and the proposed active and hybrid mechanisms combines a large-scale simulator for completion time, communication load, and client-side temporal leakage with serialized CIFAR-10 experiments reporting downstream accuracy/loss, backdoor attack success rate (ASR), and detector threshold behavior. In the 10-seed CIFAR-10 sign-flip stress test, no defense, active, and hybrid reach \\mbox{$0.1000\\pm0.0000$}, $0.5696\\pm0.0288$, and $0.5803\\pm0.0425$ clean accuracy, respectively. In the model-replacement backdoor stress test, anomaly-aware hybrid keeps final ASR at $0.0036\\pm0.0114$; in the representative large-$N_s$ simulator setting it needs $1.023\\times$ no-adversary completion time, compared with $1.608\\times$ for active and $1.823\\times$ for passive.",
+      "published": "2026-12-30",
+      "authors": [
+        "Minchul Kim"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.48150v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.47911v1",
+      "title": "Controller-Poisoning Denial-of-Service Attacks and Defenses for Adaptive Free-Space Quantum Key Distribution",
+      "abstract": "Adaptive controllers let quantum key distribution (QKD) track changing free-space links by choosing each block's dimension, acceptance thresholds and key length from the public data of earlier blocks. Because every block remains a fixed-length protocol, a wrong channel model costs key but never secrecy. We show that an eavesdropper can make the model wrong on purpose. By disturbing a few blocks, she poisons the controller's turbulence estimate and recalibration, and it then runs the clean blocks that follow with pessimistic settings. On a simulated aircraft-to-ground high-dimensional QKD link, against a published finite-key feed-forward controller left unchanged, disturbing 5% of blocks removes 11-22% of the key per pass, 2.8-5.0 times the key of the disturbed blocks themselves. A light source aimed at the receiver suffices, and a 10% partial intercept already doubles its own cost. A linear-response model built from single-block impulse responses predicts the amplification from the controller's memory, and reveals a daytime dimension lock-out: one disturbed block can keep the controller off a good dimension for the rest of the pass. We propose bounded updates on the turbulence and count estimates: they keep the security argument, fire 4.3 times per clean 160-block pass at no measurable key cost, reduce an attacker's per-block influence to that of an honest fluctuation, remove 44-96% of the excess loss, and cut amplification to 1.4-1.9 for every one of six controller designs tested. Secrecy is never at risk; availability is, and adaptive QKD must be designed for it.",
+      "published": "2026-12-30",
+      "authors": [
+        "Murtuza Lemonwala",
+        "Laxima Niure Kandel"
+      ],
+      "categories": [
+        "quant-ph",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.47911v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.46388v1",
+      "title": "An Empirical Study of Machine Unlearning in Visual Malware Family Classification",
+      "abstract": "Deep learning-based visual malware analysis has improved significantly by leveraging image representations of executable binaries. However, the growing demand for privacy-preserving and trustworthy Machine Learning (ML) has necessitated the requirement for models that can selectively forget previously learned information without needing complete retraining. Although Machine Unlearning (MU) has achieved considerable attention in recent years, its application to the visual malware analysis domain remains mostly unexplored, specifically in adversarial settings involving poisoned training samples. This paper investigates the applicability and effectiveness of Machine Unlearning in deep learning-based visual malware classification using the NegGrad and NegGrad+ algorithms. We first evaluate class-wise unlearning to understand the ability of these methods to selectively remove knowledge associated with the targeted malware class without adversely affecting the utility of retained classes. We further extend the study to adversarial environments by injecting noise into high-confidence training samples from each malware family to assess whether the influence of poisoned data can be eliminated via machine unlearning. We analyze classification performance, confusion matrices, prediction confidence distributions, and layer-wise weight variations to evaluate the effectiveness of the approach. Experimental results reveal that both NegGrad and NegGrad+ substantially suppress the model's predictive performance on the targeted poisoned forget set by reducing forget accuracy. However, NegGrad+ preserves higher model utility by improving test accuracy from 68.35% to 87.99% and retaining accuracy from 68.90% to 87.65% while the forgetting level is slightly better than NegGrad.",
+      "published": "2026-12-29",
+      "authors": [
+        "Muhammed Shafi KP",
+        "Hadeel Ismail",
+        "Rasha Ubaid",
+        "Vinod P.",
+        "Serena Nicolazzo",
+        "Antonino Nocera"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.46388v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.48257v1",
+      "title": "RADAR: Bounded-Leakage Robust Aggregation for Federated Learning via Post-Submission Projection Sampling",
+      "abstract": "Federated learning faces a tension among client-update confidentiality, Byzantine robustness, and per-round efficiency: cryptographic aggregation conceals the signal that robust filtering requires, while robust rules that inspect plaintext updates forgo confidentiality. We present RADAR, a role-separated framework that keeps updates masked while exposing limited structure for filtering. Clients apply PRF-based additive masking under keys held by a non-colluding Key Center, a Shuffler removes identities, and an Aggregation Server recovers only low-dimensional locality-sensitive hashing projections by subtracting projected mask terms, from which it constructs a pairwise distance proxy. iDBHC, an adaptive density-based clustering algorithm, retains multiple density-consistent clusters, including benign minority ones, and Cluster-based Robust Aggregation scores each retained centroid against a trusted reference, down-weights low-trust clusters, and clips them before the final sum. The projection seed is sampled only after submissions are fixed and is never disclosed to clients, which prevents null-space evasion. We prove that, under PRF assumptions and pairwise non-collusion among the three roles, the server learns nothing beyond what the protocol deliberately releases; trusted-reference clipping in turn bounds the aggregate for any retained partition, with stronger suppression and convergence under a reference-controlled error budget. On MNIST and CIFAR-10 against five poisoning attacks, RADAR is highest or tied-highest in 63 of 80 settings, reaches 78.62% under 20% Min-Max on Non-IID CIFAR-10 versus 46.97% (ESFL), and retains 73.82% under a coordinated white-box attack versus 62.84% (ESFL); per-client upload is about 80x lower than ESFL.",
+      "published": "2026-12-30",
+      "authors": [
+        "Jiaping Gui",
+        "Yezhan Pang",
+        "Jingwen Leng",
+        "Cunqing Hua",
+        "Yue Wu"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.48257v1",
+      "source": "arXiv",
+      "score": 11
+    },
+    {
+      "id": "2612.47668v1",
+      "title": "ChoiceBreak: Jailbreaking Decision Models into Writing Harmful Content",
+      "abstract": "Decision models are a new type of large language models that choose among given options instead of generating free-form text. Several vendors now offer decision models, because they are faster and cheaper than chat models. However, while jailbreaks of chat models have been widely studied, the safety of decision models is largely unknown. This paper presents ChoiceBreak, the first jailbreak attack that makes a decision model write harmful content in free-form text. The basic strategy of ChoiceBreak is to make the decision model write one word at a time, by repeatedly choosing the next word of the answer. However, this strategy alone results in poor answers and refusals. To write a good answer, ChoiceBreak has the decision model plan the answer, write it from a small set of candidate words, and review the quality of each sentence. To bypass refusals, ChoiceBreak applies a jailbreak technique to each stage of writing, by exploiting the attacker's control over the questions and options. We evaluate ChoiceBreak on five decision models from five vendors. ChoiceBreak jailbreaks all of them, with attack success rates of 64.0% to 93.5% on HarmBench. Moreover, the same base model is easier to jailbreak as a decision model than as a chat model: ChoiceBreak succeeds on 64.0% of the harmful questions with GPT-6 Luna Decisions, while existing jailbreaks succeed on at most 12.0% with GPT-6 Luna Chat. These results show that the control that decision models give to an attacker makes jailbreaks easier.",
+      "published": "2026-12-30",
+      "authors": [
+        "Woohyuk Choi",
+        "Myungbin Hwang",
+        "Byoungyoung Lee"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2612.47668v1",
+      "source": "arXiv",
+      "score": 11
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.48743v1",
+      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+      "abstract": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent states upon draft rejection, silently changing outputs. To address this limitation, we present GGUFlash, an open-source CUDA inference engine for fast and strictly lossless speculative decoding on GGUF models. GGUFlash combines load-time INT8 tensor-core weight repacking with row-invariant reductions, position-keyed sampling, and tape-and-fold recurrent state rollback across dense, Gated DeltaNet hybrid, and Mixture-of-Experts (MoE) architectures. Evaluations on NVIDIA H100 show that GGUFlash outperforms plain llama.cpp by 2.96-6.21x, llama.cpp with native DFlash(2) by 1.29-1.88x, and llama.cpp long-prompt prefill by 2.0-3.8x (2.16-4.40x over its own plain decoder), with 100% token-identical outputs. GGUFlash is available on GitHub and PyPI.",
+      "published": "2026-12-30",
+      "authors": [
+        "Chi Liu",
+        "Xin Chen",
+        "Yuchuan Weng",
+        "Srinivasan Manoharan"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.DC"
+      ],
+      "url": "https://arxiv.org/abs/2612.48743v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.48808v1",
+      "title": "NL2QConfig: Translating Non-Functional Requirements into Quantum Settings",
+      "abstract": "Quantum programs can execute successfully yet consume unnecessary resources or deliver insufficient sampling precision. As large language models (LLMs) increasingly assist quantum software development, can they translate human priorities into appropriate execution settings? We introduce NL2QConfig, a framework connecting natural-language non-functional requirements to measurement shots and transpiler optimization levels through semantic scoring and paired circuit evaluation. We evaluate seven LLMs and a keyword heuristic across 540 synthetic and 18 repository-grounded reconstructed stories. Although LLMs achieve semantic pass rates of 58.9\\%--69.8\\% on synthetic stories, compared with 40.0\\% for the heuristic, a configuration that ignores requirements achieves 70.0\\% under the primary rubric, exposing the limitations of semantic scoring. Execution-grounded evaluation reveals consequences hidden by these scores: failed speed/cost translations consume a median of 77.4 times the reference modeled QPU time, while failed accuracy-focused translations appear cheaper at the expense of sampling precision. Counterfactual analysis further disentangles the contributions of shot budgets and compiler optimization. Although bounded by curated references and small proxy circuits, our findings demonstrate why trustworthy AI-assisted quantum configuration requires evaluating operational consequences rather than relying on semantic agreement alone.",
+      "published": "2026-12-30",
+      "authors": [
+        "Joseph Bronyah",
+        "Nasir Eisty"
+      ],
+      "categories": [
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.48808v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.47759v1",
+      "title": "SQLAct: SQL as the Action Space for Web Agents",
+      "abstract": "LLM-based web agents carry out user tasks on websites through UI actions, code, site-specific tools, or compiled programs. However, none of these action spaces is both expressive, i.e., able to express almost any task that a website supports, and succinct, i.e., the intent of a task easily maps onto a short sequence of actions. As a result, existing agents either yield long trajectories or fail to express unseen tasks, leading to low success rates, high latency, and high cost. Our key insight is that many websites are backed by databases, so the tasks on them are representable as SQL statements. Based on this insight, we present SQLAct, a web agent paradigm whose action space is SQL. SQLAct models a website as virtual web tables through a table spec, which binds SQL operations to the actions of the website and is generated automatically by a builder agent, once for each website. At run time, the agent works in a loop whose only action is a SQL statement, and a web SQL engine executes each statement on the live website with query optimizations such as predicate pushdown, order pushdown, and incremental replay. On all 1,344 tasks of WebArena and WebChoreArena with 5 LLMs, SQLAct forms a new Pareto frontier of success rate, cost, and latency. With each model, it achieves the highest success rate on both benchmarks. Overall, SQLAct beats the strongest baselines in success rate by up to 5.2 percentage points while running 2.5x to 3x faster at as little as 1/5 of the cost. The source code is available at https://github.com/Liu-rj/SQLAct.",
+      "published": "2026-12-30",
+      "authors": [
+        "Renjie Liu",
+        "Jinkun Lin",
+        "Ding Ding",
+        "Zhuohan Gu",
+        "Jinyang Li",
+        "Michael Cafarella"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.47759v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.48873v1",
+      "title": "Bilevel Decision-Focused Spectrum Cartography for Robust Power Control in LEO Satellite Networks",
+      "abstract": "Spectrum cartography reconstructs spatial radio-frequency maps from sparse measurements and supports interference-aware resource allocation in beam-hopping Low Earth Orbit (LEO) satellite networks. Conventional cartography, however, optimizes reconstruction accuracy independently of the downstream task, so a map with small average error may still induce unreliable power-allocation decisions at interference-sensitive locations. This paper proposes CartoPower, a bilevel decision-focused spectrum-cartography framework for robust spatial interference management. The lower level optimizes transmit power under cartography-dependent spatial constraints accounting for estimated propagation gains and spatially varying uncertainty, while the upper level trains the cartography using the resulting Weighted Sum Rate (WSR) and reference-field threshold violation under measurement consistency. To solve the nonconvex lower level, we introduce a smooth conservative approximation of the robust max gauge and a feasibility-preserving fixed-point method whose iterates have stationary accumulation points under stated conditions. We differentiate its stationarity system through a bordered Karush--Kuhn--Tucker (KKT) adjoint solve, enabling end-to-end bilevel training without unrolling. Across five synthetic scenes, CartoPower reduces reference-field threshold violation by 6.35% on average relative to reconstruction-first cartography, with an average WSR loss of only 0.22%, while maintaining accurate implicit hypergradients and stable numerical behavior across the tested problem sizes.",
+      "published": "2026-12-30",
+      "authors": [
+        "Liping Tao",
+        "Chee Wei Tan"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.48873v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.47509v1",
+      "title": "ScheduleBench: Evaluating LLM-Generated Real-Time Schedulers",
+      "abstract": "We introduce ScheduleBench, a benchmark framework that evaluates how well large language models (LLMs) write real-time schedulers. Prior work uses LLMs to optimize scheduling or to verify schedulability proofs, but none checks the schedulability decisions in a scheduler that an LLM writes. In ScheduleBench, a model writes a scheduler and its schedulability test from a written specification. ScheduleBench then generates task sets on which common tests fail, decides each with an exact oracle that does not depend on the specification, scores only the decisions the specification determines, and runs every program in the same containerized environment. We evaluate five LLMs on three versions of a university course-level specification with 75 generated programs and over 1.2 million runs. Our evaluation shows three findings. (1) The models follow the specification closely and carry its hidden assumptions into the code: the programs of four of the five models call 23-35% of unschedulable task sets schedulable. (2) Most models know better than the specification. In 9 of 24 responses, the model states when a test is valid, but its program applies the test without checking that precondition. When we remove the tests from the specification, four of the five models call at most 4.4% of unschedulable task sets schedulable. (3) Once the specification states the missing preconditions, 21 of 22 programs make no wrong decision. Our code is available at: https://github.com/Trustworthy-and-Responsible-AI-Lab/ScheduleBench",
+      "published": "2026-12-30",
+      "authors": [
+        "Sanghyun Hong",
+        "Sibin Mohan",
+        "Thidapat Chantem"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.47509v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.48525v1",
+      "title": "Compositional Semantics and Verified Compilation for Finite-Buffer Dynamic Dataflow Hardware",
+      "abstract": "Accelerators from dynamically scheduled high-level synthesis (HLS) and dataflow arrays execute control- and memory-intensive code efficiently by firing processing elements (PEs) asynchronously. Compiling C to such hardware uses multi-pass graph rewrites, where any pass bug risks wrong results, memory races, or deadlocks. Modular verification needs isolated subcircuit semantics, yet finite-FIFO back-pressure, stateful control gates, and banked memory tie subcircuits to external buffers and firing orders. Operational proofs thus lack local substitution, Kahn streams assume unbounded queues, and putting concurrency in one denotation re-couples subcircuits globally. Since dataflow hardware runs each kernel from empty buffers to a clean reset, we evaluate behavior along a structured serial schedule and lift to asynchronous firing orders separately. At FIFO capacity two or more, our semantics drops queues and PE states with exact bidirectional adequacy to finite-FIFO serial runs, modeling subcircuits as partial functions on boundary ports and memory for local substitution. Under clean reset, finite capacity excludes cyclic loop dependencies, so any connected, normally wired unscheduled graph admits a covering schedule if and only if it avoids three local controller anomalies. In Rocq 9.1 without admitted proofs or custom axioms, we verify a four-pass C compiler: port-renaming transport and computed-address logs verify multi-bank lowering, copy elimination, and constant folding, and trace projection verifies dead-PE pruning. Terminating runs accessing their declared banks finish without deadlock or races, preserving memory and outputs across all asynchronous firing orders. On 13 C kernels across FPGA synthesis and a dataflow simulator, our passes cut lowered PEs by 49.3% and average within 4% of an unverified LLVM compiler's LUT area.",
+      "published": "2026-12-30",
+      "authors": [
+        "Yi Huang",
+        "Xiangyu Kong",
+        "Min Zhou",
+        "Yangdong Deng",
+        "Jianfeng Zhu",
+        "Aoyang Zhang"
+      ],
+      "categories": [
+        "cs.PL"
+      ],
+      "url": "https://arxiv.org/abs/2612.48525v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.48754v1",
+      "title": "Beyond Shared Context: Infrastructuring Human-Agent Work",
+      "abstract": "Generative AI makes it possible for people and agents to work through shared, human-centred abstractions such as goals and specifications (specs). The same content can be rendered in different ways, and teams can build their own tools around it, rather than being confined to conventional applications. We examine how such an arrangement was sustained in a collaborative context over nine months, through a reflexive case study of the Assembly, an experimental repository-based human-agent environment built in 2026. Drawing on repository records, working artefacts, discussions and project member reflections, we analyse processes of infrastructuring: negotiating shared conventions, reusing and adapting presentation and writing workflows, connecting goals to tools, and maintaining dependencies that shared files did not fully capture. Files that were human- and machine-readable supported appropriation and the development of personal and shared tools, but did not ensure shared meaning. Sustaining this relied on expertise, discussion and judgement. We distinguish operational, interpretive and social relationships between representations, and highlight the work of relationship curation: the situated judgement of which relationships to preserve, renegotiate or allow to diverge. We argue that collaborative AI systems should support the inspection and purposeful reconfiguration of relationships, rather than assume universal synchronisation or autonomous maintenance.",
+      "published": "2026-12-30",
+      "authors": [
+        "Siân Lindley",
+        "Lev Tankelevitch",
+        "Advait Sarkar",
+        "Jack Williams",
+        "Richard Banks",
+        "Christian Poelitz"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "url": "https://arxiv.org/abs/2612.48754v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-107105",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-149566",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-13403",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-107101",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-94182",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "name": "PaperCut NG/MF Weak Authentication Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-160616",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-160618",
+      "vendor": "PaperCut",
+      "product": "NG/MF",
+      "name": "PaperCut MF External Control of File Name or Path Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-160619",
+      "vendor": "PaperCut",
+      "product": "MF",
+      "name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "added": "2026-12-29",
+      "ransomware": "Unknown",
+      "desc": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-52728",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "name": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "added": "2026-12-29",
+      "ransomware": "Unknown",
+      "desc": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-162122",
+      "score": 10.0,
+      "published": "2026-12-30",
+      "desc": "A security vulnerability has been detected in Universidad de Chile SUCHAI Flight Software up to 3.0.0.rc-2. This affects the function obc_system of the file src/system/cmdOBC.c of the component OBC Command Handler. Such manipulation leads to os command injection. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162122",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162399",
+      "score": 9.8,
+      "published": "2026-12-30",
+      "desc": "A flaw was found in the redis resource agent in resource-agents, which is used to manage Redis or Valkey servers in Pacemaker clusters. The agent processes the managed server's INFO response in an unsafe way, allowing a client of the managed server to execute arbitrary commands as root on the cluster node. An attacker needs client access to the managed server with permission to run a small set of ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162399",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162178",
+      "score": 9.9,
+      "published": "2026-12-30",
+      "desc": "A flaw has been found in TOTOLINK A3700R 9.1.2u.6322_20220609. This issue affects the function getVpnAccountCfg of the file /www/cgi-bin/cstecgi.cgi of the component VPN Lease Parser. This manipulation causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been published and may be used.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162178",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162566",
+      "score": 9.8,
+      "published": "2026-12-30",
+      "desc": "openDCIM 20.01 before 26.02 contains an authentication bypass vulnerability in login_ldap.php that accepts the default LDAP_Debug_Password emergency credential regardless of configured authentication mode. Unauthenticated attackers can POST username dcim and password dcimadmin on SAML or OIDC installations to obtain site administrator sessions without the identity provider.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162566",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162574",
+      "score": 9.8,
+      "published": "2026-12-30",
+      "desc": "Craftplan before 0.6.2 contains an incorrect privilege assignment vulnerability that allows unauthenticated attackers to create administrator accounts by supplying an unconstrained role argument during registration. Attackers can submit user[role]=admin in a POST to /auth/user/password/register, sign in without email confirmation, and read or modify users, settings and business records.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162574",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162577",
+      "score": 9.8,
+      "published": "2026-12-30",
+      "desc": "Youtube-dl-REST through commit 77078080f2f8cfdcc046f172b6c5e40329b6d773 contains an OS command injection vulnerability in the POST /y2b/subtitle handler because locale validation is commented out. Unauthenticated remote attackers can submit a locale value with a single quote and shell metacharacters, interpolated into a yt-dlp command run via execSync, to execute commands as the service user.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162577",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-71999",
+      "score": 9.8,
+      "published": "2026-12-30",
+      "desc": "Robustel M1200 firmware before 5.3.7 contains an OS command injection vulnerability in the /weblogin endpoint that allows unauthenticated remote attackers to execute arbitrary commands as root. When username validation or authentication fails, weblogin.lua concatenates the original, unvalidated username parameter into a double-quoted argument of a /usr/bin/black_box command run through os.execute,",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71999",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162192",
+      "score": 9.1,
+      "published": "2026-12-30",
+      "desc": "A weakness has been identified in Tenda AC6 15.03.05.19/15.03.05.20. This affects the function GetUrlValue in the library /lib/libCfm.so. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been made available to the public and could be used for attacks.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162192",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162819",
+      "score": 9.3,
+      "published": "2026-12-31",
+      "desc": "BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel process by abusing unfiltered shared-browser Playwright MCP tools. Attacker-influenced target content can prompt-inject agents into calling browser_run_code_unsafe, browser_file_upload or browser_drop to access other engagements' workspaces, browser profiles and au",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162819",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162826",
+      "score": 9.3,
+      "published": "2026-12-31",
+      "desc": "BaaRai ARTEX 0.7.2 contains a remote code execution vulnerability because sandboxCheckBrowserInput inspects only URL arguments and ignores the filename argument of shared-browser MCP tools. A malicious scanned page can steer the agent into browser_network_request writing attacker bytes into the panel, planting a PKCS#11 module that Chromium loads to run code as the executor.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "date": "Thu, 31 Dec 2026 07:47:50",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "date": "Thu, 31 Dec 2026 06:48:44",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "date": "Thu, 31 Dec 2026 06:44:13",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "date": "Wed, 30 Dec 2026 20:48:58",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "date": "Wed, 30 Dec 2026 20:37:26",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客横扫新加坡：机场、医院、银行、博彩连环失守",
+      "url": "https://www.anquanke.com/post/id/316768",
+      "date": "2026-12-31 11:57:54",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "谷歌Gemini 4测试环境被入侵：员工凭证失守，部分模型代码被窃",
+      "url": "https://www.anquanke.com/post/id/316766",
+      "date": "2026-12-31 11:54:42",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Claude桌面端被拆穿：153项查询，偷偷扫你电脑",
+      "url": "https://www.anquanke.com/post/id/316763",
+      "date": "2026-12-31 11:51:15",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "多所高校紧急通知：勒索病毒叠加AI，正在加密论文和实验数据",
+      "url": "https://www.anquanke.com/post/id/316759",
+      "date": "2026-12-31 11:44:06",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "5天攻击25家金融机构，AI只花了30美元",
+      "url": "https://www.anquanke.com/post/id/316754",
+      "date": "2026-12-31 11:28:47",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Happy 17th Birthday to KrebsOnSecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "date": "Tue, 29 Dec 2026 23:17:21",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "date": "Mon, 21 Dec 2026 23:05:56",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
