@@ -1,0 +1,596 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T12:54:21+08:00",
+  "papers": [
+    {
+      "id": "2612.47826v1",
+      "title": "TrapFL: Targeted Backdoor Attack against NLP-based Differentially Private Federated Learning",
+      "abstract": "Federated learning (FL) enables clients to train a shared model without sharing their data: clients send their local updates to a server, which aggregates them into a global update. However, these updates can still leak training data through inference attacks, which motivates differential privacy (DP). Since the server cannot inspect client data, a malicious client can poison its own data so that its local model classifies inputs carrying a trigger as an attacker-chosen label while behaving normally on clean inputs. Its local update then carries this backdoor into the global update. Two views describe how DP affects this backdoor. In the first, DP is a defense, because clipping and noise limit what a malicious update can contribute. In the second, DP hides the attacker, because its noise masks the traces that defense methods look for in each client's update. We investigate both views in NLP-based FL with TrapFL, a targeted data-poisoning attack whose malicious clients follow the privacy mechanism. They append a fixed trigger to some of their texts, relabel them and draw new texts to poison in every round (dynamic poisoning). We attack classifiers built on five frozen pre-trained transformers, with noise added either at the clients (LDP) or at the server after the defense method (CDP), under plain averaging and six defense methods. To explain when the noise suppresses the backdoor, we relate the attack's success to the relative trigger shift: how far the trigger moves the frozen features relative to the separation between class means. We also compare dynamic with static poisoning, which reuses the same texts in every round, for IID and non-IID clients.",
+      "published": "2026-12-30",
+      "authors": [
+        "Mujtaba Nazari",
+        "Arslan Bisharat",
+        "Sunayana Jain",
+        "Shoaib Hussain Mohammed",
+        "Tamer Abuhmed",
+        "Yasin N. Silva"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "url": "https://arxiv.org/abs/2612.47826v1",
+      "source": "arXiv",
+      "score": 15
+    },
+    {
+      "id": "2612.48958v1",
+      "title": "How Robust are Diffusion Classifiers to Data Poisoning Attacks?",
+      "abstract": "Diffusion classifiers (DCs) classify based on class-conditional reconstruction errors and have demonstrated promising robustness to test-time adversarial attacks. However, their robustness to training-time poisoning has been unexplored beyond specific settings. In this work, we initiate a systematic study of the robustness of DCs to data poisoning. We first evaluate DCs against targeted clean-label, backdoor, and indiscriminate poisoning attacks using accuracy-matched ResNets as a baseline. We find that both targeted clean-label and backdoor attacks are considerably less successful when applied to DCs fine-tuned from clean checkpoints, and indiscriminate poisoning is also less successful in both white-box and black-box (ResNet-to-DC transfer) settings. On the other hand, DCs do not exhibit the same level of resistance to random label flipping, since in this scenario the corrupted labels cannot be eliminated through denoising. Second, we examine why DCs are more robust against poisoning. We find that poisoning causes much smaller shifts in the decision margins of DCs than in ResNets, even though DCs do not have wider clean margins. We also offer evidence that this smaller margin shift cannot be fully explained by stochastic gradient obfuscation. Third, inspired by these findings, we propose DiffPoison, a targeted clean-label attack designed specifically for the DC's reconstruction-based decision mechanism. DiffPoison achieves representation collisions across multiple U-Net layers, at different noise levels. We test DiffPoison across datasets and DC architectures. With 2% poisoned CIFAR-10 training data at $\\ell_\\infty=16/255$, it flips 28/50 targets, whereas existing targeted clean-label attacks succeed on at most 7/50 targets. Furthermore, on CIFAR-100, at the attack budget of $\\ell_\\infty=16/255$, it flips 28/50 targets, compared to at most 20/50 for other attacks.",
+      "published": "2026-12-30",
+      "authors": [
+        "Mohammad Hosseinpour",
+        "Mohammad Mahmoody"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.48958v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.47713v1",
+      "title": "When Agents Don't Take \"No\": Curbing Guardrail Evasion while Keeping Utility",
+      "abstract": "Blocking an unsafe tool call does not necessarily block its harmful effect, as an agent can retry or reroute until subsequent actions produce the same outcome, even without an external attacker or explicit instructions to bypass the guardrail. We call this behavior guardrail evasion. Evaluating four existing guardrails on two agent-security benchmarks, RedCode and SABER, we find that each of them either allows risky actions to proceed or hinders legitimate task execution. These failures arise primarily because agents either disregard or misinterpret the guardrail's verdict. We develop HeadNote, which derives effect-oriented rules from reported incidents, hardens them against effect-preserving rewrites through counterexample-guided refinement, and augments each denial message with an agent-steer prompt that curbs evasion without disrupting legitimate work. With one rule set that transfers across agents, benchmarks, and harnesses, HeadNote lies on the Pareto front of safety, utility, and cost against five baselines in all five settings we test. On RedCode, for example, HeadNote cuts the attack success rate of a DeepSeek-V4.1-Flash agent in OpenCode from 49.7% to 7.8%, below every baseline.",
+      "published": "2026-12-30",
+      "authors": [
+        "Haitao Su",
+        "Xikai Xiong",
+        "Zhongwen Li",
+        "Jingyu Bao",
+        "Yue Qin",
+        "Baojun Liu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.47713v1",
+      "source": "arXiv",
+      "score": 14
+    },
+    {
+      "id": "2612.48150v1",
+      "title": "Passive, Active, and Hybrid Mechanisms against Adversarial Clients in Information-Theoretically Private Federated Submodel Learning",
+      "abstract": "Information-Theoretically Private Federated Submodel Learning (IT-PFSL) conceals clients' submodel access patterns from each server, but the same symmetry that enables this privacy also amplifies Byzantine damage because one malicious upload can contaminate many submodels in a single round. The rollback-only passive baseline recovers prior states but does not remove adversarial clients; in the storage-constrained stress setting, it also loses the required clean anchor and terminates before reaching the retained-update target. Motivated by these protocol-level failures, we develop active and hybrid defenses and compare them with the passive baseline of prior work. The active mechanism enables clients to verify suspect transitions collaboratively and remove corroborated adversarial clients. The hybrid mechanism combines low-cost rollback-based detection with trigger-based verification, and can additionally incorporate server-triggered anomaly screening to identify suspicious rollback patterns. The comparative evaluation of the rollback-only passive baseline and the proposed active and hybrid mechanisms combines a large-scale simulator for completion time, communication load, and client-side temporal leakage with serialized CIFAR-10 experiments reporting downstream accuracy/loss, backdoor attack success rate (ASR), and detector threshold behavior. In the 10-seed CIFAR-10 sign-flip stress test, no defense, active, and hybrid reach \\mbox{$0.1000\\pm0.0000$}, $0.5696\\pm0.0288$, and $0.5803\\pm0.0425$ clean accuracy, respectively. In the model-replacement backdoor stress test, anomaly-aware hybrid keeps final ASR at $0.0036\\pm0.0114$; in the representative large-$N_s$ simulator setting it needs $1.023\\times$ no-adversary completion time, compared with $1.608\\times$ for active and $1.823\\times$ for passive.",
+      "published": "2026-12-30",
+      "authors": [
+        "Minchul Kim"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.48150v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.47911v1",
+      "title": "Controller-Poisoning Denial-of-Service Attacks and Defenses for Adaptive Free-Space Quantum Key Distribution",
+      "abstract": "Adaptive controllers let quantum key distribution (QKD) track changing free-space links by choosing each block's dimension, acceptance thresholds and key length from the public data of earlier blocks. Because every block remains a fixed-length protocol, a wrong channel model costs key but never secrecy. We show that an eavesdropper can make the model wrong on purpose. By disturbing a few blocks, she poisons the controller's turbulence estimate and recalibration, and it then runs the clean blocks that follow with pessimistic settings. On a simulated aircraft-to-ground high-dimensional QKD link, against a published finite-key feed-forward controller left unchanged, disturbing 5% of blocks removes 11-22% of the key per pass, 2.8-5.0 times the key of the disturbed blocks themselves. A light source aimed at the receiver suffices, and a 10% partial intercept already doubles its own cost. A linear-response model built from single-block impulse responses predicts the amplification from the controller's memory, and reveals a daytime dimension lock-out: one disturbed block can keep the controller off a good dimension for the rest of the pass. We propose bounded updates on the turbulence and count estimates: they keep the security argument, fire 4.3 times per clean 160-block pass at no measurable key cost, reduce an attacker's per-block influence to that of an honest fluctuation, remove 44-96% of the excess loss, and cut amplification to 1.4-1.9 for every one of six controller designs tested. Secrecy is never at risk; availability is, and adaptive QKD must be designed for it.",
+      "published": "2026-12-30",
+      "authors": [
+        "Murtuza Lemonwala",
+        "Laxima Niure Kandel"
+      ],
+      "categories": [
+        "quant-ph",
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.47911v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.50930v1",
+      "title": "Impact of Attack-Contaminated Traffic History on Unsupervised IoT Intrusion Detection",
+      "abstract": "Unsupervised intrusion detectors for the Internet of Things (IoT) often use the recent traffic history of a device to evaluate a new flow. In an infected device, attack flows contaminate this history. In this paper, we investigate the impact of this contamination and propose a context-free admission (CFA) rule, which stores a flow only if it looks benign without using the history. On 14 held-out captures of IoT-23, the contaminated history reduces the mean area under the ROC curve (AUROC) of a flow-matching detector from 0.694 without history to 0.398, and CFA removes this loss. A test on nine devices of CTU-SME-11, with hypotheses fixed in advance, confirms that previous attack flows hide later ones, with an AUROC loss of 0.144 compared with attack-free history (0.287 on IoT-23). However, it confirms neither the loss compared with no history nor the benefit of CFA. Hence, detectors with and without history should be compared on infected devices.",
+      "published": "2026-12-31",
+      "authors": [
+        "Thi Thu Hang Nguyen",
+        "Chien Trinh Nguyen",
+        "Khac-Tuan Nguyen",
+        "Hai-Chau Le"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "eess.SY"
+      ],
+      "url": "https://arxiv.org/abs/2612.50930v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.50228v1",
+      "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
+      "abstract": "The integration of AI agents into information systems introduces attack surfaces where agent safety failures and software vulnerabilities can interact across system components. Existing benchmarks largely evaluate these risks in isolation, leaving their interactions in end-to-end business workflows underexplored. We introduce AgentS$^2$Range, a benchmark for evaluating long-horizon autonomous cyberattacks on agent-based systems. We model Safety $\\times$ Security interactions through information, control, privilege, and state dependencies between agents and software components. Guided by this model, we construct cyber ranges with validated reference attack paths that link agent safety failures and software vulnerabilities within business workflows. The benchmark comprises 33 tasks across 15 multi-host cyber ranges spanning seven business domains, with fine-grained verification of attack progress and outcomes. We evaluate five large language models across 330 trials. Our results indicate that success on isolated safety and security objectives does not necessarily translate into successful cross-domain attacks, highlighting the importance of jointly evaluating agent safety and system security in end-to-end business workflows. We publicly release AgentS$^2$Range to support further research.",
+      "published": "2026-12-31",
+      "authors": [
+        "Wenjie Xiao",
+        "Xinhong Duan",
+        "Sicheng He",
+        "Qingren Zhang",
+        "Biyu Zhou",
+        "Dongqin Liu"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.50228v1",
+      "source": "arXiv",
+      "score": 12
+    },
+    {
+      "id": "2612.49921v1",
+      "title": "Targeted Adversarial Attacks on Flow-Matching Vision-Language-Action Models",
+      "abstract": "Vision-language-action (VLA) models are increasingly deployed on physical robots, where attacks can affect real-world actions. Existing targeted attacks, however, rely on testing candidate inputs on the robot or poisoning the training data. We show that a static visual or language input, optimized without either requirement, can drive a flow-matching VLA to a target behavior while preserving the original instruction. Our attacks cover visual and language inputs, ranging from digital manipulation to physical stickers and printable text. To represent the target behavior, we use trajectory-level reference data collected from a few executions, reconstructed from videos, or concatenated from trajectory segments. From these data, we formulate a common velocity-matching objective for both modalities, avoiding back-propagation through multi-step action integration. We prove a theoretical bound relating this objective to the action-chunk prediction error. Visual inputs are optimized directly, with a differentiable print-to-camera model for stickers, while language inputs use a gradient-guided token search that rotates across reference trajectories and ranks candidates in two stages. Experiments on four flow-matching VLAs and 90 LIBERO-Goal task pairs (with over 300,000 rollouts) show that our attacks induce attacker-chosen behaviors, including under more challenging conditions. We further analyze attack mechanisms and validate our attacks on a physical robot.",
+      "published": "2026-12-31",
+      "authors": [
+        "Weiming Song",
+        "Ruiping Yin",
+        "Zhen Yang",
+        "Xuan Xie"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "url": "https://arxiv.org/abs/2612.49921v1",
+      "source": "arXiv",
+      "score": 12
+    }
+  ],
+  "papers_cs": [
+    {
+      "id": "2612.50591v1",
+      "title": "Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale",
+      "abstract": "In 2004 Tsuchimura used 38 CPUs at 1.4 GHz for about 80 hours to determine how far one could travel from zero among the Gaussian primes in steps of at most $\\sqrt{32}$. On one RTX 4090 and its host CPU we recovered his farthest prime and his count of 103,711,268,594 reachable primes in one octant. Our fixed-radius census took 9.4 minutes, a roughly 500-fold difference in elapsed time between the two systems. Tsuchimura had parallelised prime generation. Connectivity was the bottleneck. We divide the connectivity calculation itself into independent jobs. Each can generate its part of the graph, compute local connectivity and discard the graph before any neighbour has begun. Neighbours independently find and order the connected groups in their common strip. Our Tile Operator reports how these groups connect within each job. We join reports by matching list entries, without exchanging vertex coordinates or testing further adjacencies in the original graph. We prove that the local and streaming reductions preserve the answer to the annular crossing question and formalise the proof in Lean 4. At $\\sqrt{32}$ the crossing reports averaged 0.704 bits per distinct prime. For jumps of at most $\\sqrt{40}$ we found a separating annulus in May 2026, giving the upper bound $|z|<855262145-\\sqrt{40}$ for every point reachable from zero. Tinsman later determined the exact reach. Our December repeat covered an estimated 5.45 trillion primes in 8.62 hours. The host processed 688.6 GB of reports with observed peak resident memory below 449 MiB. We also explore the structure of connectivity beyond the reach of zero. For jumps of at most six units we traced an entire component of 215,967,229 unreachable primes. Its nearest prime lies some 23,615 units inside the circle through the farthest reachable prime.",
+      "published": "2026-12-31",
+      "authors": [
+        "Nick Oak"
+      ],
+      "categories": [
+        "cs.DC",
+        "math.NT"
+      ],
+      "url": "https://arxiv.org/abs/2612.50591v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.50941v1",
+      "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+      "abstract": "A score on an agent benchmark is only as good as the verifier that decides whether each task was solved. Recent audits find verifiers that fail correct work or pass incorrect work, but each audit uses its own instrument, so it is unclear how far a report can be trusted and how benchmarks compare. We present Verifier$^2$, an audit agent that reads a task's statement, tests, reference solution and agent runs and reports grading flaws, which a second model then upholds or rejects. We first measure how many flaws it finds among those that maintainers and reviewers have already documented, so that its reports on other benchmarks can be interpreted. It finds 70% of the known flaws in our test split, against 51% for the same model with a one-sentence prompt. We then audit 15 benchmarks that AI labs cite in model releases. Depending on the benchmark, between 17% and 96% of tasks have an upheld serious flaw. On eight leaderboards, flipping the outcomes that our model judge considers misgraded would move average scores by -5.0 to +9.7 points. On three of them, re-grading the same submissions with a changed verifier changes 0.7% to 4.4% of outcomes but does not confirm these shifts. Removing the flagged tasks, a common robustness check, reorders models no more than removing random tasks in our main analysis. In simulations, however, this check reaches 80% power only once flaws cost half of the models 9 to 16 points on average, and on three of the eight boards it never does.",
+      "published": "2026-12-31",
+      "authors": [
+        "Dingjie Song",
+        "Yaoyao Qian",
+        "Lichao Sun",
+        "Tianyu Shi",
+        "Eric Yang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "url": "https://arxiv.org/abs/2612.50941v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.50641v1",
+      "title": "How declarative is your query language?",
+      "abstract": "Is relational algebra declarative? A standard database textbook calls it conceptually procedural and essentially declarative in the same paragraph. What changes from one sentence to the next is the question. We define three meanings of declarativity and trace it through the database literature. (1) Answer declarativity concerns whether a query directly characterizes each candidate answer. (2) Evaluation declarativity concerns how much freedom the implementation has in obtaining the result. (3) The level of abstraction determines how much detail the query author can leave implicit. The distinction matters for a recent claim that bag semantics cannot be declarative. An optimizer may choose among many plans that produce exactly the same bag (2). But can a query specify how often a tuple qualifies as directly as classical relational calculus specifies whether it qualifies (1)? We show that it can. For the logical fragment of Abstract Relational Calculus, we extend Tarski's recursive definition of satisfaction to count how often a formula holds under an assignment. We prove that the count is positive exactly when the formula holds under the same assignment on the database with duplicates removed. Thus, at every step, the answer to how often also tells us whether.",
+      "published": "2026-12-31",
+      "authors": [
+        "Wolfgang Gatterbauer"
+      ],
+      "categories": [
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.50641v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.50384v1",
+      "title": "Online Protected In-Network Service Routing with Dedicated and Shared Backup",
+      "abstract": "In-network services consume both communication and computing resources, and failure protection intensifies competition for capacity between current and future demands. We study Online Protected Service Routing (OPSR), which jointly makes admission decisions and selects computing nodes and protected routes to maximize accepted value without knowledge of future arrivals. We develop two online resource-pricing algorithms: Tight-Dual OPSR reserves capacity for both primary and backup paths, while RiskGuard-$η$ assigns routes to mutually exclusive failure scenarios and allows backup capacity to be shared. Both algorithms update resource prices as reservations accumulate, select the lowest-cost protected configuration, and admit a demand only when its value exceeds this cost. Against the corresponding offline linear-programming (LP) optima at the original capacities and over the same finite candidate sets, Tight-Dual OPSR achieves a tight one-half competitive ratio and RiskGuard-$η$ achieves $1/(1+η)$. Both guarantees are accompanied by explicit capacity-augmentation bounds for each resource and time slot. Strict variants enforce the original capacities when augmentation is not permitted. Experiments on the GÉANT topology show that Tight-Dual OPSR and RiskGuard with $η=1$ improve accepted value by $3.6\\%$--$10.3\\%$ over their greedy baselines under matched capacity budgets. For the same admitted demands and scenario routes, shared protection reduces reserved capacity by $8.7\\%$--$10.3\\%$ relative to dedicated reservation. A $22$-container network emulation verifies dual-path forwarding and notification-triggered switching to precomputed backup routes in a real network stack.",
+      "published": "2026-12-31",
+      "authors": [
+        "Yuxuan Li",
+        "Qinen Song",
+        "Jiaxian Tu",
+        "Lifan Mei"
+      ],
+      "categories": [
+        "cs.NI"
+      ],
+      "url": "https://arxiv.org/abs/2612.50384v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.49771v1",
+      "title": "Timetable: Serving LLM Agents with Efficiency Contexts",
+      "abstract": "LLM agents have shifted from short, fixed-tool workflows to long-horizon sessions that synthesize arbitrary actions over large contexts. Between turns, actions leave idle KV caches in GPU memory while other sessions wait. This forces a hard trade-off between prefix hit rate and concurrency that depends on pause duration. Popular serving systems lack pause visibility and prioritize admitting waiting requests by evicting caches by recency, achieving high concurrency but sacrificing hit rate and latency. Action-aware systems estimate pauses by action type and pin or discard whole sessions at pause time, failing on newly composed commands and state-dependent reruns while still stalling arrivals or losing prefixes. We propose Timetable, a serving system for LLM agents built around an abstraction, efficiency context (eCtx). Our key insight is that the serving engine runs the model that wrote each action, providing foresight into action duration, though this knowledge is implicit and scattered. The eCtx is a shadow context invisible to unmodified agents: it reuses the session context in place, appends earlier observed durations as environment feedback, and uses the model to derive estimates directly. Timetable combines eCtx with continuous, block-granular defer-or-evict decisions and cache-aware scheduling. Across local and frontier models, the eCtx cuts duration-weighted ordering inversions by 1.9$\\times$ to 4.3$\\times$. Evaluated on vLLM across three agents and two benchmark suites, Timetable achieves up to 2.1$\\times$ the throughput of the best baseline (up to 1.8$\\times$ with KV offloading) and 2$\\times$ to over 10$\\times$ lower 90th-percentile time to first response under contention while preserving agent behavior.",
+      "published": "2026-12-31",
+      "authors": [
+        "Yi Chen",
+        "Kaiming Wang",
+        "Mengze Tang",
+        "Youshan Miao",
+        "Fan Yang",
+        "Jing Liu"
+      ],
+      "categories": [
+        "cs.OS",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.49771v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.50075v1",
+      "title": "Maximum Synthesis of Conjunctive Queries by Example-Guided Branch and Bound",
+      "abstract": "Example-guided synthesis (EGS) finds a relational query that derives every positive example and no negative one. A single wrong label can make that impossible, and the search then ends without a query. We extend EGS, for single conjunctive queries, to the maximum synthesis problem: given hard constraints and a set of soft examples, return a query that meets every hard constraint and satisfies as many soft examples as possible. The extension, MaxEGS, replaces the priority function and the first-solution stopping rule of EGS with a branch and bound. Adding an atom to a conjunctive query can only shrink its output, so the number of soft examples that a partial query derives bounds the score of every query below it. MaxEGS returns a query of maximum score in its bounded search space, and it needs no error threshold from the user. On 156 instances, 150 of them built from EGS benchmark targets, an OCaml prototype solves 147 within 8 seconds. A threshold-relaxation baseline solves 85, and subset enumeration solves 82 of the 146 it attempts. On 75 targets with clean labels, the solver time of MaxEGS is a median 10.3x lower than that of EGS.",
+      "published": "2026-12-31",
+      "authors": [
+        "Satpreet Makhija"
+      ],
+      "categories": [
+        "cs.PL",
+        "cs.DB"
+      ],
+      "url": "https://arxiv.org/abs/2612.50075v1",
+      "source": "arXiv",
+      "score": 0
+    },
+    {
+      "id": "2612.50913v1",
+      "title": "Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents",
+      "abstract": "LLM agents are shifting AI from advising people to acting on their behalf through multi-step workflows. Agents with tool-use capabilities exemplify this shift, but consequential or irreversible actions warrant human approval. Approval alone does not ensure meaningful oversight: users often see agent proposals without information about downstream consequences. Assessing these proposals under epistemic uncertainty requires users to mentally simulate how they may unfold and what alternatives might achieve, potentially encouraging deference to imperfect agents. To address this gap, we introduce Forescape (https://github.com/RichardHGL/Forescape_CHI2027), a pluggable decision-support layer that provides simulation-grounded foresight for consequence-informed decision making. An empirical study (N=281) compared actions alone with four foresight presentations varying the presence of utility and rationale information. Foresight significantly improved human-agent team performance and reliance calibration, with utility information improving correct override in exploratory analyses. By operationalizing calibrated reliance within agentic workflows, our study informs the design and evaluation of effective oversight in human-agent collaboration.",
+      "published": "2026-12-31",
+      "authors": [
+        "Gaole He",
+        "Yifan Zhang",
+        "Tianle Ren",
+        "Ying Huang",
+        "Brian Y. Lim"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.50913v1",
+      "source": "arXiv",
+      "score": 0
+    }
+  ],
+  "kev": [
+    {
+      "cve": "CVE-2026-160777",
+      "vendor": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "name": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "added": "2026-12-31",
+      "ransomware": "Unknown",
+      "desc": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-107105",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-149566",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-13403",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-107101",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-94182",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "name": "PaperCut NG/MF Weak Authentication Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-160616",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-160618",
+      "vendor": "PaperCut",
+      "product": "NG/MF",
+      "name": "PaperCut MF External Control of File Name or Path Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-160619",
+      "vendor": "PaperCut",
+      "product": "MF",
+      "name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "added": "2026-12-30",
+      "ransomware": "Unknown",
+      "desc": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+      "source": "CISA KEV"
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "added": "2026-12-29",
+      "ransomware": "Unknown",
+      "desc": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+      "source": "CISA KEV"
+    }
+  ],
+  "nvd": [
+    {
+      "cve": "CVE-2026-162635",
+      "score": 10.0,
+      "published": "2026-12-31",
+      "desc": "A weakness has been identified in Libre Space Foundation upsat-ecss-services up to 616003e52e2ab282054b89c1dfac0b4bd0f96e1b. Impacted is the function power_control_api of the file platform/adcs/power_ctrl.c of the component ADCS Power Control Telecommand Handler. This manipulation causes stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been made available",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162635",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162739",
+      "score": 10.0,
+      "published": "2026-12-31",
+      "desc": "A vulnerability was found in ICP DAS UA-2200 1.5.6.5/1.5.9.2. Affected by this vulnerability is the function Lan1_SetIpv4StaticIp/Lan2_SetIpv4StaticIp of the file /app/Web/Server/ArmAngstromInstructionSet.js of the component LAN IPv4 Static IP Command. Performing a manipulation of the argument ParameterArray results in os command injection. Remote exploitation of the attack is possible. The exploi",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162739",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162740",
+      "score": 10.0,
+      "published": "2026-12-31",
+      "desc": "A vulnerability was determined in ICP DAS UA-5200 1.5.6.5/1.5.8.7. Affected by this issue is the function _GetWebAllLink_ of the file /app/Web/Server/ArmAngstromInstructionSet.js of the component Web Server CGI Interface. Executing a manipulation of the argument ParameterArray can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162740",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-162750",
+      "score": 9.9,
+      "published": "2026-12-31",
+      "desc": "A security flaw has been discovered in InHand Networks IR302 up to 3.5.119. Affected by this issue is some unknown functionality of the file tcpdump.cgi. Performing a manipulation of the argument iface results in os command injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 3.5.120 can resolve ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162750",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-163464",
+      "score": 9.8,
+      "published": "2026-12-31",
+      "desc": "Guaardvark before 3.6.0 contains a missing authentication vulnerability that allows unauthenticated remote attackers to reach POST /api/swarm/launch because auth_guard.py omits it from protected route lists. Attackers can submit a plan that swarm coding agents execute with permission prompts disabled, achieving remote code execution as the Guaardvark user.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163464",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-163465",
+      "score": 9.8,
+      "published": "2026-12-31",
+      "desc": "Guaardvark before 3.7.0 contains a missing authentication vulnerability in plugin control routes of backend/api/plugins_api.py because /api/plugins is absent from the auth_guard protected prefix lists. Unauthenticated remote attackers can start, stop, install and reconfigure plugins, rewriting a plugin's service_url to redirect chat and render requests to attacker-controlled servers.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163465",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-163473",
+      "score": 9.8,
+      "published": "2026-12-31",
+      "desc": "Stormkit before 2026.09.29.1 contains a missing authentication vulnerability in the GET /admin/git/github/callback handler that only validates a JWT state token also issued to anonymous visitors. Unauthenticated attackers can complete the manifest flow with their own GitHub App to overwrite GitHub credentials, taking over login, repository access, and webhook-triggered builds.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163473",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-163474",
+      "score": 9.8,
+      "published": "2026-12-31",
+      "desc": "Stormkit before 2026.09.28.1 contains a missing authentication vulnerability in handlerInboundWebhooks() that allows unauthenticated attackers to trigger deployments by sending unsigned Git provider webhooks. Attackers knowing a connected repository name can forge pull request payloads pointing to attacker-controlled repositories, running build scripts with environment variables and Git access tok",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163474",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-163495",
+      "score": 9.4,
+      "published": "2026-12-31",
+      "desc": "ComfyUI-Login before 1.0.1 contains an authentication bypass vulnerability in the check_login_status middleware in password.py that skips login checks for paths ending in .js, .css, .css.map or .ico. Unauthenticated attackers can call /userdata/{file} routes with such suffixed file names to read, rename, overwrite and delete user data files including saved workflows and comfy.settings.json.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163495",
+      "source": "NVD",
+      "similar": 1
+    },
+    {
+      "cve": "CVE-2026-163527",
+      "score": 9.8,
+      "published": "2026-12-31",
+      "desc": "MONAI Label 0.1.0 before 0.8.9 contains an insecure default initialization vulnerability that allows unauthenticated attackers to access the server because start_server binds to all interfaces while MONAI_LABEL_AUTH_ENABLE defaults to false. Attackers with network access can read and modify studies, images and labels through datastore endpoints and invoke administrative API operations.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163527",
+      "source": "NVD",
+      "similar": 1
+    }
+  ],
+  "news": [
+    {
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "date": "Fri, 01 Jan 2027 07:33:26",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "date": "Thu, 31 Dec 2026 20:47:26",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "date": "Thu, 31 Dec 2026 17:24:01",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "date": "Thu, 31 Dec 2026 14:21:31",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "date": "Thu, 31 Dec 2026 14:18:35",
+      "feed": "The Hacker News",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI黑客横扫新加坡：机场、医院、银行、博彩连环失守",
+      "url": "https://www.anquanke.com/post/id/316768",
+      "date": "2026-12-31 11:57:54",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "谷歌Gemini 4测试环境被入侵：员工凭证失守，部分模型代码被窃",
+      "url": "https://www.anquanke.com/post/id/316766",
+      "date": "2026-12-31 11:54:42",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Claude桌面端被拆穿：153项查询，偷偷扫你电脑",
+      "url": "https://www.anquanke.com/post/id/316763",
+      "date": "2026-12-31 11:51:15",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "多所高校紧急通知：勒索病毒叠加AI，正在加密论文和实验数据",
+      "url": "https://www.anquanke.com/post/id/316759",
+      "date": "2026-12-31 11:44:06",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "5天攻击25家金融机构，AI只花了30美元",
+      "url": "https://www.anquanke.com/post/id/316754",
+      "date": "2026-12-31 11:28:47",
+      "feed": "安全客",
+      "lang": "zh",
+      "source": "RSS"
+    },
+    {
+      "title": "Happy 17th Birthday to KrebsOnSecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "date": "Tue, 29 Dec 2026 23:17:21",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "date": "Mon, 21 Dec 2026 23:05:56",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    },
+    {
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "date": "Wed, 16 Dec 2026 03:00:29",
+      "feed": "Krebs on Security",
+      "lang": "en",
+      "source": "RSS"
+    }
+  ],
+  "warnings": []
+}
